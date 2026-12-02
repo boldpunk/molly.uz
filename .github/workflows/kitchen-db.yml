@@ -1,0 +1,45 @@
+name: Kitchen constructor database
+
+# Creates the kc_* tables and their starting data in the production
+# database. Additive and idempotent: CREATE ... IF NOT EXISTS and inserts
+# that skip existing rows, so admin edits are never overwritten and no other
+# table is touched. Runs when the kitchen schema or seed changes.
+
+on:
+  push:
+    branches: [phase-1-storefront]
+    paths:
+      - src/db/kitchen.sql
+      - src/db/migrate-kitchen.ts
+      - src/db/seed-kitchen.ts
+      - src/lib/kitchen/seed-data.ts
+      - .github/workflows/kitchen-db.yml
+  workflow_dispatch: {}
+
+concurrency:
+  group: kitchen-db
+  cancel-in-progress: false
+
+jobs:
+  migrate:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Create kc_* tables
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          # The owner chose to open the section at launch (2026-12-02); this
+          # only sets it when the setting has never been saved.
+          KC_OPEN_SECTION: "1"
+        run: npx tsx src/db/migrate-kitchen.ts
+      - name: Seed catalog, standards and draft prices
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+        run: npx tsx src/db/seed-kitchen.ts
