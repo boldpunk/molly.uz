@@ -52,6 +52,7 @@ const NAV_GROUPS: { title: string; items: NavItem[] }[] = [
       { href: "/admin/products", label: "Товары", icon: ProductsIcon, roles: CATALOG },
       { href: "/admin/categories", label: "Категории", icon: CategoriesIcon, roles: CATALOG },
       { href: "/admin/configurator", label: "Конфигуратор", icon: ConfiguratorIcon, roles: CATALOG },
+      { href: "/admin/kitchen", label: "Конструктор кухни", icon: ConfiguratorIcon, roles: [...new Set([...CATALOG, ...SALES])] },
     ],
   },
   {

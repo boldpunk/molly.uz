@@ -13,10 +13,14 @@ import {
   kcModuleTypes,
   kcPriceVersions,
   kcPricingRules,
+  kcProjectRevisions,
+  kcProjects,
   kcSettings,
+  siteSettings,
 } from "@/db/schema";
 import { priceRulesFromRows } from "./rule-rows";
-import type { Catalog, ModuleType, PriceRules, ProductionSettings, WidthRule } from "./types";
+import { parseConfig } from "./parse-config";
+import type { Catalog, KitchenConfig, ModuleType, PriceRules, ProductionSettings, WidthRule } from "./types";
 
 const SETTING_KEYS: (keyof ProductionSettings)[] = [
   "baseCarcassWithDishwasher",
@@ -114,4 +118,34 @@ export async function loadPriceRules(versionId: string, label: string, published
     }
   }
   return rules;
+}
+
+export const KC_ENABLED_KEY = "kitchen_constructor_enabled";
+
+/** The section stays hidden from clients until an administrator turns it on. */
+export async function isKcEnabled(): Promise<boolean> {
+  const [row] = await db.select({ value: siteSettings.value }).from(siteSettings).where(eq(siteSettings.key, KC_ENABLED_KEY)).limit(1);
+  return row?.value === "1";
+}
+
+/**
+ * Opens a project from the client's link. The client always sees their own
+ * latest version: staff revisions stay in the admin panel (§10).
+ */
+export async function loadClientProject(token: string | undefined): Promise<{ id: string; status: string; number: string | null; token: string; cfg: KitchenConfig; revisionId: string } | null> {
+  if (!token || !/^[A-Za-z0-9_-]{20,64}$/.test(token)) return null;
+  const [p] = await db.select().from(kcProjects).where(eq(kcProjects.accessToken, token)).limit(1);
+  if (!p) return null;
+  const [rev] = await db
+    .select()
+    .from(kcProjectRevisions)
+    .where(and(eq(kcProjectRevisions.projectId, p.id), eq(kcProjectRevisions.authorKind, "client")))
+    .orderBy(desc(kcProjectRevisions.number))
+    .limit(1);
+  if (!rev) return null;
+  try {
+    return { id: p.id, status: p.status, number: p.number, token: p.accessToken, cfg: parseConfig(rev.config), revisionId: rev.id };
+  } catch {
+    return null;
+  }
 }
