@@ -70,6 +70,7 @@ npm run build
 
 npm run db:push     # push the Drizzle schema to the database
 npm run db:seed     # (re)seed categories/products from src/db/seed-data.ts
+npm run db:seed-kitchen  # starting catalog/prices for the kitchen constructor (kc_* tables only, safe to re-run)
 ```
 
 Requires `.env.local` with `DATABASE_URL` / `DATABASE_URL_UNPOOLED` (Neon),

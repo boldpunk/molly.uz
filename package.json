@@ -9,6 +9,7 @@
     "lint": "eslint",
     "db:push": "drizzle-kit push",
     "db:seed": "tsx src/db/seed.ts",
+    "db:seed-kitchen": "tsx src/db/seed-kitchen.ts",
     "test": "vitest run",
     "test:watch": "vitest"
   },
