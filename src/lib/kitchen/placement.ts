@@ -42,15 +42,27 @@ export function occupied(cfg: KitchenConfig, catalog: Catalog, settings: Product
   return out.sort((a, b) => a[0] - b[0]);
 }
 
-/** Leftmost gap that fits `width`; past the last item if nothing fits (the check will then say by how much). */
-export function firstFreeX(cfg: KitchenConfig, catalog: Catalog, settings: ProductionSettings, h: Heights, wall: WallId, layer: Layer, width: Mm, ignoreId?: string): Mm {
+/** Leftmost gap on the wall that fits `width`, or null when there is no room left. */
+export function firstFreeX(cfg: KitchenConfig, catalog: Catalog, settings: ProductionSettings, h: Heights, wall: WallId, layer: Layer, width: Mm, ignoreId?: string): Mm | null {
   const len = cfg.walls.find((w) => w.id === wall)?.length ?? 0;
   let x = 0;
   for (const [a, b] of occupied(cfg, catalog, settings, h, wall, layer, ignoreId)) {
     if (a - x >= width) return x;
     x = Math.max(x, b);
   }
-  return x + width <= len ? x : x;
+  return x + width <= len ? x : null;
+}
+
+/** Widest free gap on the wall for a layer, to tell the client what still fits. */
+export function widestGap(cfg: KitchenConfig, catalog: Catalog, settings: ProductionSettings, h: Heights, wall: WallId, layer: Layer): Mm {
+  const len = cfg.walls.find((w) => w.id === wall)?.length ?? 0;
+  let x = 0;
+  let best = 0;
+  for (const [a, b] of occupied(cfg, catalog, settings, h, wall, layer)) {
+    best = Math.max(best, Math.min(a, len) - x);
+    x = Math.max(x, b);
+  }
+  return Math.max(0, best, len - x);
 }
 
 export function defaultWidth(type: ModuleType): Mm | null {
