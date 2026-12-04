@@ -136,15 +136,18 @@ export function Elevation({
         <line x1={PAD - 60} y1={Y(heights.wallBottom)} x2={PAD} y2={Y(heights.wallBottom)} stroke="#555" strokeWidth={6} />
       </g>
 
-      {shortages.map((i, n) => {
-        const wall = cfg.walls.find((w) => w.id === i.wall);
-        if (!wall || !offsets.has(wall.id)) return null;
+      {/* One label per wall: how far modules stick out past its end. */}
+      {walls.map((wall) => {
+        const out = Math.max(0, ...shortages.filter((i) => i.wall === wall.id && i.code === "module_outside_wall").map((i) => i.shortage ?? 0));
+        const short = Math.max(0, ...shortages.filter((i) => i.wall === wall.id && i.code === "wall_overflow").map((i) => i.shortage ?? 0));
+        const value = Math.max(out, short);
+        if (!value) return null;
         const x = X(wall.id, wall.length);
         return (
-          <g key={`${i.code}-${n}`}>
+          <g key={`short-${wall.id}`}>
             <line x1={x} y1={Y(H) + 40} x2={x} y2={Y(0)} stroke={RED} strokeWidth={10} strokeDasharray="40 30" />
-            <text x={x} y={Y(H) - 60 - (i.code === "wall_overflow" ? 0 : 150)} fontSize={120} fontWeight={700} textAnchor="end" fill={RED}>
-              {i.code === "wall_overflow" ? `не хватает ${i.shortage} мм` : `+${i.shortage} мм за краем`}
+            <text x={x} y={Y(H) - 60} fontSize={120} fontWeight={700} textAnchor="end" fill={RED}>
+              не помещается {value} мм
             </text>
           </g>
         );

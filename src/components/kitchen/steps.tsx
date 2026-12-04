@@ -3,7 +3,7 @@
 import { useState } from "react";
 import type { Heights } from "@/lib/kitchen/heights";
 import { APPLIANCE_LABELS } from "@/lib/kitchen/labels";
-import { centreOnWindow, defaultWidth, firstFreeX, layerFor, mirrorBaseToWall, newId, reshape, widthChoices } from "@/lib/kitchen/placement";
+import { centreOnWindow, defaultWidth, firstFreeX, layerFor, mirrorBaseToWall, newId, reshape, widestGap, widthChoices } from "@/lib/kitchen/placement";
 import { describeWidthRule } from "@/lib/kitchen/validate";
 import type {
   ApplianceCategory,
@@ -195,17 +195,25 @@ export function ModulesStep({ n, title, intro, groups, cfg, set, catalog, settin
   const layers = new Set(types.map((t) => layerFor(t)));
   const placed = cfg.modules.filter((m) => m.wall === wall && layers.has(m.layer) && types.some((t) => t.code === m.code)).sort((a, b) => a.x - b.x);
 
+  const [noRoom, setNoRoom] = useState<string | null>(null);
   const add = (t: ModuleType) => {
-    const width = defaultWidth(t);
-    if (!width) return;
     const layer = layerFor(t);
-    const id = newId();
-    set((c) => {
-      const x = firstFreeX(c, catalog, settings, heights, wall, layer, width);
+    // The default width first; if it does not fit, the narrowest allowed one.
+    const widths = [defaultWidth(t), ...widthChoices(t)].filter((w): w is number => !!w);
+    for (const width of widths) {
+      const x = firstFreeX(cfg, catalog, settings, heights, wall, layer, width);
+      if (x == null) continue;
+      const id = newId();
       const m: PlacedModule = { id, code: t.code, wall, layer, x, width, height: null, ...(layer === "tall" ? { facade: null } : {}) };
-      return { ...c, modules: [...c.modules, m] };
-    });
-    setSelected(id);
+      set((c) => ({ ...c, modules: [...c.modules, m] }));
+      setSelected(id);
+      setNoRoom(null);
+      return;
+    }
+    const gap = widestGap(cfg, catalog, settings, heights, wall, layer);
+    setNoRoom(
+      `На стене ${wall} нет места для «${t.name}»${gap > 0 ? `: свободно не больше ${gap} мм подряд` : ""}. Уменьшите или удалите другой модуль${cfg.walls.length > 1 ? " или выберите другую стену" : ""}.`,
+    );
   };
 
   return (
@@ -231,6 +239,7 @@ export function ModulesStep({ n, title, intro, groups, cfg, set, catalog, settin
 
       <section className="flex flex-col gap-2">
         <h3 className="text-sm font-semibold text-navy">Добавить</h3>
+        {noRoom && <p role="alert" className="rounded-xl bg-amber-50 p-3 text-sm text-amber-900">{noRoom}</p>}
         <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
           {types.map((t) => {
             const w = defaultWidth(t);

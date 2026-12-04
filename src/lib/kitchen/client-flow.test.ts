@@ -44,6 +44,7 @@ describe("placement helpers", () => {
     const cfg = emptyProject("straight", SEED_SETTINGS);
     const a = analyze(cfg, catalog, SEED_SETTINGS, rules);
     expect(firstFreeX(cfg, catalog, SEED_SETTINGS, a.heights, "A", "base", 600)).toBe(0);
+    expect(firstFreeX(cfg, catalog, SEED_SETTINGS, a.heights, "A", "base", 3600)).toBeNull();
   });
 });
 

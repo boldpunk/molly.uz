@@ -113,7 +113,15 @@ const KIND_ORDER: Record<SceneBox["kind"], number> = { window: 0, door: 0, apron
 
 function drawScheme(w: Writer, cfg: KitchenConfig, scene: SceneBox[], heights: { worktop: number; wallBottom: number }) {
   const GAP = 400;
-  const total = cfg.walls.reduce((s, x) => s + x.length, 0) + GAP * (cfg.walls.length - 1);
+  // Each wall's drawn extent includes anything sticking out past its ends, so the scheme always fits the page.
+  const extent = new Map(
+    cfg.walls.map((wall) => {
+      const on = scene.filter((b) => b.wall === wall.id && b.width > 0);
+      return [wall.id, { from: Math.min(0, ...on.map((b) => b.x)), to: Math.max(wall.length, ...on.map((b) => b.x + b.width)) }];
+    }),
+  );
+  const span = (id: string) => extent.get(id as KitchenConfig["walls"][number]["id"])!;
+  const total = cfg.walls.reduce((s, x) => s + span(x.id).to - span(x.id).from, 0) + GAP * (cfg.walls.length - 1);
   const width = A4.w - 2 * M;
   const s = Math.min(width / total, 190 / cfg.ceilingHeight);
   const h = cfg.ceilingHeight * s;
@@ -122,7 +130,8 @@ function drawScheme(w: Writer, cfg: KitchenConfig, scene: SceneBox[], heights: {
   const page = w.page;
   let x0 = M + (width - total * s) / 2;
   for (const wall of cfg.walls) {
-    const X = (mm: number) => x0 + mm * s;
+    const { from, to } = span(wall.id);
+    const X = (mm: number) => x0 + (mm - from) * s;
     const Y = (mm: number) => floor + mm * s;
     page.drawRectangle({ x: X(0), y: Y(0), width: wall.length * s, height: h, color: rgb(0.98, 0.98, 0.97), borderColor: LIGHT, borderWidth: 0.5 });
     for (const b of scene.filter((x) => x.wall === wall.id).sort((a, c) => KIND_ORDER[a.kind] - KIND_ORDER[c.kind])) {
@@ -146,7 +155,7 @@ function drawScheme(w: Writer, cfg: KitchenConfig, scene: SceneBox[], heights: {
     page.drawLine({ start: { x: X(0), y: Y(0) }, end: { x: X(wall.length), y: Y(0) }, thickness: 1, color: NAVY });
     const label = `Стена ${wall.id} · ${wall.length} мм`;
     page.drawText(label, { x: X(wall.length / 2) - w.font.widthOfTextAtSize(label, 8) / 2, y: floor - 12, size: 8, font: w.font, color: NAVY });
-    x0 += (wall.length + GAP) * s;
+    x0 += (to - from + GAP) * s;
   }
   w.y = floor - 18;
   w.text(`Столешница на высоте ${heights.worktop} мм от пола, низ верхних шкафов — ${heights.wallBottom} мм. Красная рамка — конфликт, пунктир — размер уточняется.`, { size: 8, color: GREY });
