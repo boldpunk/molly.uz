@@ -20,7 +20,7 @@ import type {
   WallId,
 } from "@/lib/kitchen/types";
 import { ModuleThumb, RoomIcon, ShapeThumb, Swatch } from "./thumbs";
-import { ChoiceCard, MmField, Segmented, SmallButton, StepTitle } from "./ui";
+import { ChoiceCard, InfoRow, MmField, Segmented, SmallButton, StepTitle, Tile } from "./ui";
 
 export interface StepProps {
   cfg: KitchenConfig;
@@ -30,6 +30,8 @@ export interface StepProps {
   heights: Heights;
   selected: string | null;
   setSelected: (id: string | null) => void;
+  /** Opens another step (by index), e.g. «добавить модуль под мойку». */
+  goTo?: (step: number) => void;
 }
 
 // --- Step 1: shape ---------------------------------------------------------
@@ -189,13 +191,12 @@ export function BoilerStep({ cfg, set }: StepProps) {
 
 export function ModulesStep({ n, title, intro, groups, cfg, set, catalog, settings, heights, selected, setSelected, extra }: StepProps & { n: number; title: string; intro: string; groups: ModuleGroup[]; extra?: React.ReactNode }) {
   const [wall, setWall] = useState<WallId>(cfg.walls[0]?.id ?? "A");
-  const [widths, setWidths] = useState<Record<string, number>>({});
   const types = catalog.modules.filter((t) => t.active && groups.includes(t.group));
   const layers = new Set(types.map((t) => layerFor(t)));
   const placed = cfg.modules.filter((m) => m.wall === wall && layers.has(m.layer) && types.some((t) => t.code === m.code)).sort((a, b) => a.x - b.x);
 
   const add = (t: ModuleType) => {
-    const width = widths[t.code] ?? defaultWidth(t);
+    const width = defaultWidth(t);
     if (!width) return;
     const layer = layerFor(t);
     const id = newId();
@@ -210,38 +211,47 @@ export function ModulesStep({ n, title, intro, groups, cfg, set, catalog, settin
   return (
     <>
       <StepTitle n={n} title={title}>{intro}</StepTitle>
-      <Segmented value={wall} onChange={setWall} options={cfg.walls.map((w) => ({ value: w.id, label: `Стена ${w.id}` }))} />
+      {cfg.walls.length > 1 && <Segmented value={wall} onChange={setWall} options={cfg.walls.map((w) => ({ value: w.id, label: `Стена ${w.id}` }))} />}
       {extra}
-      <div className="mt-4 grid gap-3">
-        {types.map((t) => {
-          const choices = widthChoices(t);
-          const w = widths[t.code] ?? defaultWidth(t);
-          return (
-            <ChoiceCard key={t.code} visual={<ModuleThumb type={t} />} title={t.name} description={t.description} note={`Ширина: ${describeWidthRule(t.width)}${t.approved ? "" : " · предварительно"}`}>
-              <span className="mt-2 flex flex-wrap items-center gap-2">
-                {choices.length > 0 ? (
-                  <select className="input h-9 w-28 text-sm" value={w ?? ""} onChange={(e) => setWidths((s) => ({ ...s, [t.code]: Number(e.target.value) }))} aria-label="Ширина">
-                    {choices.map((cw) => (
-                      <option key={cw} value={cw}>{cw} мм</option>
-                    ))}
-                  </select>
-                ) : (
-                  <span className="text-xs text-navy/50">Размеры уточнит специалист</span>
-                )}
-                <SmallButton tone="primary" disabled={!w} onClick={() => add(t)}>Добавить на стену {wall}</SmallButton>
-              </span>
-            </ChoiceCard>
-          );
-        })}
-      </div>
 
-      <h3 className="mt-6 text-sm font-semibold text-navy">На стене {wall}</h3>
-      {placed.length === 0 && <p className="mt-1 text-sm text-navy/50">Пока ничего. Добавьте модуль из списка выше.</p>}
-      <div className="mt-2 grid gap-2">
-        {placed.map((m) => (
-          <PlacedRow key={m.id} m={m} {...{ cfg, set, catalog, settings, heights, selected, setSelected }} />
-        ))}
-      </div>
+      <section className="flex flex-col gap-2">
+        <h3 className="text-sm font-semibold text-navy">
+          На стене {wall} {placed.length > 0 && <span className="font-normal text-navy/40">· {placed.length}</span>}
+        </h3>
+        {placed.length === 0 ? (
+          <p className="rounded-xl border border-dashed border-navy/15 p-3 text-sm text-navy/50">Пока пусто. Нажмите на модуль ниже, чтобы добавить его.</p>
+        ) : (
+          <div className="flex flex-col gap-1.5">
+            {placed.map((m) => (
+              <PlacedRow key={m.id} m={m} {...{ cfg, set, catalog, settings, heights, selected, setSelected }} />
+            ))}
+          </div>
+        )}
+      </section>
+
+      <section className="flex flex-col gap-2">
+        <h3 className="text-sm font-semibold text-navy">Добавить</h3>
+        <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
+          {types.map((t) => {
+            const w = defaultWidth(t);
+            return (
+              <button
+                key={t.code}
+                type="button"
+                disabled={!w}
+                onClick={() => add(t)}
+                title={t.description}
+                className="group flex min-w-0 flex-col items-center gap-1 rounded-2xl border border-navy/10 bg-white p-2 text-center transition hover:border-navy/40 disabled:opacity-50"
+              >
+                <ModuleThumb type={t} className="h-16 w-16" />
+                <span className="text-xs font-medium leading-snug text-navy [overflow-wrap:anywhere]">{t.name}</span>
+                <span className="text-[11px] text-navy/40">{w ? describeWidthRule(t.width) : "размер уточнит специалист"}</span>
+                <span className="mt-0.5 text-[11px] font-semibold text-navy/0 transition group-hover:text-navy/70">+ добавить</span>
+              </button>
+            );
+          })}
+        </div>
+      </section>
     </>
   );
 }
@@ -253,13 +263,26 @@ function PlacedRow({ m, cfg, set, catalog, selected, setSelected }: StepProps & 
   const choices = widthChoices(t);
   const mechanisms = catalog.hardwareItems.filter((h) => h.active && t.compatibleHardware?.includes(h.code));
   const hasWindow = cfg.openings.some((o) => o.kind === "window" && o.wall === m.wall);
+  const open = selected === m.id;
   return (
-    <div onClick={() => setSelected(m.id)} className={`rounded-2xl border bg-white p-3 ${selected === m.id ? "border-[#D4A017] ring-2 ring-[#D4A017]/30" : "border-navy/10"}`}>
-      <div className="flex items-center gap-3">
-        <ModuleThumb type={t} className="h-12 w-12" />
-        <span className="flex-1 text-sm font-medium text-navy">{t.name}</span>
-        <SmallButton tone="danger" onClick={() => set((c) => ({ ...c, modules: c.modules.filter((x) => x.id !== m.id), appliances: c.appliances.map((a) => (a.moduleId === m.id ? { ...a, moduleId: null } : a)) }))}>Удалить</SmallButton>
+    <div className={`rounded-2xl border bg-white ${open ? "border-[#D4A017] p-3 ring-2 ring-[#D4A017]/30" : "border-navy/10 px-2 py-1.5"}`}>
+      <div className="flex items-center gap-2">
+        <button type="button" onClick={() => setSelected(open ? null : m.id)} className="flex min-w-0 flex-1 items-center gap-2 text-left" aria-expanded={open}>
+          <ModuleThumb type={t} className="h-9 w-9 shrink-0" />
+          <span className="min-w-0 flex-1 text-sm text-navy [overflow-wrap:anywhere]">{t.name}</span>
+          <span className="shrink-0 text-xs text-navy/50">{m.width} мм</span>
+        </button>
+        <button
+          type="button"
+          aria-label="Удалить"
+          onClick={() => set((c) => ({ ...c, modules: c.modules.filter((x) => x.id !== m.id), appliances: c.appliances.map((a) => (a.moduleId === m.id ? { ...a, moduleId: null } : a)) }))}
+          className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-navy/40 hover:bg-red-50 hover:text-red-600"
+        >
+          ✕
+        </button>
       </div>
+      {open && (
+        <>
       <div className="mt-2 grid grid-cols-2 gap-2">
         <label className="flex flex-col gap-1 text-xs text-navy/60">
           Ширина
@@ -294,6 +317,8 @@ function PlacedRow({ m, cfg, set, catalog, selected, setSelected }: StepProps & 
           )}
         </div>
       )}
+        </>
+      )}
     </div>
   );
 }
@@ -312,15 +337,33 @@ export function WallLayoutExtra({ cfg, set, catalog, settings, heights }: StepPr
 
 // --- Step 8: materials -----------------------------------------------------------
 
-function Palette({ materials, kind, value, onPick }: { materials: Material[]; kind: Material["kind"]; value: string | null; onPick: (code: string) => void }) {
+function Fill({ hex, imageUrl }: { hex: string; imageUrl?: string | null }) {
+  // eslint-disable-next-line @next/next/no-img-element
+  return imageUrl ? <img src={imageUrl} alt="" className="h-full w-full object-cover" /> : <span className="block h-full w-full border border-black/5" style={{ background: hex }} />;
+}
+
+function Palette({ materials, kind, value, onPick, auto }: { materials: Material[]; kind: Material["kind"]; value: string | null; onPick: (code: string) => void; auto?: { hex: string; name: string | null; selected: boolean; onPick: () => void } }) {
   return (
-    <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
+    <div className="grid grid-cols-3 gap-2">
+      {auto && <Tile visual={<Fill hex={auto.hex} />} title="Как корпус" subtitle={auto.name ?? undefined} selected={auto.selected} onClick={auto.onPick} />}
       {materials
         .filter((m) => m.active && m.kind === kind)
         .map((m) => (
-          <ChoiceCard key={m.code} visual={<Swatch hex={m.hex} imageUrl={m.imageUrl} className="h-12 w-12" />} title={m.name} selected={value === m.code} onClick={() => onPick(m.code)} />
+          <Tile key={m.code} visual={<Fill hex={m.hex} imageUrl={m.imageUrl} />} title={m.name} selected={value === m.code} onClick={() => onPick(m.code)} />
         ))}
     </div>
+  );
+}
+
+function Section({ title, hint, children }: { title: string; hint?: string; children: React.ReactNode }) {
+  return (
+    <section className="flex flex-col gap-2">
+      <div>
+        <h3 className="text-sm font-semibold text-navy">{title}</h3>
+        {hint && <p className="text-xs text-navy/50">{hint}</p>}
+      </div>
+      {children}
+    </section>
   );
 }
 
@@ -329,38 +372,36 @@ export function MaterialsStep({ cfg, set, catalog }: StepProps) {
   const setMats = (patch: Partial<KitchenConfig["materials"]>) => set((c) => ({ ...c, materials: { ...c.materials, ...patch } }));
   const carcass = catalog.materials.find((m) => m.code === mats.carcass);
   const talls = cfg.modules.filter((m) => m.layer === "tall");
+  const hasMezz = cfg.modules.some((m) => m.layer === "mezzanine");
+  const facadeKeys = (hasMezz ? (["wallFacade", "mezzanineFacade"] as const) : (["wallFacade"] as const));
 
   return (
     <>
-      <StepTitle n={8} title="Материалы корпуса и фасадов">Все фасады гладкие, из готовых плит, без фрезеровки.</StepTitle>
-      <h3 className="text-sm font-semibold text-navy">Корпус — один для всех модулей, пеналов и антресолей</h3>
-      <div className="mt-2"><Palette materials={catalog.materials} kind="carcass" value={mats.carcass} onPick={(code) => setMats({ carcass: code })} /></div>
-
-      <h3 className="mt-6 text-sm font-semibold text-navy">Фасады нижних модулей</h3>
-      <div className="mt-2"><Palette materials={catalog.materials} kind="facade" value={mats.baseFacade} onPick={(code) => setMats({ baseFacade: code })} /></div>
-
-      {(["wallFacade", "mezzanineFacade"] as const).map((key) => (
-        <div key={key}>
-          <h3 className="mt-6 text-sm font-semibold text-navy">{key === "wallFacade" ? "Фасады верхних модулей" : "Фасады антресолей"}</h3>
-          <div className="mt-2 grid gap-2">
-            <ChoiceCard visual={<Swatch hex={carcass?.hex ?? "#eee"} className="h-12 w-12" />} title={`Как корпус${carcass ? `: ${carcass.name}` : ""}`} description="Меняется вместе с корпусом" selected={mats[key].mode === "auto"} onClick={() => setMats({ [key]: { mode: "auto" } })} />
-          </div>
-          <div className="mt-2"><Palette materials={catalog.materials} kind="facade" value={mats[key].mode === "manual" ? (mats[key] as { material: string }).material : null} onPick={(code) => setMats({ [key]: { mode: "manual", material: code } })} /></div>
-        </div>
-      ))}
-
-      {talls.length > 0 && (
-        <>
-          <h3 className="mt-6 text-sm font-semibold text-navy">Фасады пеналов</h3>
-          <p className="text-xs text-navy/50">Корпус пенала всегда как у кухни, фасад выбирается отдельно.</p>
-          {talls.map((t) => (
-            <div key={t.id} className="mt-2">
-              <p className="mb-1 text-xs text-navy/60">{catalog.modules.find((x) => x.code === t.code)?.name}, стена {t.wall}</p>
-              <Palette materials={catalog.materials} kind="facade" value={t.facade ?? null} onPick={(code) => set((c) => ({ ...c, modules: c.modules.map((m) => (m.id === t.id ? { ...m, facade: code } : m)) }))} />
-            </div>
-          ))}
-        </>
-      )}
+      <StepTitle n={8} title="Материалы">Все фасады гладкие, из готовых плит, без фрезеровки.</StepTitle>
+      <div className="flex flex-col gap-6">
+        <Section title="Корпус" hint="Один для всех модулей, пеналов и антресолей">
+          <Palette materials={catalog.materials} kind="carcass" value={mats.carcass} onPick={(code) => setMats({ carcass: code })} />
+        </Section>
+        <Section title="Фасады нижних модулей">
+          <Palette materials={catalog.materials} kind="facade" value={mats.baseFacade} onPick={(code) => setMats({ baseFacade: code })} />
+        </Section>
+        {facadeKeys.map((key) => (
+          <Section key={key} title={key === "wallFacade" ? "Фасады верхних модулей" : "Фасады антресолей"}>
+            <Palette
+              materials={catalog.materials}
+              kind="facade"
+              value={mats[key].mode === "manual" ? (mats[key] as { material: string }).material : null}
+              onPick={(code) => setMats({ [key]: { mode: "manual", material: code } })}
+              auto={{ hex: carcass?.hex ?? "#eeeeee", name: carcass?.name ?? null, selected: mats[key].mode === "auto", onPick: () => setMats({ [key]: { mode: "auto" } }) }}
+            />
+          </Section>
+        ))}
+        {talls.map((t) => (
+          <Section key={t.id} title={`Фасад: ${catalog.modules.find((x) => x.code === t.code)?.name ?? "пенал"}, стена ${t.wall}`} hint="Корпус пенала как у кухни, фасад можно выбрать отдельно">
+            <Palette materials={catalog.materials} kind="facade" value={t.facade ?? null} onPick={(code) => set((c) => ({ ...c, modules: c.modules.map((m) => (m.id === t.id ? { ...m, facade: code } : m)) }))} />
+          </Section>
+        ))}
+      </div>
     </>
   );
 }
@@ -394,12 +435,27 @@ export function HardwareStep({ cfg, set, catalog }: StepProps) {
   return (
     <>
       <StepTitle n={10} title="Фурнитура">Петли, направляющие и механизмы одного бренда.</StepTitle>
-      <div className="grid gap-2">
+      <div className="grid grid-cols-2 gap-2">
         {catalog.hardwareBrands.filter((b) => b.active).map((b) => (
-          <ChoiceCard key={b.code} visual={<span className="flex h-14 w-14 items-center justify-center rounded-lg bg-[#F4F2EE] text-xs font-bold tracking-wide text-navy">{b.name}</span>} title={b.name} selected={cfg.hardwareBrand === b.code} onClick={() => set((c) => ({ ...c, hardwareBrand: b.code }))} />
+          <Tile key={b.code} visual={<BrandLogo code={b.code} name={b.name} logoUrl={b.logoUrl ?? null} />} title={b.logoUrl ? b.name : ""} selected={cfg.hardwareBrand === b.code} onClick={() => set((c) => ({ ...c, hardwareBrand: b.code }))} />
         ))}
       </div>
     </>
+  );
+}
+
+const BRAND_COLORS: Record<string, string> = { higold: "#00A0DC", blum: "#F26522" };
+
+/** The logo uploaded in the admin panel; until then the name in the brand's colour. */
+function BrandLogo({ code, name, logoUrl }: { code: string; name: string; logoUrl: string | null }) {
+  if (logoUrl) {
+    // eslint-disable-next-line @next/next/no-img-element
+    return <img src={logoUrl} alt={name} className="h-full w-full bg-white object-contain p-4" />;
+  }
+  return (
+    <span className="flex h-full w-full items-center justify-center bg-[#F4F2EE] px-3 font-heading text-xl font-extrabold tracking-wider" style={{ color: BRAND_COLORS[code.toLowerCase()] ?? "#182B4C" }}>
+      {name.toUpperCase()}
+    </span>
   );
 }
 
@@ -481,28 +537,41 @@ function ApplianceIcon({ cat }: { cat: ApplianceCategory }) {
 
 // --- Step 12–13: countertop, apron, sink ----------------------------------------------
 
-export function CountertopStep({ cfg, set, catalog }: StepProps) {
-  const tops = catalog.materials.filter((m) => m.active && m.kind === "countertop");
+export function CountertopStep({ cfg, set, catalog, goTo }: StepProps) {
   const ct = catalog.materials.find((m) => m.code === cfg.materials.countertop);
   const hasSink = cfg.modules.some((m) => catalog.modules.find((t) => t.code === m.code)?.role === "sink");
   return (
     <>
-      <StepTitle n={12} title="Столешница, фартук и мойка">Фартук делается из того же материала, что и столешница, — отдельно его выбирать не нужно.</StepTitle>
-      <div className="grid gap-2">
-        {tops.map((m) => (
-          <ChoiceCard key={m.code} visual={<Swatch hex={m.hex} imageUrl={m.imageUrl} />} title={m.name} description="Столешница и фартук — единым комплектом" selected={cfg.materials.countertop === m.code} onClick={() => set((c) => ({ ...c, materials: { ...c.materials, countertop: m.code } }))} />
-        ))}
-      </div>
-      <div className="mt-3 w-40">
-        <MmField label="Толщина столешницы" value={cfg.materials.countertopThickness} min={12} max={80} onChange={(v) => set((c) => ({ ...c, materials: { ...c.materials, countertopThickness: v ?? 38 } }))} />
-      </div>
-      <div className="mt-4 grid gap-2">
-        <ChoiceCard visual={<Swatch hex={ct?.hex ?? "#eee"} />} title="Фартук" description={ct ? `${ct.name}, как столешница` : "Появится после выбора столешницы"} />
-        <ChoiceCard
-          visual={<svg viewBox="0 0 64 64" className="h-14 w-14" aria-hidden><rect width="64" height="64" rx="10" fill="#F4F2EE" /><rect x="12" y="26" width="40" height="16" rx="4" fill="#1E1E1E" /><path d="M32 10 v12 h8" stroke="#1E1E1E" strokeWidth={3} fill="none" /></svg>}
-          title="Мойка и смеситель"
-          description={hasSink ? "Чёрная гранитная мойка по центру модуля и чёрный смеситель. Покупаются отдельно, точный размер выреза — по модели." : "Появятся, когда вы добавите модуль под мойку."}
-        />
+      <StepTitle n={12} title="Столешница и фартук">Фартук делается из того же материала, что и столешница, отдельно его выбирать не нужно.</StepTitle>
+      <div className="flex flex-col gap-6">
+        <Section title="Столешница">
+          <Palette materials={catalog.materials} kind="countertop" value={cfg.materials.countertop} onPick={(code) => set((c) => ({ ...c, materials: { ...c.materials, countertop: code } }))} />
+          <div className="w-40">
+            <MmField label="Толщина" value={cfg.materials.countertopThickness} min={12} max={80} onChange={(v) => set((c) => ({ ...c, materials: { ...c.materials, countertopThickness: v ?? 38 } }))} />
+          </div>
+        </Section>
+        <div className="flex flex-col gap-2">
+          <InfoRow visual={<Swatch hex={ct?.hex ?? "#eeeeee"} imageUrl={ct?.imageUrl} className="h-12 w-12" />} title="Фартук">
+            <span className="text-xs text-navy/60">{ct ? `${ct.name}, в цвет столешницы. Выбирается автоматически.` : "Будет в цвет столешницы: сначала выберите её выше."}</span>
+          </InfoRow>
+          <InfoRow
+            visual={<svg viewBox="0 0 64 64" className="h-12 w-12" aria-hidden><rect width="64" height="64" rx="10" fill="#F4F2EE" /><rect x="12" y="26" width="40" height="16" rx="4" fill="#1E1E1E" /><path d="M32 10 v12 h8" stroke="#1E1E1E" strokeWidth={3} fill="none" /></svg>}
+            title="Мойка и смеситель"
+          >
+            {hasSink ? (
+              <span className="text-xs text-navy/60">Чёрная гранитная мойка и чёрный смеситель. Их покупаете вы, вырез сделаем по модели.</span>
+            ) : (
+              <>
+                <span className="text-xs text-navy/60">Мойка ставится в модуль под мойку. Его пока нет в проекте.</span>
+                {goTo && (
+                  <span>
+                    <SmallButton tone="primary" onClick={() => goTo(3)}>Добавить модуль под мойку</SmallButton>
+                  </span>
+                )}
+              </>
+            )}
+          </InfoRow>
+        </div>
       </div>
     </>
   );
