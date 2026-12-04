@@ -128,3 +128,42 @@ export function SmallButton({ children, onClick, tone = "default", disabled }: {
     </button>
   );
 }
+
+/**
+ * A compact tile for colours, materials and brands: picture on top, the
+ * name underneath on as many lines as it needs, so nothing is clipped.
+ */
+export function Tile({ visual, title, subtitle, selected, onClick }: { visual: ReactNode; title: string; subtitle?: string; selected?: boolean; onClick: () => void }) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      aria-pressed={selected}
+      className={`relative flex min-w-0 flex-col items-stretch gap-1.5 rounded-2xl border p-1.5 pb-2 text-left transition ${
+        selected ? "border-navy ring-2 ring-navy/20" : "border-navy/10 bg-white hover:border-navy/30"
+      }`}
+    >
+      <span className="block aspect-[5/3] w-full overflow-hidden rounded-xl">{visual}</span>
+      {title && <span className="px-1 text-xs font-medium leading-snug text-navy [overflow-wrap:anywhere]">{title}</span>}
+      {subtitle && <span className="-mt-1 px-1 text-[11px] leading-snug text-navy/50">{subtitle}</span>}
+      {selected && (
+        <span className="absolute right-2.5 top-2.5 flex h-5 w-5 items-center justify-center rounded-full bg-navy text-white shadow" aria-hidden>
+          <svg viewBox="0 0 12 12" className="h-3 w-3"><path d="M2.5 6.2 5 8.5l4.5-5" stroke="currentColor" strokeWidth={1.8} fill="none" strokeLinecap="round" strokeLinejoin="round" /></svg>
+        </span>
+      )}
+    </button>
+  );
+}
+
+/** A plain information row: says what follows from other choices, is not itself a choice. */
+export function InfoRow({ visual, title, children }: { visual: ReactNode; title: string; children?: ReactNode }) {
+  return (
+    <div className="flex items-start gap-3 rounded-2xl bg-navy/[0.03] p-3">
+      <span className="shrink-0">{visual}</span>
+      <span className="flex min-w-0 flex-1 flex-col gap-1 text-sm">
+        <span className="font-semibold text-navy">{title}</span>
+        {children}
+      </span>
+    </div>
+  );
+}

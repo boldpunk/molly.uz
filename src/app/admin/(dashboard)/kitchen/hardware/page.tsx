@@ -25,8 +25,8 @@ export default async function KcHardwarePage({ searchParams }: { searchParams: P
       <KcAdminNav active="/admin/kitchen/hardware" />
       <KcFormStatus searchParams={sp} />
       <form action={saveKcHardware} className="mt-6 flex max-w-4xl flex-col gap-6">
-        <FormSection title="Бренды фурнитуры" description="По ТЗ разрешены только HIGOLD и BLUM.">
-          <KcRowsEditor name="brands" columns={named} initialRows={catalog.hardwareBrands.map((b) => ({ ...b }))} newRow={{ code: "", name: "", active: true }} addLabel="Добавить бренд" />
+        <FormSection title="Бренды фурнитуры" description="По ТЗ разрешены только HIGOLD и BLUM. Логотип (PNG на белом или прозрачном фоне) клиент видит на шаге «Фурнитура»; без него показывается название.">
+          <KcRowsEditor name="brands" columns={[...named, { key: "logoUrl", label: "Логотип", type: "image" }]} initialRows={catalog.hardwareBrands.map((b) => ({ ...b, logoUrl: b.logoUrl ?? null }))} newRow={{ code: "", name: "", active: true, logoUrl: null }} addLabel="Добавить бренд" />
         </FormSection>
         <FormSection title="Механизмы" description="Угловые механизмы, корзины, подъёмники. «Покупает заказчик» — показывается на схеме, но не входит в стоимость.">
           <KcRowsEditor

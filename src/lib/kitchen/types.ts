@@ -92,6 +92,8 @@ export interface HardwareBrand {
   code: string;
   name: string;
   active: boolean;
+  /** Approved logo uploaded in the admin panel. */
+  logoUrl?: string | null;
 }
 
 export interface HardwareItem {

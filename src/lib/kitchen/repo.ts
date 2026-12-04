@@ -71,7 +71,7 @@ export async function loadCatalog(): Promise<Catalog> {
       })
     ),
     materials: materials.map((m) => ({ code: m.code, kind: m.kind, name: m.name, hex: m.hex, imageUrl: image(m.imageId), active: m.active })),
-    hardwareBrands: brands.map((b) => ({ code: b.code, name: b.name, active: b.active })),
+    hardwareBrands: brands.map((b) => ({ code: b.code, name: b.name, active: b.active, logoUrl: image(b.logoId) })),
     hardwareItems: items.map((i) => ({ code: i.code, brand: i.brand, name: i.name, customerSupplied: i.customerSupplied, active: i.active })),
     appliances: appliances.map((a) => ({ code: a.code, category: a.category, name: a.name, width: a.width, height: a.height, depth: a.depth })),
     handles: handles.map((h) => ({ code: h.code, name: h.name, active: h.active })),

@@ -24,14 +24,22 @@ import {
   WallLayoutExtra,
   type StepProps,
 } from "./steps";
-import { EstimateView, IssuesList, ModulesList } from "./summary";
+import { issueCounts, PriceCard, ProjectCheck } from "./panel";
 import { Segmented, StepTitle } from "./ui";
 
 const DRAFT_KEY = "kc-draft-v1";
 
+/** The 13 steps of §4, grouped into four stages so the client sees where they are. */
+const STAGES = [
+  { title: "Помещение", steps: [0, 1, 2] },
+  { title: "Модули", steps: [3, 4, 5, 6] },
+  { title: "Отделка", steps: [7, 8, 9, 11] },
+  { title: "Техника и заявка", steps: [10, 12] },
+] as const;
+
 const STEPS = [
   "Форма",
-  "Помещение",
+  "Размеры",
   "Оборудование",
   "Нижние модули",
   "Верхние модули",
@@ -120,7 +128,16 @@ export function KitchenConstructor({
     [cfg, catalog, analysis, settings],
   );
   const errors = analysis.issues.filter((i) => i.severity === "error").length;
-  const props: StepProps = { cfg, set, catalog, settings, heights: analysis.heights, selected, setSelected };
+  const counts = issueCounts(analysis.issues);
+  const go = (n: number) => {
+    setStep(n);
+    setTab("steps");
+    if (typeof window !== "undefined" && window.innerWidth < 1024) window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+  const props: StepProps = { cfg, set, catalog, settings, heights: analysis.heights, selected, setSelected, goTo: go };
+  const stage = STAGES.findIndex((g) => (g.steps as readonly number[]).includes(step));
+  const order = STAGES.flatMap((g) => g.steps as readonly number[]);
+  const pos = order.indexOf(step);
 
   function pick(id: string) {
     setSelected(id);
@@ -199,10 +216,9 @@ export function KitchenConstructor({
       default:
         return (
           <>
-            <StepTitle n={13} title="Итог и заявка">
-              Проверьте конфликты и расчёт. Специалист Molly Home свяжется с вами, проверит проект и назовёт точную стоимость.
+            <StepTitle n={13} title="Заявка на просчёт">
+              Специалист Molly Home проверит проект, при необходимости поправит раскладку и назовёт точную стоимость.
             </StepTitle>
-            <IssuesList issues={analysis.issues} onPick={pick} />
             {staff ? (
               <p className="rounded-xl bg-sky-50 p-3 text-sm text-sky-900">Режим сотрудника: изменения сохраняются новой версией проекта, версия клиента остаётся как была.</p>
             ) : sent ? (
@@ -219,32 +235,57 @@ export function KitchenConstructor({
   })();
 
   const nav = (
-    <div className="flex items-center justify-between gap-2 border-t border-navy/10 pt-3">
-      <button type="button" disabled={step === 0} onClick={() => setStep((s) => s - 1)} className="min-h-11 rounded-full px-4 text-sm font-semibold text-navy/70 hover:bg-navy/5 disabled:opacity-30">
-        Назад
+    <div className="flex items-center justify-between gap-2 border-t border-navy/10 pt-4">
+      <button type="button" disabled={pos <= 0} onClick={() => go(order[pos - 1])} className="min-h-11 rounded-full px-4 text-sm font-semibold text-navy/70 hover:bg-navy/5 disabled:opacity-30">
+        ← Назад
       </button>
-      <span className="text-xs text-navy/40">
-        {step + 1} из {STEPS.length}
-      </span>
-      {step < STEPS.length - 1 ? (
-        <button type="button" onClick={() => setStep((s) => s + 1)} className="min-h-11 rounded-full bg-navy px-5 text-sm font-semibold text-white hover:bg-navy/90">
-          Далее
+      {pos < order.length - 1 && (
+        <button type="button" onClick={() => go(order[pos + 1])} className="min-h-11 rounded-full bg-navy px-6 text-sm font-semibold text-white hover:bg-navy/90">
+          Далее: {STEPS[order[pos + 1]]}
         </button>
-      ) : (
-        <span className="w-20" />
       )}
     </div>
   );
 
+  const stepper = (
+    <nav aria-label="Шаги конструктора" className="flex flex-col gap-3">
+      <ol className="grid grid-cols-4 gap-1.5">
+        {STAGES.map((g, i) => {
+          const done = i < stage;
+          return (
+            <li key={g.title}>
+              <button type="button" onClick={() => go(g.steps[0])} className="flex w-full flex-col gap-1.5 text-left">
+                <span className={`h-1.5 rounded-full ${i <= stage ? "bg-navy" : "bg-navy/10"}`} />
+                <span className={`text-[11px] font-semibold leading-tight sm:text-xs ${i === stage ? "text-navy" : done ? "text-navy/60" : "text-navy/40"}`}>{g.title}</span>
+              </button>
+            </li>
+          );
+        })}
+      </ol>
+      <div className="flex flex-wrap gap-1.5">
+        {STAGES[stage].steps.map((n) => (
+          <button
+            key={n}
+            type="button"
+            onClick={() => go(n)}
+            className={`rounded-full px-3 py-1.5 text-xs font-semibold transition ${n === step ? "bg-navy text-white" : "bg-navy/5 text-navy/70 hover:bg-navy/10"}`}
+          >
+            {STEPS[n]}
+          </button>
+        ))}
+      </div>
+    </nav>
+  );
+
   const scheme = (
-    <div className="flex flex-col gap-3">
+    <div className="flex flex-col gap-2">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <Segmented value={view} onChange={setView} options={[{ value: "elevation", label: "Развёртка" }, { value: "plan", label: "План" }]} />
+        <Segmented value={view} onChange={setView} options={[{ value: "elevation", label: "Стены" }, { value: "plan", label: "Вид сверху" }]} />
         {view === "elevation" && cfg.walls.length > 1 && (
           <Segmented
             value={focusWall ?? "all"}
             onChange={(v) => setFocusWall(v === "all" ? null : (v as WallId))}
-            options={[{ value: "all", label: "Все" }, ...cfg.walls.map((w) => ({ value: w.id as string, label: `Стена ${w.id}` }))]}
+            options={[{ value: "all", label: "Все" }, ...cfg.walls.map((w) => ({ value: w.id as string, label: w.id }))]}
           />
         )}
       </div>
@@ -255,72 +296,66 @@ export function KitchenConstructor({
           <PlanView cfg={cfg} scene={scene} selected={selected} onSelect={pick} />
         )}
       </div>
-      <p className="text-xs text-navy/50">
-        Схема условная, без мелких деталей. Красным отмечены конфликты, штриховкой — техническая зона. Нажмите на модуль, чтобы изменить его.
-      </p>
+      <p className="text-[11px] text-navy/40">Схема условная. Красным отмечены конфликты. Нажмите на модуль, чтобы изменить его.</p>
+    </div>
+  );
+
+  const actions = staff ? (
+    <div className="flex flex-col gap-2">
+      <label className="flex flex-col gap-1 text-xs text-navy/60">
+        Что изменено
+        <textarea className="input text-sm" rows={2} value={staffNote} onChange={(e) => setStaffNote(e.target.value)} maxLength={500} />
+      </label>
+      <button type="button" disabled={staffSave.busy || !staffNote.trim()} onClick={saveStaff} className="min-h-11 rounded-full bg-navy px-5 text-sm font-semibold text-white hover:bg-navy/90 disabled:opacity-50">
+        {staffSave.busy ? "Сохраняем…" : "Сохранить новую версию"}
+      </button>
+      {staffSave.msg && <p className="text-xs text-emerald-700">{staffSave.msg}</p>}
+      {staffSave.error && <p className="text-xs text-red-600">{staffSave.error}</p>}
+      <a href={`/admin/kitchen/projects/${staff.projectId}`} className="text-center text-xs text-navy/50 underline">Вернуться к проекту</a>
+    </div>
+  ) : (
+    <div className="flex flex-col gap-2">
+      {step !== STEPS.length - 1 && !sent && (
+        <button type="button" onClick={() => go(STEPS.length - 1)} className="min-h-12 rounded-full bg-navy px-6 text-sm font-semibold text-white hover:bg-navy/90">
+          Отправить на просчёт
+        </button>
+      )}
+      <div className="flex flex-wrap justify-center gap-x-4 gap-y-1 text-xs">
+        <button type="button" disabled={link.busy} onClick={getLink} className="text-navy/70 underline underline-offset-2 hover:text-navy disabled:opacity-50">
+          {link.busy ? "Сохраняем…" : "Ссылка на проект"}
+        </button>
+        <button type="button" disabled={link.busy} onClick={downloadPdf} className="text-navy/70 underline underline-offset-2 hover:text-navy disabled:opacity-50">
+          Скачать PDF
+        </button>
+        <button type="button" onClick={reset} className="text-navy/40 underline underline-offset-2 hover:text-navy/70">
+          Начать заново
+        </button>
+      </div>
+      {link.url && (
+        <p className="break-all rounded-xl bg-navy/[0.03] p-2 text-xs text-navy/70">
+          Ссылка скопирована: <a className="underline" href={link.url}>{link.url}</a>
+        </p>
+      )}
+      {link.error && <p className="text-xs text-red-600">{link.error}</p>}
     </div>
   );
 
   const total = (
-    <div className="flex flex-col gap-4">
-      <section className="rounded-2xl border border-navy/10 bg-white p-4">
-        <h3 className="mb-2 text-sm font-semibold text-navy">Расчёт</h3>
-        <EstimateView analysis={analysis} cfg={cfg} set={set} />
-      </section>
-      <section className="rounded-2xl border border-navy/10 bg-white p-4">
-        <h3 className="mb-2 text-sm font-semibold text-navy">
-          Проверка проекта {errors > 0 && <span className="ml-1 rounded-full bg-red-600 px-2 py-0.5 text-[11px] text-white">{errors}</span>}
-        </h3>
-        <IssuesList issues={analysis.issues} onPick={pick} />
-      </section>
-      <section className="rounded-2xl border border-navy/10 bg-white p-4">
-        <h3 className="mb-2 text-sm font-semibold text-navy">Модули</h3>
-        <ModulesList cfg={cfg} catalog={catalog} selected={selected} onPick={pick} />
-      </section>
-      {staff ? (
-        <div className="flex flex-col gap-2 rounded-2xl border border-navy/10 bg-white p-4">
-          <label className="flex flex-col gap-1 text-xs text-navy/60">
-            Что изменено
-            <textarea className="input text-sm" rows={2} value={staffNote} onChange={(e) => setStaffNote(e.target.value)} maxLength={500} />
-          </label>
-          <button type="button" disabled={staffSave.busy || !staffNote.trim()} onClick={saveStaff} className="min-h-11 rounded-full bg-navy px-5 text-sm font-semibold text-white hover:bg-navy/90 disabled:opacity-50">
-            {staffSave.busy ? "Сохраняем…" : "Сохранить новую версию"}
-          </button>
-          {staffSave.msg && <p className="text-xs text-emerald-700">{staffSave.msg}</p>}
-          {staffSave.error && <p className="text-xs text-red-600">{staffSave.error}</p>}
-          <a href={`/admin/kitchen/projects/${staff.projectId}`} className="text-center text-xs text-navy/50 underline">Вернуться к проекту</a>
-        </div>
-      ) : (
-      <div className="flex flex-col gap-2">
-        {step !== STEPS.length - 1 && !sent && (
-          <button type="button" onClick={() => { setStep(STEPS.length - 1); setTab("steps"); }} className="min-h-12 rounded-full bg-navy px-6 text-sm font-semibold text-white hover:bg-navy/90">
-            Отправить на просчёт
-          </button>
-        )}
-        <div className="grid grid-cols-2 gap-2">
-          <button type="button" disabled={link.busy} onClick={getLink} className="min-h-11 rounded-full border border-navy/15 px-3 text-sm font-semibold text-navy hover:bg-navy/5 disabled:opacity-50">
-            {link.busy ? "Сохраняем…" : "Ссылка на проект"}
-          </button>
-          <button type="button" disabled={link.busy} onClick={downloadPdf} className="min-h-11 rounded-full border border-navy/15 px-3 text-sm font-semibold text-navy hover:bg-navy/5 disabled:opacity-50">
-            Скачать PDF
-          </button>
-        </div>
-        {link.url && (
-          <p className="break-all rounded-xl bg-navy/[0.03] p-2 text-xs text-navy/70">
-            Ссылка скопирована: <a className="underline" href={link.url}>{link.url}</a>
-          </p>
-        )}
-        {link.error && <p className="text-xs text-red-600">{link.error}</p>}
-        <button type="button" onClick={reset} className="text-xs text-navy/40 underline hover:text-navy/70">
-          Начать заново
-        </button>
+    <div className="flex flex-col gap-4 rounded-2xl border border-navy/10 bg-white p-4">
+      <PriceCard analysis={analysis} cfg={cfg} set={set} />
+      <div className="border-t border-navy/10 pt-3">
+        <p className="mb-2 text-sm font-semibold text-navy">
+          Проверка проекта
+          {counts.conflicts > 0 && <span className="ml-2 rounded-full bg-red-600 px-2 py-0.5 text-[11px] text-white">{counts.conflicts}</span>}
+        </p>
+        <ProjectCheck issues={analysis.issues} onPick={pick} onStep={go} />
       </div>
-      )}
+      <div className="border-t border-navy/10 pt-3">{actions}</div>
     </div>
   );
 
   return (
-    <div className="mx-auto w-full max-w-[1600px] px-4 pb-24 pt-6 lg:px-6">
+    <div className="mx-auto w-full max-w-[1400px] px-4 pb-28 pt-6 lg:px-6 lg:pb-12">
       {staff && (
         <p className="mb-4 rounded-xl bg-sky-50 p-3 text-sm text-sky-900">
           Правка проекта {staff.number ?? ""} (основа: версия №{staff.revision}). Сохранение создаёт новую версию сотрудника.
@@ -331,61 +366,41 @@ export function KitchenConstructor({
           Раздел скрыт от клиентов. Вы видите его как администратор; включить можно в админке, раздел «Конструктор кухни».
         </p>
       )}
-      <header className="mb-4">
+      <header className="mb-5">
         <h1 className="font-heading text-2xl font-bold text-navy md:text-3xl">Соберите кухню онлайн</h1>
-        <p className="mt-1 max-w-2xl text-sm text-navy/60">
-          Укажите размеры помещения, расставьте модули и выберите материалы. Конструктор проверит раскладку и покажет предварительную стоимость.
-        </p>
+        <p className="mt-1 max-w-2xl text-sm text-navy/60">Размеры, модули и материалы, а предварительная цена считается сразу.</p>
       </header>
 
-      {/* Step chips */}
-      <nav className="-mx-4 mb-4 overflow-x-auto px-4 lg:mx-0 lg:px-0" aria-label="Шаги конструктора">
-        <ol className="flex gap-1.5">
-          {STEPS.map((s, i) => (
-            <li key={s}>
-              <button
-                type="button"
-                onClick={() => { setStep(i); setTab("steps"); }}
-                className={`whitespace-nowrap rounded-full px-3 py-1.5 text-xs font-semibold transition ${i === step ? "bg-navy text-white" : "bg-navy/5 text-navy/70 hover:bg-navy/10"}`}
-              >
-                {i + 1}. {s}
-              </button>
-            </li>
-          ))}
-        </ol>
-      </nav>
-
-      {/* Mobile tabs */}
-      <div className="mb-4 lg:hidden">
-        <Segmented
-          value={tab}
-          onChange={setTab}
-          options={[
-            { value: "steps", label: "Шаги" },
-            { value: "scheme", label: errors ? `Схема · ${errors}` : "Схема" },
-            { value: "total", label: "Итог" },
-          ]}
-        />
-      </div>
-
-      <div className="grid gap-6 lg:grid-cols-[minmax(320px,380px)_minmax(0,1fr)_minmax(300px,340px)]">
-        <section className={`${tab === "steps" ? "flex" : "hidden"} flex-col gap-4 lg:flex`}>
-          {stepBody}
+      <div className="grid gap-6 lg:grid-cols-[minmax(360px,440px)_minmax(0,1fr)]">
+        <section className={`${tab === "steps" ? "flex" : "hidden"} flex-col gap-5 lg:flex`}>
+          {stepper}
+          <div className="flex flex-col gap-4">{stepBody}</div>
           {nav}
         </section>
-        <section className={`${tab === "scheme" ? "block" : "hidden"} lg:sticky lg:top-24 lg:block lg:self-start`}>{scheme}</section>
-        <aside className={`${tab === "total" ? "block" : "hidden"} lg:block`}>{total}</aside>
+
+        <div className={`${tab === "steps" ? "hidden" : "flex"} flex-col gap-4 lg:sticky lg:top-24 lg:flex lg:self-start`}>
+          <div className={`${tab === "scheme" ? "block" : "hidden"} lg:block`}>{scheme}</div>
+          <div className={`${tab === "total" ? "block" : "hidden"} lg:block`}>{total}</div>
+        </div>
       </div>
 
-      {/* Mobile sticky total */}
-      <div className="fixed inset-x-0 bottom-0 z-30 flex items-center justify-between gap-3 border-t border-navy/10 bg-white/95 px-4 py-3 backdrop-blur lg:hidden">
-        <div className="min-w-0">
-          <p className="text-[11px] text-navy/50">Предварительно</p>
-          <p className="truncate font-heading text-lg font-bold text-navy">{formatSum(analysis.estimate.total)}</p>
+      {/* Mobile: one bar with the price and the three views */}
+      <div className="fixed inset-x-0 bottom-0 z-30 border-t border-navy/10 bg-white/95 px-4 pb-[max(env(safe-area-inset-bottom),0.5rem)] pt-2 backdrop-blur lg:hidden">
+        <div className="mb-2 flex items-baseline justify-between gap-3">
+          <span className="text-[11px] text-navy/50">Предварительно</span>
+          <span className="font-heading text-lg font-bold text-navy">{formatSum(analysis.estimate.total)}</span>
         </div>
-        <button type="button" onClick={() => { setTab("total"); }} className="min-h-11 shrink-0 rounded-full border border-navy/15 px-4 text-sm font-semibold text-navy">
-          {errors ? `Конфликты: ${errors}` : "Итог"}
-        </button>
+        <div className="grid grid-cols-3 gap-1 rounded-full bg-navy/[0.05] p-1">
+          {([
+            ["steps", "Шаги"],
+            ["scheme", "Схема"],
+            ["total", counts.conflicts ? `Итог · ${counts.conflicts}` : "Итог"],
+          ] as const).map(([v, label]) => (
+            <button key={v} type="button" onClick={() => setTab(v)} className={`min-h-9 rounded-full text-sm ${tab === v ? "bg-white font-semibold text-navy shadow-sm" : "text-navy/60"}`}>
+              {label}
+            </button>
+          ))}
+        </div>
       </div>
     </div>
   );

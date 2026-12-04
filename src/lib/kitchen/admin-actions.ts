@@ -95,7 +95,7 @@ export async function saveKcMaterials(formData: FormData) {
 export async function saveKcHardware(formData: FormData) {
   const admin = await requireRole(ROLES.catalog);
   await guarded("/admin/kitchen/hardware", async () => {
-    const brands = parseRows(formData.get("brands")).map((r) => parseNamedRow(r, "Бренд"));
+    const brands = parseRows(formData.get("brands")).map((r) => ({ ...parseNamedRow(r, "Бренд"), logoUrl: typeof r.logoUrl === "string" && r.logoUrl ? r.logoUrl : null }));
     const items = parseRows(formData.get("items")).map((r) => ({
       ...parseNamedRow(r, "Механизм"),
       brand: typeof r.brand === "string" ? r.brand : "",
@@ -103,7 +103,10 @@ export async function saveKcHardware(formData: FormData) {
     }));
     const handles = parseRows(formData.get("handles")).map((r) => parseNamedRow(r, "Ручка"));
     const appliances = parseRows(formData.get("appliances")).map(parseApplianceRow);
-    for (const b of brands) await db.insert(kcHardwareBrands).values(b).onConflictDoUpdate({ target: kcHardwareBrands.code, set: b });
+    for (const { logoUrl, ...b } of brands) {
+      const row = { ...b, logoId: await mediaIdFor(logoUrl, b.name) };
+      await db.insert(kcHardwareBrands).values(row).onConflictDoUpdate({ target: kcHardwareBrands.code, set: row });
+    }
     for (const it of items) await db.insert(kcHardwareItems).values(it).onConflictDoUpdate({ target: kcHardwareItems.code, set: it });
     for (const h of handles) await db.insert(kcHandleTypes).values(h).onConflictDoUpdate({ target: kcHandleTypes.code, set: h });
     for (const a of appliances) await db.insert(kcApplianceModels).values(a).onConflictDoUpdate({ target: kcApplianceModels.code, set: a });
