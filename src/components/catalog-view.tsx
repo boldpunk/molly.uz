@@ -28,10 +28,13 @@ export function CatalogView({
   category,
   categories: allCategories,
   products,
+  promo,
 }: {
   category: Category | null;
   categories: Category[];
   products: Product[];
+  /** Optional block under the banner, e.g. the kitchen constructor entry. */
+  promo?: React.ReactNode;
 }) {
   const [colour, setColour] = useState<string | "all">("all");
   const [hardware, setHardware] = useState<string | "all">("all");
@@ -117,6 +120,7 @@ export function CatalogView({
         }
         shots={bannerShots}
       />
+      {promo}
 
       {/* Category tabs */}
       <div ref={tabsRef} className="no-scrollbar relative -mx-6 mt-6 flex gap-2 overflow-x-auto scroll-smooth px-6 pb-2">
