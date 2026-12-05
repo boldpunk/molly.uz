@@ -28,7 +28,7 @@ export default function TermsPage() {
   return (
     <>
     <PageHero eyebrow="Документы" title="Условия использования сайта" text="Действует с 2026 года" />
-    <article className="mx-auto max-w-3xl px-6 pb-16 pt-6">
+    <article className="mx-auto max-w-3xl px-5 sm:px-6 pb-16 pt-6">
 
       <Section title="1. Общие положения">
         <p>

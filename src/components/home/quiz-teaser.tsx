@@ -5,7 +5,7 @@ import { Reveal } from "@/components/reveal";
 
 export function QuizTeaser() {
   return (
-    <section className="mx-auto max-w-7xl px-4 pb-20 sm:px-6">
+    <section className="mx-auto max-w-7xl px-5 pb-14 sm:pb-20 sm:px-6">
       <Reveal className="relative isolate overflow-hidden rounded-[2rem] bg-navy px-6 py-10 text-white sm:px-12 sm:py-12">
         {/* A strip of measuring tape along the top edge */}
         <div
@@ -28,7 +28,7 @@ export function QuizTeaser() {
               Четыре вопроса — и у вас подборка моделей под ваш интерьер. Начните с комнаты:
             </p>
           </div>
-          <div className="grid grid-cols-2 gap-3">
+          <div className="grid gap-3 sm:grid-cols-2">
             {ROOMS.map((r) => {
               const Icon = getCategoryIcon(r.categories[0]);
               return (
@@ -41,8 +41,8 @@ export function QuizTeaser() {
                     <Icon className="h-6 w-6" />
                   </span>
                   <span className="min-w-0 flex-1">
-                    <span className="block truncate font-semibold">{r.label}</span>
-                    <span className="block truncate text-xs text-white/50 transition group-hover:text-navy/55">{r.note}</span>
+                    <span className="block font-semibold leading-tight">{r.label}</span>
+                    <span className="block truncate text-xs text-white/60 transition group-hover:text-navy/65">{r.note}</span>
                   </span>
                   <span aria-hidden className="transition group-hover:translate-x-1">→</span>
                 </Link>

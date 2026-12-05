@@ -17,6 +17,8 @@
   --color-rust: #9c3d22;
   --color-clay: #c77d52;
   --color-clay-light: #f3dccb;
+  /* Clay deep enough for small text on white/cream (4.9:1, WCAG AA). */
+  --color-clay-deep: #a65d33;
   --color-sage: #7c8f76;
   --color-sage-light: #e4ebe0;
 
@@ -38,6 +40,7 @@
   --color-rust: var(--color-rust);
   --color-clay: var(--color-clay);
   --color-clay-light: var(--color-clay-light);
+  --color-clay-deep: var(--color-clay-deep);
   --color-sage: var(--color-sage);
   --color-sage-light: var(--color-sage-light);
   --color-accent: var(--color-accent);
@@ -107,13 +110,17 @@ body {
   font-family: var(--font-sans), system-ui, sans-serif;
 }
 
-/* Keyboard focus gets a soft clay ring; a mouse click shows nothing. */
-:focus-visible {
-  outline: 2px solid var(--color-clay);
-  outline-offset: 3px;
-}
-:focus:not(:focus-visible) {
-  outline: none;
+/* Keyboard focus gets a soft clay ring; a mouse click shows nothing. Kept in
+   the base layer so a field that draws its own focus state (outline-none on
+   an input inside a rounded search pill) is not boxed in by a second ring. */
+@layer base {
+  :focus-visible {
+    outline: 2px solid var(--color-clay);
+    outline-offset: 3px;
+  }
+  :focus:not(:focus-visible) {
+    outline: none;
+  }
 }
 
 ::selection {
@@ -131,7 +138,7 @@ h4,
 
 @layer components {
   .input {
-    @apply w-full rounded-md border border-navy/15 bg-white px-3 py-2 text-sm text-navy outline-none transition;
+    @apply w-full rounded-xl border border-navy/15 bg-white px-3.5 py-2.5 text-sm text-navy outline-none transition;
     @apply focus:border-navy/40 focus:ring-2 focus:ring-navy/[0.06];
   }
 
@@ -172,8 +179,17 @@ h4,
     @apply bg-white;
   }
 
+  /* A row of call-to-action buttons: stacked full-width on phones so both
+     buttons line up, side by side from the small breakpoint. */
+  .btn-row {
+    @apply flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center;
+  }
+  .btn-row > .btn {
+    @apply w-full sm:w-auto;
+  }
+
   .eyebrow {
-    @apply inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-clay;
+    @apply inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-clay-deep;
   }
   .eyebrow::before {
     content: "";

@@ -123,7 +123,7 @@ export function Header({
         }`}
       >
         <div
-          className={`mx-auto flex max-w-7xl items-center gap-3 px-4 transition-[height] duration-300 md:px-6 ${
+          className={`mx-auto flex max-w-7xl items-center gap-3 px-5 transition-[height] duration-300 md:px-6 ${
             scrolled ? "h-16" : "h-20"
           }`}
         >
@@ -199,7 +199,7 @@ export function Header({
                       </Link>
                     </div>
                     <div className="mt-4 flex items-center justify-between border-t border-navy/10 pt-4 text-sm">
-                      <span className="text-navy/55">Изготавливаем мебель по вашим размерам</span>
+                      <span className="text-navy/65">Изготавливаем мебель по вашим размерам</span>
                       <Link href="/catalog" className="inline-flex items-center gap-1.5 font-semibold text-navy hover:text-clay">
                         Все товары <Icon d={ICONS.arrow} className="h-4 w-4" />
                       </Link>
@@ -300,7 +300,7 @@ export function Header({
                 </button>
               </div>
 
-              <p className="px-1 text-[11px] font-semibold uppercase tracking-[0.16em] text-clay">Каталог</p>
+              <p className="px-1 text-[11px] font-semibold uppercase tracking-[0.16em] text-clay-deep">Каталог</p>
               <nav className="mt-3 grid grid-cols-2 gap-2.5">
                 {categories.map((cat) => {
                   const image = categoryImage(cat);

@@ -8,7 +8,7 @@ export async function NotFoundView() {
 
   return (
     <div className="overflow-x-clip">
-      <section className="relative isolate mx-auto grid max-w-7xl items-center gap-12 px-6 py-14 sm:py-20 lg:grid-cols-[1fr_1.05fr]">
+      <section className="relative isolate mx-auto grid max-w-7xl items-center gap-12 px-5 sm:px-6 py-14 sm:py-20 lg:grid-cols-[1fr_1.05fr]">
         <div aria-hidden className="absolute -left-24 top-10 -z-10 h-72 w-72 rounded-full bg-cream blur-3xl" />
         <div className="animate-fade-up">
           <span className="eyebrow">Ошибка 404</span>
@@ -58,7 +58,7 @@ export async function NotFoundView() {
 
       {featured.length > 0 && (
         <section className="bg-cream-light/70 py-16">
-          <div className="mx-auto max-w-7xl px-6">
+          <div className="mx-auto max-w-7xl px-5 sm:px-6">
             <div className="flex flex-wrap items-end justify-between gap-4">
               <h2 className="font-heading text-2xl font-bold tracking-tight text-navy sm:text-3xl">
                 Пока вы здесь — модели, которые выбирают

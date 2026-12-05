@@ -15,7 +15,7 @@ function initials(name: string): string {
 /** The person behind the brand — a portrait beside their story. */
 export function FounderSection({ founder }: { founder: Founder }) {
   return (
-    <section className="mx-auto max-w-7xl px-4 sm:px-6">
+    <section className="mx-auto max-w-7xl px-5 sm:px-6">
       <div className="relative isolate grid overflow-hidden rounded-[2rem] bg-navy text-white lg:grid-cols-[0.85fr_1.15fr]">
         <div aria-hidden className="absolute -right-24 -top-24 -z-10 h-80 w-80 rounded-full bg-clay/25 blur-3xl" />
 

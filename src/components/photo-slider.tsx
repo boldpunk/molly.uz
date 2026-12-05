@@ -35,7 +35,7 @@ export function PhotoSlider({ items }: { items: SlidePhoto[] }) {
         type="button"
         aria-label="Назад"
         onClick={() => scroll(-1)}
-        className="absolute -left-3 top-1/2 z-10 hidden h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full border border-navy/10 bg-white text-navy/50 shadow-sm transition hover:text-navy sm:flex"
+        className="absolute left-3 top-1/2 z-10 hidden h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-navy shadow-lg backdrop-blur transition hover:bg-navy hover:text-white sm:flex"
       >
         <ChevronIcon direction="left" />
       </button>
@@ -43,19 +43,19 @@ export function PhotoSlider({ items }: { items: SlidePhoto[] }) {
         type="button"
         aria-label="Далее"
         onClick={() => scroll(1)}
-        className="absolute -right-3 top-1/2 z-10 hidden h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full border border-navy/10 bg-white text-navy/50 shadow-sm transition hover:text-navy sm:flex"
+        className="absolute right-3 top-1/2 z-10 hidden h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-navy shadow-lg backdrop-blur transition hover:bg-navy hover:text-white sm:flex"
       >
         <ChevronIcon direction="right" />
       </button>
 
       <div
         ref={trackRef}
-        className="flex gap-4 overflow-x-auto scroll-smooth pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        className="-mx-5 flex snap-x snap-mandatory scroll-px-5 gap-4 overflow-x-auto scroll-smooth px-5 pb-1 [scrollbar-width:none] sm:mx-0 sm:scroll-px-0 sm:px-0 [&::-webkit-scrollbar]:hidden"
       >
         {items.map((item, i) => (
           <div
             key={i}
-            className="group relative aspect-[4/3] w-[280px] shrink-0 overflow-hidden rounded-xl sm:w-[320px]"
+            className="group relative aspect-[4/3] w-[78%] shrink-0 snap-start overflow-hidden rounded-3xl sm:w-[320px]"
           >
             <Image
               src={item.src}
@@ -64,8 +64,8 @@ export function PhotoSlider({ items }: { items: SlidePhoto[] }) {
               sizes="320px"
               className="object-cover transition duration-500 group-hover:scale-105"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-navy/60 via-navy/0 to-navy/0" />
-            <span className="absolute bottom-3 left-4 text-sm font-medium text-white">
+            <div className="absolute inset-0 bg-gradient-to-t from-ink/60 via-ink/0 to-ink/0" />
+            <span className="absolute bottom-4 left-4 rounded-full bg-white/90 px-3 py-1 text-xs font-semibold text-navy backdrop-blur">
               {item.caption}
             </span>
           </div>

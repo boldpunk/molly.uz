@@ -55,7 +55,7 @@ export default async function AboutPage() {
       <div className="mt-10">
         <FounderSection founder={founder} />
       </div>
-      <article className="mx-auto max-w-4xl px-6 py-16">
+      <article className="mx-auto max-w-4xl px-5 sm:px-6 py-16">
         <PageBlocks blocks={rest} />
       </article>
     </>

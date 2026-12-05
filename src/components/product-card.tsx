@@ -95,13 +95,13 @@ export function ProductCard({
       <div className="flex flex-1 flex-col px-3 pb-4 pt-4 sm:px-4">
         {/* The eyebrow and spec rows always take their space, so names and
             prices line up across a row whatever each product has filled in. */}
-        <span className="truncate text-[11px] font-semibold uppercase tracking-[0.14em] text-clay">
+        <span className="truncate text-[11px] font-semibold uppercase tracking-[0.14em] text-clay-deep">
           {eyebrow}
         </span>
-        <h3 className="mt-1 line-clamp-1 font-heading text-base font-semibold text-navy transition group-hover:text-clay sm:text-lg">
+        <h3 className="mt-1 line-clamp-2 font-heading text-base font-semibold text-navy transition group-hover:text-clay sm:text-lg">
           {product.name}
         </h3>
-        <p className="mt-1 line-clamp-2 min-h-8 text-xs text-navy/55">{product.specLine}</p>
+        <p className="mt-1 line-clamp-2 min-h-8 text-xs text-navy/65">{product.specLine}</p>
 
         <div className="mt-auto flex flex-wrap items-end justify-between gap-2 pt-3">
           {price ? (
@@ -117,8 +117,8 @@ export function ProductCard({
                 {product.pricingMode === "per_metre" && (
                   <>
                     {/* Too narrow for one line on phones — the unit drops below */}
-                    <span className="block text-xs font-medium text-navy/50 sm:hidden">за пог.м</span>
-                    <span className="hidden text-xs font-medium text-navy/50 sm:inline"> / пог.м</span>
+                    <span className="block text-xs font-medium text-navy/65 sm:hidden">за пог.м</span>
+                    <span className="hidden text-xs font-medium text-navy/65 sm:inline"> / пог.м</span>
                   </>
                 )}
               </span>
@@ -140,7 +140,7 @@ export function ProductCard({
                 />
               ))}
               {swatches.length > MAX_SWATCHES && (
-                <span className="pl-2.5 text-[11px] font-medium text-navy/50">
+                <span className="pl-2.5 text-[11px] font-medium text-navy/65">
                   +{swatches.length - MAX_SWATCHES}
                 </span>
               )}

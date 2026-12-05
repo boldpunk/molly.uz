@@ -17,10 +17,10 @@ export function Footer({
   return (
     <footer className="relative mt-16 print:hidden overflow-hidden bg-navy text-cream">
       <div aria-hidden className="pointer-events-none absolute -right-32 -top-32 h-80 w-80 rounded-full bg-clay/15 blur-3xl" />
-      <div className="relative mx-auto grid max-w-7xl grid-cols-2 gap-8 px-6 py-14 md:grid-cols-4">
-        <div>
+      <div className="relative mx-auto grid max-w-7xl grid-cols-2 gap-8 px-5 sm:px-6 py-14 md:grid-cols-4">
+        <div className="col-span-2 md:col-span-1">
           <Logo width={176} tone="cream" src={logoSrc} scale={logoScale} />
-          <p className="mt-4 text-sm text-cream/60">
+          <p className="mt-4 max-w-xs text-sm text-cream/60">
             Производитель комфортной мебели для дома. Современные технологии,
             лояльный бренд.
           </p>
@@ -101,14 +101,14 @@ export function Footer({
                 </span>
                 <span className="min-w-0">
                   <span className="block whitespace-nowrap text-sm font-semibold text-cream transition group-hover:text-navy">Статус заявки</span>
-                  <span className="block whitespace-nowrap text-xs text-cream/55 transition group-hover:text-navy/60">в Telegram-боте</span>
+                  <span className="block whitespace-nowrap text-xs text-cream/55 transition group-hover:text-navy/70">в Telegram-боте</span>
                 </span>
               </a>
             </li>
           </ul>
         </div>
       </div>
-      <div className="relative mx-auto flex max-w-7xl flex-col items-center gap-4 border-t border-cream/10 px-6 pb-24 pt-5 text-xs text-cream/45 md:flex-row md:justify-between md:pb-5">
+      <div className="relative mx-auto flex max-w-7xl flex-col items-center gap-4 border-t border-cream/10 px-5 sm:px-6 pb-24 pt-5 text-xs text-cream/60 md:flex-row md:justify-between md:pb-5">
         <span className="text-[13px] text-cream/55">© {new Date().getFullYear()} Molly Home</span>
         <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 whitespace-nowrap">
           <Link href="/privacy" className="transition hover:text-white">
@@ -126,7 +126,7 @@ export function Footer({
         >
           <span>Дизайн и разработка —</span>
           <span className="font-semibold text-[#c8f135]">@boldpunk</span>
-          <span className="hidden font-mono text-[12px] text-cream/45 sm:inline">boldstudio.uz</span>
+          <span className="hidden font-mono text-[12px] text-cream/60 sm:inline">boldstudio.uz</span>
           <svg
             viewBox="0 0 24 24"
             fill="none"

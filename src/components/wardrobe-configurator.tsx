@@ -663,7 +663,7 @@ export function WardrobeConfigurator({
 
   if (status === "submitted") {
     return (
-      <div className="mx-auto max-w-xl px-6 py-20 text-center">
+      <div className="mx-auto max-w-xl px-5 sm:px-6 py-20 text-center">
         <span className="mx-auto flex h-20 w-20 animate-fade-up items-center justify-center rounded-full bg-sage-light text-sage">
           <svg viewBox="0 0 24 24" fill="none" className="h-10 w-10" aria-hidden>
             <path d="M5 12.5l4.5 4.5L19 7.5" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
@@ -671,7 +671,7 @@ export function WardrobeConfigurator({
         </span>
         <h1 className="mt-6 font-heading text-3xl font-bold tracking-tight text-navy">Заявка отправлена</h1>
         {orderNumber && (
-          <p className="mt-2 text-sm font-medium text-navy/50">
+          <p className="mt-2 text-sm font-medium text-navy/65">
             Номер заявки: <span className="text-navy">{orderNumber}</span>
           </p>
         )}
@@ -697,13 +697,13 @@ export function WardrobeConfigurator({
     <div className="pb-16">
       <div className="hidden px-4 print:block">
         <p className="font-heading text-2xl font-bold text-navy">Molly Home — шкаф по вашей конфигурации</p>
-        <p className="mt-1 text-sm text-navy/60">
+        <p className="mt-1 text-sm text-navy/70">
           {widthMm} × {HEIGHT_MM} × {DEPTH_MM} мм · molly.uz/configurator/shkaf
         </p>
       </div>
 
       {/* Title */}
-      <section className="mx-auto max-w-7xl px-4 pt-6 sm:px-6 print:hidden">
+      <section className="mx-auto max-w-7xl px-5 pt-6 sm:px-6 print:hidden">
         <div className="relative isolate overflow-hidden rounded-[2rem] bg-navy px-6 py-10 text-white sm:px-12">
           <div aria-hidden className="absolute -right-20 -top-24 -z-10 h-72 w-72 rounded-full bg-clay/30 blur-3xl" />
           <div aria-hidden className="absolute -bottom-32 left-1/3 -z-10 h-72 w-72 rounded-full bg-sage/25 blur-3xl" />
@@ -739,7 +739,7 @@ export function WardrobeConfigurator({
         </div>
       </section>
 
-      <div className="mx-auto mt-8 grid max-w-7xl gap-8 px-4 sm:px-6 lg:grid-cols-[1.35fr_1fr]">
+      <div className="mx-auto mt-8 grid max-w-7xl gap-8 px-5 sm:px-6 lg:grid-cols-[1.35fr_1fr]">
         {/* Stage */}
         <div className="lg:sticky lg:top-24 lg:self-start">
           <div className="rounded-[2rem] bg-cream-light p-4 sm:p-6">
@@ -761,7 +761,7 @@ export function WardrobeConfigurator({
                     }}
                     aria-pressed={view === v}
                     className={`rounded-full px-4 py-2 text-sm font-medium transition ${
-                      view === v ? "bg-navy text-white shadow" : "text-navy/60 hover:text-navy"
+                      view === v ? "bg-navy text-white shadow" : "text-navy/70 hover:text-navy"
                     }`}
                   >
                     {label}
@@ -797,7 +797,7 @@ export function WardrobeConfigurator({
             {view === "interior" && selectedKind && selected !== null ? (
               <div key={selected} className="mt-4 animate-fade-up rounded-3xl bg-white p-4 shadow-lg shadow-navy/5">
                 <p className="text-sm font-semibold text-navy">
-                  Секция {selected + 1} <span className="font-normal text-navy/50">· {SECTIONS[selectedKind].hint}</span>
+                  Секция {selected + 1} <span className="font-normal text-navy/65">· {SECTIONS[selectedKind].hint}</span>
                 </p>
                 <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-4">
                   {SECTION_ORDER.map((k) => (
@@ -808,7 +808,7 @@ export function WardrobeConfigurator({
                 </div>
               </div>
             ) : (
-              <p className="mt-4 text-center text-xs text-navy/50 print:hidden">
+              <p className="mt-4 text-center text-xs text-navy/65 print:hidden">
                 {view === "facade"
                   ? "Нажмите на фасад, чтобы открыть его и заглянуть внутрь"
                   : view === "interior"
@@ -842,7 +842,7 @@ export function WardrobeConfigurator({
             <dl className="grid sm:grid-cols-2">
               {specRows.map(([k, v]) => (
                 <div key={k} className="flex justify-between gap-4 border-b border-navy/5 px-6 py-3 text-sm sm:odd:border-r">
-                  <dt className="text-navy/55">{k}</dt>
+                  <dt className="text-navy/65">{k}</dt>
                   <dd key={v} className="animate-fade-in text-right font-semibold text-navy">{v}</dd>
                 </div>
               ))}
@@ -888,7 +888,7 @@ export function WardrobeConfigurator({
                   +
                 </button>
               </div>
-              <p className="mt-3 text-xs text-navy/55">
+              <p className="mt-3 text-xs text-navy/65">
                 {modules} модул{modules < 5 ? "я" : "ей"} по {MODULE_WIDTH_MM} мм · высота {HEIGHT_MM} мм · глубина{" "}
                 {DEPTH_MM} мм. Нужен другой размер — подгоним на замере.
               </p>
@@ -904,7 +904,7 @@ export function WardrobeConfigurator({
                       aria-label="Ширина ниши в миллиметрах"
                       className="input w-24 rounded-xl py-2 text-right"
                     />
-                    <span className="text-xs text-navy/50">мм</span>
+                    <span className="text-xs text-navy/65">мм</span>
                   </span>
                 </label>
                 {nicheFit && (
@@ -944,7 +944,7 @@ export function WardrobeConfigurator({
                   setView("interior");
                   setSelected(0);
                 }}
-                className="mt-3 text-sm font-medium text-clay underline-offset-4 hover:underline"
+                className="mt-3 text-sm font-medium text-clay-deep underline-offset-4 hover:underline"
               >
                 Настроить каждую секцию на схеме →
               </button>
@@ -953,7 +953,7 @@ export function WardrobeConfigurator({
             <Step
               n={3}
               title="Цвет фасада"
-              aside={<span className="text-xs text-navy/50">{finishOption.ral}</span>}
+              aside={<span className="text-xs text-navy/65">{finishOption.ral}</span>}
             >
               <div className="flex flex-wrap gap-3">
                 {finishOptions.map((f) => (
@@ -971,7 +971,7 @@ export function WardrobeConfigurator({
                       }`}
                       style={{ backgroundColor: f.hex }}
                     />
-                    <span className={`text-[11px] ${finish === f.id ? "font-semibold text-navy" : "text-navy/55"}`}>{f.label}</span>
+                    <span className={`text-[11px] ${finish === f.id ? "font-semibold text-navy" : "text-navy/65"}`}>{f.label}</span>
                   </button>
                 ))}
               </div>
@@ -1002,7 +1002,7 @@ export function WardrobeConfigurator({
                 </button>
               }
             >
-              <p className="text-xs text-navy/55">Три вертикальные рейки из МДФ 8 мм в цвет фасада — на всех фасадах без зеркала.</p>
+              <p className="text-xs text-navy/65">Три вертикальные рейки из МДФ 8 мм в цвет фасада — на всех фасадах без зеркала.</p>
             </Step>
 
             <Step n={6} title="Ручки">
@@ -1010,13 +1010,13 @@ export function WardrobeConfigurator({
                 {HANDLES.map((h) => (
                   <Choice key={h.id} active={handle === h.id} onClick={() => setHandle(h.id)} className="px-3">
                     <span className="block text-xs font-semibold">{h.label}</span>
-                    <span className={`mt-0.5 block text-[11px] ${handle === h.id ? "text-white/65" : "text-navy/50"}`}>{h.note}</span>
+                    <span className={`mt-0.5 block text-[11px] ${handle === h.id ? "text-white/65" : "text-navy/65"}`}>{h.note}</span>
                   </Choice>
                 ))}
               </div>
             </Step>
 
-            <Step n={7} title="Петли" aside={<span className="text-xs text-navy/50">{HINGES_PER_DOOR} на фасад</span>}>
+            <Step n={7} title="Петли" aside={<span className="text-xs text-navy/65">{HINGES_PER_DOOR} на фасад</span>}>
               <div className="grid grid-cols-2 gap-2">
                 {HINGES.map((h) => {
                   const badge = getHardwareBrandBadge(h.id, h.label);
@@ -1064,7 +1064,7 @@ export function WardrobeConfigurator({
             <button type="submit" disabled={status === "submitting"} className="btn btn-light py-3.5 disabled:opacity-60">
               {status === "submitting" ? "Отправляем…" : "Отправить заявку"}
             </button>
-            <p className="-mt-1 text-xs text-white/45">
+            <p className="-mt-1 text-xs text-white/60">
               Отправляя заявку, вы соглашаетесь с{" "}
               <Link href="/privacy" className="underline hover:text-white">
                 политикой конфиденциальности
@@ -1076,7 +1076,7 @@ export function WardrobeConfigurator({
       </div>
 
       {/* Technical details from the production drawings */}
-      <section className="mx-auto mt-16 max-w-7xl px-4 sm:px-6 print:hidden">
+      <section className="mx-auto mt-16 max-w-7xl px-5 sm:px-6 print:hidden">
         <span className="eyebrow">Как устроен шкаф</span>
         <h2 className="mt-3 font-heading text-3xl font-bold tracking-tight text-navy">Технические узлы</h2>
         <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -1094,7 +1094,7 @@ export function WardrobeConfigurator({
               <text x={100} y={182} fontSize={10} fill="#56617a">700</text>
             </svg>
             <h3 className="mt-4 font-heading text-base font-bold text-navy">4 петли на фасад</h3>
-            <p className="mt-1 text-sm text-navy/60">
+            <p className="mt-1 text-sm text-navy/70">
               100 мм от края и шаг 700 мм — фасад высотой 2,2 м не проседает. Blum или Higold на выбор.
             </p>
           </div>
@@ -1105,7 +1105,7 @@ export function WardrobeConfigurator({
               ))}
             </div>
             <h3 className="mt-4 font-heading text-base font-bold text-navy">Зазоры 2 мм</h3>
-            <p className="mt-1 text-sm text-navy/60">
+            <p className="mt-1 text-sm text-navy/70">
               Ровные технологические зазоры между фасадами и цоколь 100 мм снизу.
             </p>
           </div>
@@ -1118,13 +1118,13 @@ export function WardrobeConfigurator({
                 ["Рейки", "МДФ 8 мм"],
               ].map(([k, v]) => (
                 <div key={k} className="flex justify-between gap-2 rounded-xl bg-cream-light px-3 py-1.5 text-xs">
-                  <span className="text-navy/55">{k}</span>
+                  <span className="text-navy/65">{k}</span>
                   <span className="font-semibold text-navy">{v}</span>
                 </div>
               ))}
             </div>
             <h3 className="mt-4 font-heading text-base font-bold text-navy">Материалы</h3>
-            <p className="mt-1 text-sm text-navy/60">Крашеный МДФ на фасадах и влагостойкий корпус.</p>
+            <p className="mt-1 text-sm text-navy/70">Крашеный МДФ на фасадах и влагостойкий корпус.</p>
           </div>
           <div className="rounded-3xl border border-navy/10 bg-white p-6">
             <svg viewBox="0 0 160 160" className="mx-auto h-40" aria-hidden>
@@ -1142,7 +1142,7 @@ export function WardrobeConfigurator({
               <text x={80} y={62} fontSize={11} textAnchor="middle" fill="#56617a">1700 мм от пола</text>
             </svg>
             <h3 className="mt-4 font-heading text-base font-bold text-navy">Штанги и ящики</h3>
-            <p className="mt-1 text-sm text-navy/60">
+            <p className="mt-1 text-sm text-navy/70">
               Хромированная штанга Ø25 мм, ящики по 200 мм на направляющих полного выдвижения.
             </p>
           </div>

@@ -29,7 +29,7 @@ export default async function DeliveryPage() {
         title={page?.title ?? "Доставка и оплата"}
         text={intro?.text}
       />
-      <article className="mx-auto max-w-4xl px-6 py-16">
+      <article className="mx-auto max-w-4xl px-5 sm:px-6 py-16">
         <PageBlocks blocks={rest} />
       </article>
     </>
