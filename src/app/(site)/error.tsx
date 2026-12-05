@@ -15,11 +15,11 @@ export default function SiteError({
   }, [error]);
 
   return (
-    <div className="mx-auto max-w-xl px-6 py-24 text-center">
+    <div className="mx-auto max-w-xl px-5 sm:px-6 py-24 text-center">
       <h1 className="font-heading text-2xl font-bold text-navy">
         Страница не загрузилась
       </h1>
-      <p className="mt-3 text-sm leading-relaxed text-navy/60">
+      <p className="mt-3 text-sm leading-relaxed text-navy/70">
         Что-то пошло не так на нашей стороне. Попробуйте обновить — если не
         поможет, позвоните нам, и мы примем заявку по телефону.
       </p>

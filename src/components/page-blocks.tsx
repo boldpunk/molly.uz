@@ -70,8 +70,8 @@ function PageBlockView({ block }: { block: PageBlock }) {
                   <UspIcon icon={item.icon} className="h-9 w-9" />
                 </span>
                 <div>
-                  <p className="text-sm font-semibold text-navy">{item.value}</p>
-                  <p className="mt-1 text-xs text-navy/60">{item.label}</p>
+                  <p className="text-sm font-semibold text-navy first-letter:uppercase">{item.value}</p>
+                  <p className="mt-1 text-xs text-navy/70">{item.label}</p>
                 </div>
               </div>
             ) : (
@@ -87,8 +87,8 @@ function PageBlockView({ block }: { block: PageBlock }) {
                   <UspIcon icon={item.icon} className="h-5 w-5" />
                 </span>
                 <div>
-                  <p className="text-sm font-semibold text-navy">{item.value}</p>
-                  <p className="mt-1 text-xs text-navy/60">{item.label}</p>
+                  <p className="text-sm font-semibold text-navy first-letter:uppercase">{item.value}</p>
+                  <p className="mt-1 text-xs text-navy/70">{item.label}</p>
                 </div>
               </div>
             )
@@ -113,7 +113,7 @@ function PageBlockView({ block }: { block: PageBlock }) {
       );
     case "founder":
       return (
-        <div className="-mx-4 mt-10 first:mt-0 sm:-mx-6">
+        <div className="-mx-5 mt-10 first:mt-0 sm:-mx-6">
           <FounderSection founder={block} />
         </div>
       );

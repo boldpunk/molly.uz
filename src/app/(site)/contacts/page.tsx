@@ -93,7 +93,7 @@ export default async function ContactsPage() {
   return (
     <>
       <PageHero eyebrow="На связи" title={heading} text={subtitle}>
-        <div className="flex flex-wrap gap-3">
+        <div className="btn-row">
           <a href={telHref} className="btn btn-primary">
             Позвонить
           </a>
@@ -103,7 +103,7 @@ export default async function ContactsPage() {
         </div>
       </PageHero>
 
-      <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6">
+      <section className="mx-auto max-w-7xl px-5 py-12 sm:px-6">
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {cards.map((c) => (
             <a
@@ -119,9 +119,9 @@ export default async function ContactsPage() {
                 </svg>
               </span>
               <span>
-                <span className="block text-xs font-semibold uppercase tracking-[0.14em] text-navy/40">{c.label}</span>
+                <span className="block text-xs font-semibold uppercase tracking-[0.14em] text-navy/60">{c.label}</span>
                 <span className="mt-1 block break-words font-heading text-lg font-bold text-navy">{c.value}</span>
-                {c.note && <span className="mt-1 block text-xs text-navy/55">{c.note}</span>}
+                {c.note && <span className="mt-1 block text-xs text-navy/65">{c.note}</span>}
               </span>
             </a>
           ))}

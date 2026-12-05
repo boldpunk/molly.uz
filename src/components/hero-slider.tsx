@@ -80,7 +80,7 @@ export function HeroSlider({ slides }: { slides: HeroSlide[] }) {
       <div aria-hidden className="absolute -left-40 top-10 h-96 w-96 rounded-full bg-cream blur-3xl" />
       <div aria-hidden className="absolute -right-24 bottom-0 h-80 w-80 rounded-full bg-clay-light/70 blur-3xl" />
 
-      <div className="relative mx-auto grid max-w-7xl items-center gap-8 px-6 pb-12 pt-8 lg:grid-cols-[0.95fr_1.05fr] lg:gap-14 lg:pb-16 lg:pt-12">
+      <div className="relative mx-auto grid max-w-7xl items-center gap-8 px-5 sm:px-6 pb-12 pt-8 lg:grid-cols-[0.95fr_1.05fr] lg:gap-14 lg:pb-16 lg:pt-12">
         {/* Photo */}
         <div
           className="relative lg:order-2"
@@ -130,7 +130,7 @@ export function HeroSlider({ slides }: { slides: HeroSlide[] }) {
                 <span>
                   <span className="block text-sm font-bold text-navy">{slide.product.name}</span>
                   {slide.product.note && (
-                    <span className="block text-xs text-navy/55">{slide.product.note}</span>
+                    <span className="block text-xs text-navy/65">{slide.product.note}</span>
                   )}
                 </span>
                 <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-navy text-white transition duration-300 group-hover:bg-clay">
@@ -173,7 +173,7 @@ export function HeroSlider({ slides }: { slides: HeroSlide[] }) {
             <p className="mt-5 max-w-lg animate-fade-up text-base text-navy/65 [animation-delay:240ms] sm:text-lg">
               {slide.text}
             </p>
-            <div className="mt-8 flex animate-fade-up flex-wrap gap-3 [animation-delay:340ms]">
+            <div className="btn-row mt-8 animate-fade-up [animation-delay:340ms]">
               <Link href={slide.cta.href} className="btn btn-primary">
                 {slide.cta.label}
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden>
@@ -210,7 +210,7 @@ export function HeroSlider({ slides }: { slides: HeroSlide[] }) {
                     </span>
                     <span
                       className={`truncate text-xs font-semibold leading-tight transition ${
-                        i === index ? "text-navy" : "text-navy/45 group-hover:text-navy/80"
+                        i === index ? "text-navy" : "text-navy/60 group-hover:text-navy/80"
                       }`}
                     >
                       {s.nav ?? s.eyebrow}

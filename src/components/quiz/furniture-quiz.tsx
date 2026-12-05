@@ -37,7 +37,7 @@ function TapeProgress({ step }: { step: number }) {
             backgroundRepeat: "no-repeat",
           }}
         />
-        <div className="absolute inset-0 flex items-end justify-between px-2 pb-0.5 text-[9px] font-semibold text-navy/60">
+        <div className="absolute inset-0 flex items-end justify-between px-2 pb-0.5 text-[9px] font-semibold text-navy/70">
           {STEPS.map((s, i) => (
             <span key={s} className={i < step ? "text-navy" : ""}>
               {(i + 1) * 25}
@@ -151,13 +151,13 @@ export function FurnitureQuiz({
   }
 
   return (
-    <div className="mx-auto grid max-w-7xl gap-8 px-4 pb-20 sm:px-6 lg:grid-cols-[1fr_320px]">
+    <div className="mx-auto grid max-w-7xl gap-8 px-5 pb-20 sm:px-6 lg:grid-cols-[1fr_320px]">
       <div className="min-w-0">
         <TapeProgress step={step} />
-        <div className="mt-3 flex items-center justify-between text-xs text-navy/50">
+        <div className="mt-3 flex items-center justify-between text-xs text-navy/65">
           <span>{done ? "Готово" : `Шаг ${step + 1} из ${STEPS.length} · ${STEPS[step]}`}</span>
           {step > 0 && status !== "submitted" && (
-            <button type="button" onClick={() => setStep((s) => s - 1)} className="font-semibold text-navy/60 hover:text-navy">
+            <button type="button" onClick={() => setStep((s) => s - 1)} className="font-semibold text-navy/70 hover:text-navy">
               ← Назад
             </button>
           )}
@@ -177,7 +177,7 @@ export function FurnitureQuiz({
                       </span>
                       <span>
                         <span className="block font-heading text-lg font-bold">{r.label}</span>
-                        <span className={`text-sm ${room === r.id ? "text-white/65" : "text-navy/55"}`}>{r.note}</span>
+                        <span className={`text-sm ${room === r.id ? "text-white/65" : "text-navy/65"}`}>{r.note}</span>
                       </span>
                     </Option>
                   );
@@ -203,7 +203,7 @@ export function FurnitureQuiz({
                     </span>
                     <span>
                       <span className="block font-heading text-lg font-bold">{m.label}</span>
-                      <span className={`text-sm ${mood === m.id ? "text-white/65" : "text-navy/55"}`}>{m.note}</span>
+                      <span className={`text-sm ${mood === m.id ? "text-white/65" : "text-navy/65"}`}>{m.note}</span>
                     </span>
                   </Option>
                 ))}
@@ -225,7 +225,7 @@ export function FurnitureQuiz({
                     </span>
                     <span>
                       <span className="block font-heading text-lg font-bold">{s.label}</span>
-                      <span className={`text-sm ${size === s.id ? "text-white/65" : "text-navy/55"}`}>{s.note}</span>
+                      <span className={`text-sm ${size === s.id ? "text-white/65" : "text-navy/65"}`}>{s.note}</span>
                     </span>
                   </Option>
                 ))}
@@ -240,7 +240,7 @@ export function FurnitureQuiz({
                 {TIMING.map((t) => (
                   <Option key={t.id} active={timing === t.id} onClick={() => next(setTiming, t.id)} className="flex-col gap-1">
                     <span className="font-heading text-lg font-bold">{t.label}</span>
-                    <span className={`text-sm ${timing === t.id ? "text-white/65" : "text-navy/55"}`}>{t.note}</span>
+                    <span className={`text-sm ${timing === t.id ? "text-white/65" : "text-navy/65"}`}>{t.note}</span>
                   </Option>
                 ))}
               </div>
@@ -253,7 +253,7 @@ export function FurnitureQuiz({
               <h2 className="mt-3 font-heading text-2xl font-bold tracking-tight text-navy sm:text-4xl">
                 {picks.length > 0 ? "Вот что подойдёт вам" : "Сделаем под вас"}
               </h2>
-              <p className="mt-2 max-w-xl text-sm text-navy/60">
+              <p className="mt-2 max-w-xl text-sm text-navy/70">
                 {picks.length > 0
                   ? `Модели под настроение «${moodInfo?.label.toLowerCase() ?? "любое"}». Каждую изготовим в нужном цвете и размере — менеджер посчитает точную стоимость.`
                   : "Готовых моделей в этом разделе пока нет на сайте — изготовим по вашему проекту. Оставьте телефон, и дизайнер предложит варианты."}
@@ -287,7 +287,7 @@ export function FurnitureQuiz({
       <aside className="lg:sticky lg:top-24 lg:self-start">
         <div className="overflow-hidden rounded-[2rem] bg-white shadow-xl shadow-navy/[0.06] ring-1 ring-navy/10">
           <div className="relative bg-cream-light px-6 py-5">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-clay">Ваш проект</p>
+            <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-clay-deep">Ваш проект</p>
             <p className="mt-1 font-heading text-lg font-bold text-navy">{roomInfo?.label ?? "Новый интерьер"}</p>
             {moodInfo && (
               <div className="mt-3 flex h-2 overflow-hidden rounded-full">
@@ -302,7 +302,7 @@ export function FurnitureQuiz({
               const row = summary.find(([k]) => k === label);
               return (
                 <div key={label} className="flex items-center justify-between gap-3 py-3 text-sm">
-                  <dt className="text-navy/45">{label}</dt>
+                  <dt className="text-navy/60">{label}</dt>
                   <dd key={row?.[1]} className={`text-right font-semibold ${row ? "animate-fade-in text-navy" : "text-navy/20"}`}>
                     {row?.[1] ?? (i === step ? "выбираем…" : "—")}
                   </dd>
@@ -328,7 +328,7 @@ export function FurnitureQuiz({
               <button type="submit" disabled={status === "submitting"} className="btn btn-light py-3 disabled:opacity-60">
                 {status === "submitting" ? "Отправляем…" : "Отправить подборку"}
               </button>
-              <p className="text-[11px] text-white/45">
+              <p className="text-[11px] text-white/60">
                 Нажимая кнопку, вы соглашаетесь с{" "}
                 <Link href="/privacy" className="underline hover:text-white">
                   политикой конфиденциальности
@@ -340,7 +340,7 @@ export function FurnitureQuiz({
           {status === "submitted" && (
             <div className="animate-fade-up border-t border-navy/10 bg-sage-light p-6 text-center">
               <p className="font-heading text-lg font-bold text-navy">Подборка у нас!</p>
-              {orderNumber && <p className="mt-1 text-xs text-navy/55">Заявка {orderNumber}</p>}
+              {orderNumber && <p className="mt-1 text-xs text-navy/65">Заявка {orderNumber}</p>}
               <p className="mt-2 text-sm text-navy/70">Менеджер свяжется с вами{name ? `, ${name}` : ""}, в рабочее время.</p>
               <a
                 href={buildStatusDeepLink(phone)}

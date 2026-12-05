@@ -99,7 +99,7 @@ export function SearchOverlay({ onClose }: { onClose: () => void }) {
             className="w-full bg-transparent py-1 text-base text-navy outline-none placeholder:text-navy/35"
           />
           {loading && <span className="h-4 w-4 shrink-0 animate-spin rounded-full border-2 border-navy/15 border-t-clay" aria-hidden />}
-          <button type="button" onClick={onClose} className="shrink-0 rounded-full px-3 py-1.5 text-sm font-medium text-navy/55 hover:bg-navy/5 hover:text-navy">
+          <button type="button" onClick={onClose} className="shrink-0 rounded-full px-3 py-1.5 text-sm font-medium text-navy/65 hover:bg-navy/5 hover:text-navy">
             Закрыть
           </button>
         </form>
@@ -107,7 +107,7 @@ export function SearchOverlay({ onClose }: { onClose: () => void }) {
         <div className="max-h-[70vh] overflow-y-auto p-3 sm:p-4">
           {!showResults && (
             <div className="p-2">
-              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-navy/40">Часто ищут</p>
+              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-navy/60">Часто ищут</p>
               <div className="mt-3 flex flex-wrap gap-2">
                 {POPULAR.map((p) => (
                   <Link
@@ -149,7 +149,7 @@ export function SearchOverlay({ onClose }: { onClose: () => void }) {
                     </span>
                     <span className="min-w-0 flex-1">
                       <span className="block truncate font-semibold text-navy group-hover:text-clay">{p.name}</span>
-                      <span className="block truncate text-xs text-navy/50">{p.category}</span>
+                      <span className="block truncate text-xs text-navy/65">{p.category}</span>
                       <span className="mt-0.5 block text-sm font-bold text-navy">{p.price}</span>
                     </span>
                     <span aria-hidden className="pr-2 text-navy/30 transition group-hover:translate-x-1 group-hover:text-navy">→</span>
@@ -162,7 +162,7 @@ export function SearchOverlay({ onClose }: { onClose: () => void }) {
           {empty && (
             <div className="px-2 py-6 text-center">
               <p className="font-semibold text-navy">Ничего не нашли по «{term}»</p>
-              <p className="mt-1 text-sm text-navy/55">Мебель делаем и по вашему проекту — оставьте заявку, и мы рассчитаем.</p>
+              <p className="mt-1 text-sm text-navy/65">Мебель делаем и по вашему проекту — оставьте заявку, и мы рассчитаем.</p>
               <Link href="/request" onClick={onClose} className="btn btn-primary mt-4">
                 Оставить заявку
               </Link>
@@ -173,7 +173,7 @@ export function SearchOverlay({ onClose }: { onClose: () => void }) {
             <Link
               href={`/search?q=${encodeURIComponent(term)}`}
               onClick={onClose}
-              className="mt-2 block rounded-2xl px-3 py-3 text-center text-sm font-semibold text-navy/60 transition hover:bg-navy/5 hover:text-navy"
+              className="mt-2 block rounded-2xl px-3 py-3 text-center text-sm font-semibold text-navy/70 transition hover:bg-navy/5 hover:text-navy"
             >
               Все результаты →
             </Link>

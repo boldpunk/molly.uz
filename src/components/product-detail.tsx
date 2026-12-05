@@ -200,7 +200,7 @@ export function ProductDetail({
       <div>
         <h3 className="text-sm font-semibold text-navy">
           {title}
-          {colour && <span className="font-normal text-navy/50"> · {colour.label}</span>}
+          {colour && <span className="font-normal text-navy/65"> · {colour.label}</span>}
         </h3>
         <div className="mt-3 flex flex-wrap gap-3">
           {product.colourOptions.map((c) => (
@@ -244,7 +244,7 @@ export function ProductDetail({
         : "Узнать цену";
 
   return (
-    <div className="mx-auto max-w-7xl px-6 pb-10 pt-8">
+    <div className="mx-auto max-w-7xl px-5 sm:px-6 pb-10 pt-8">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(productJsonLd) }}
@@ -253,7 +253,7 @@ export function ProductDetail({
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
       />
-      <nav className="flex flex-wrap items-center gap-1.5 text-xs text-navy/50">
+      <nav className="flex flex-wrap items-center gap-1.5 text-xs text-navy/65">
         <Link href="/" className="transition hover:text-navy">
           Главная
         </Link>
@@ -381,7 +381,7 @@ export function ProductDetail({
               {category.name}
             </Link>
             {product.collection && (
-              <span className="rounded-full bg-clay-light px-3 py-1 text-xs font-semibold uppercase tracking-wider text-clay">
+              <span className="rounded-full bg-clay-light px-3 py-1 text-xs font-semibold uppercase tracking-wider text-clay-deep">
                 {product.collection}
               </span>
             )}
@@ -395,7 +395,7 @@ export function ProductDetail({
             {product.name}
           </h1>
           {product.specLine && (
-            <p className="mt-2 text-sm text-navy/60">{product.specLine}</p>
+            <p className="mt-2 text-sm text-navy/70">{product.specLine}</p>
           )}
 
           <div className="mt-6 flex flex-col gap-6 rounded-[1.75rem] border border-navy/10 bg-white p-6 shadow-xl shadow-navy/[0.04]">
@@ -426,7 +426,7 @@ export function ProductDetail({
                         </span>
                         <span>
                           <span className="block font-semibold">{h.label}</span>
-                          <span className={`block text-xs ${active ? "text-white/70" : "text-navy/50"}`}>
+                          <span className={`block text-xs ${active ? "text-white/70" : "text-navy/65"}`}>
                             {formatSum(applyDiscount(h.pricePerMetre, product.discountPercent))} / пог.м
                           </span>
                         </span>
@@ -444,7 +444,7 @@ export function ProductDetail({
                 <div className="flex items-center justify-between gap-3">
                   <h3 className="text-sm font-semibold text-navy">
                     Ширина кухни
-                    <span className="block text-xs font-normal text-navy/50">
+                    <span className="block text-xs font-normal text-navy/65">
                       без ограничений — под ваше помещение
                     </span>
                   </h3>
@@ -461,7 +461,7 @@ export function ProductDetail({
                         widthBelowMin ? "text-red-600" : "text-navy"
                       }`}
                     />
-                    <span className="text-sm font-medium text-navy/60">м</span>
+                    <span className="text-sm font-medium text-navy/70">м</span>
                   </div>
                 </div>
                 <input
@@ -474,7 +474,7 @@ export function ProductDetail({
                   aria-label="Ширина"
                   className="mt-4 w-full accent-clay"
                 />
-                <div className="mt-1 flex justify-between text-xs text-navy/40">
+                <div className="mt-1 flex justify-between text-xs text-navy/60">
                   <span>{MIN_WIDTH} м</span>
                   <span>{MAX_WIDTH} м</span>
                 </div>
@@ -512,10 +512,10 @@ export function ProductDetail({
                       : "По запросу"}
                 </p>
                 {isConfigurable && originalEstimate !== null && (
-                  <p className="text-sm text-white/50 line-through">{formatSum(originalEstimate)}</p>
+                  <p className="text-sm text-white/60 line-through">{formatSum(originalEstimate)}</p>
                 )}
                 {isFixedPrice && displayPrice?.originalAmount && (
-                  <p className="text-sm text-white/50 line-through">
+                  <p className="text-sm text-white/60 line-through">
                     {formatSum(displayPrice.originalAmount)}
                   </p>
                 )}
@@ -541,7 +541,7 @@ export function ProductDetail({
             </div>
             <div className="flex flex-wrap gap-x-5 gap-y-2 text-sm">
               {category.slug === "garderoby" && (
-                <Link href="/configurator/shkaf" className="font-medium text-clay underline-offset-4 hover:underline">
+                <Link href="/configurator/shkaf" className="font-medium text-clay-deep underline-offset-4 hover:underline">
                   Собрать в конфигураторе →
                 </Link>
               )}
@@ -605,7 +605,7 @@ export function ProductDetail({
               onClick={() => setTab(key)}
               aria-pressed={tab === key}
               className={`shrink-0 rounded-full px-5 py-2.5 text-sm font-medium transition duration-300 ${
-                tab === key ? "bg-white text-navy shadow-md" : "text-navy/60 hover:text-navy"
+                tab === key ? "bg-white text-navy shadow-md" : "text-navy/70 hover:text-navy"
               }`}
             >
               {label}
@@ -621,7 +621,7 @@ export function ProductDetail({
               <dl className="grid max-w-3xl gap-3 sm:grid-cols-2">
                 {product.attributes.map((attr) => (
                   <div key={attr.key} className="rounded-2xl bg-cream-light px-4 py-3">
-                    <dt className="text-xs text-navy/50">{attr.key}</dt>
+                    <dt className="text-xs text-navy/65">{attr.key}</dt>
                     <dd className="mt-0.5 text-sm font-semibold text-navy">{attr.value}</dd>
                   </div>
                 ))}
@@ -666,7 +666,7 @@ export function ProductDetail({
       >
         <div className="mx-auto flex max-w-xl items-center gap-3">
           <div className="min-w-0 flex-1">
-            <p className="truncate text-xs text-navy/55">{product.name}</p>
+            <p className="truncate text-xs text-navy/65">{product.name}</p>
             <p className="truncate font-heading text-base font-bold text-navy">
               {isConfigurable
                 ? estimate !== null

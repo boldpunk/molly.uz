@@ -22,11 +22,11 @@ export function ReviewsGrid({ items }: { items: ReviewItem[] }) {
   if (items.length === 0) return null;
 
   return (
-    <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+    <div className={`grid gap-4 ${items.length === 1 ? "max-w-xl" : "sm:grid-cols-2 lg:grid-cols-3"}`}>
       {items.map((review, i) => (
         <div
           key={i}
-          className="flex flex-col gap-3 rounded-xl border border-navy/10 bg-white p-5"
+          className="flex flex-col gap-3 rounded-2xl border border-navy/10 bg-white p-6 shadow-sm shadow-navy/5"
         >
           <div className="flex items-center gap-0.5 text-accent-dark">
             {Array.from({ length: 5 }).map((_, star) => (
@@ -39,7 +39,7 @@ export function ReviewsGrid({ items }: { items: ReviewItem[] }) {
           <div className="mt-auto pt-1">
             <p className="text-sm font-semibold text-navy">{review.name}</p>
             {review.role && (
-              <p className="text-xs text-navy/50">{review.role}</p>
+              <p className="text-xs text-navy/65">{review.role}</p>
             )}
           </div>
         </div>

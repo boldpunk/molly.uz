@@ -23,13 +23,13 @@ export function PageHero({
   children?: React.ReactNode;
 }) {
   return (
-    <section className="mx-auto max-w-7xl px-4 pt-6 sm:px-6">
+    <section className="mx-auto max-w-7xl px-5 pt-6 sm:px-6">
       <div className="relative isolate overflow-hidden rounded-[2rem] bg-cream-light px-6 py-10 sm:px-12 sm:py-14">
         <div aria-hidden className="absolute -right-24 -top-24 -z-10 h-72 w-72 rounded-full bg-cream blur-2xl" />
         <div aria-hidden className="absolute -bottom-32 left-1/3 -z-10 h-72 w-72 rounded-full bg-clay-light/60 blur-3xl" />
         <div className={`grid items-center gap-10 ${image ? "lg:grid-cols-[1.1fr_0.9fr]" : ""}`}>
           <div className="max-w-2xl">
-            <nav className="flex items-center gap-1.5 text-xs text-navy/50 animate-fade-up">
+            <nav className="flex items-center gap-1.5 text-xs text-navy/65 animate-fade-up">
               <Link href="/" className="transition hover:text-navy">
                 Главная
               </Link>

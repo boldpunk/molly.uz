@@ -39,7 +39,7 @@ export function LocationPicker() {
       >
         <PinIcon className="h-4 w-4 shrink-0 text-clay" />
         <span className="min-w-0 flex-1">
-          <span className="block text-[11px] text-navy/50">Где нужен замер</span>
+          <span className="block text-[11px] text-navy/65">Где нужен замер</span>
           <span className="block truncate font-semibold">{location || "Выберите район"}</span>
         </span>
         <svg viewBox="0 0 24 24" fill="none" className={`h-4 w-4 shrink-0 text-navy/40 transition ${open ? "rotate-180" : ""}`} aria-hidden>

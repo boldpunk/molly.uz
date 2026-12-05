@@ -37,7 +37,7 @@ export default async function AccountPage({
       getFavouriteProducts(customer.id),
     ]);
     return (
-      <div className="mx-auto max-w-4xl px-6 py-12">
+      <div className="mx-auto max-w-4xl px-5 sm:px-6 py-12">
         <div className="flex flex-wrap items-center justify-between gap-4 rounded-[2rem] bg-cream-light p-7 sm:p-9">
           <div className="flex items-center gap-4">
             <span className="flex h-14 w-14 items-center justify-center rounded-full bg-navy font-heading text-xl font-bold text-cream">
@@ -47,7 +47,7 @@ export default async function AccountPage({
               <h1 className="font-heading text-2xl font-bold tracking-tight text-navy sm:text-3xl">
                 Здравствуйте, {customer.name}
               </h1>
-              <p className="mt-1 text-sm text-navy/60">{customer.phone}</p>
+              <p className="mt-1 text-sm text-navy/70">{customer.phone}</p>
             </div>
           </div>
           <form action={logoutCustomer}>
@@ -65,7 +65,7 @@ export default async function AccountPage({
         </h2>
         {myRequests.length === 0 ? (
           <div className="mt-4 rounded-3xl border border-dashed border-navy/20 bg-cream-light/50 px-6 py-14 text-center">
-            <p className="text-sm text-navy/60">Заявок пока нет.</p>
+            <p className="text-sm text-navy/70">Заявок пока нет.</p>
             <Link href="/catalog" className="btn btn-primary mt-6">
               Перейти в каталог
             </Link>
@@ -86,7 +86,7 @@ export default async function AccountPage({
                         year: "numeric",
                       })}
                     </p>
-                    <p className="mt-1 text-xs text-navy/60">
+                    <p className="mt-1 text-xs text-navy/70">
                       {r.itemCount} {r.itemCount === 1 ? "товар" : "товара(ов)"}
                       {r.notes ? ` · ${r.notes}` : ""}
                     </p>
@@ -102,7 +102,7 @@ export default async function AccountPage({
           Избранное
         </h2>
         {favourites.length === 0 ? (
-          <p className="mt-4 text-sm text-navy/60">
+          <p className="mt-4 text-sm text-navy/70">
             Пока ничего не добавлено — нажмите «В избранное» на странице
             товара.
           </p>
@@ -134,7 +134,7 @@ export default async function AccountPage({
                 <form action={removeFavourite.bind(null, p.id)} className="mt-1">
                   <button
                     type="submit"
-                    className="text-xs font-medium text-navy/40 hover:text-red-600"
+                    className="text-xs font-medium text-navy/60 hover:text-red-600"
                   >
                     Убрать из избранного
                   </button>
@@ -150,7 +150,7 @@ export default async function AccountPage({
   const showRegister = mode === "register";
 
   return (
-    <div className="mx-auto max-w-5xl px-4 py-12 sm:px-6">
+    <div className="mx-auto max-w-5xl px-5 py-12 sm:px-6">
     <div className="grid overflow-hidden rounded-[2rem] border border-navy/10 bg-white shadow-2xl shadow-navy/[0.06] md:grid-cols-2">
     <div className="relative hidden overflow-hidden bg-navy p-10 text-white md:block">
       <div aria-hidden className="absolute -right-16 -top-16 h-56 w-56 rounded-full bg-clay/30 blur-2xl" />
@@ -175,7 +175,7 @@ export default async function AccountPage({
       <h1 className="font-heading text-3xl font-bold tracking-tight text-navy">
         {showRegister ? "Регистрация" : "Вход в аккаунт"}
       </h1>
-      <p className="mt-2 text-sm text-navy/60">
+      <p className="mt-2 text-sm text-navy/70">
         {showRegister
           ? "Создайте аккаунт, чтобы отслеживать статус ваших заявок."
           : "Войдите, чтобы увидеть историю заявок."}
@@ -214,14 +214,14 @@ export default async function AccountPage({
           >
             Зарегистрироваться
           </button>
-          <p className="-mt-2 text-center text-xs text-navy/40">
+          <p className="-mt-2 text-center text-xs text-navy/60">
             Регистрируясь, вы соглашаетесь с{" "}
             <Link href="/privacy" className="underline hover:text-navy">
               политикой конфиденциальности
             </Link>
             .
           </p>
-          <p className="text-center text-sm text-navy/60">
+          <p className="text-center text-sm text-navy/70">
             Уже есть аккаунт?{" "}
             <Link href="/account" className="font-medium text-navy hover:underline">
               Войти
@@ -244,7 +244,7 @@ export default async function AccountPage({
           >
             Войти
           </button>
-          <p className="text-center text-sm text-navy/60">
+          <p className="text-center text-sm text-navy/70">
             Нет аккаунта?{" "}
             <Link
               href="/account?mode=register"

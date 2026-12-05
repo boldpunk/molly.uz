@@ -19,7 +19,7 @@ export function KitchenHotspots({ imageUrl, href }: { imageUrl: string; href: st
   const spot = SPOTS[active];
 
   return (
-    <section className="mx-auto max-w-7xl px-4 py-20 sm:px-6">
+    <section className="mx-auto max-w-7xl px-5 pb-14 sm:pb-20 sm:px-6">
       <div className="grid items-center gap-10 lg:grid-cols-[1.45fr_1fr]">
         <div className="relative overflow-hidden rounded-[2rem] bg-cream-light shadow-2xl shadow-navy/10">
           <div className="relative aspect-[3/2]">
@@ -70,7 +70,7 @@ export function KitchenHotspots({ imageUrl, href }: { imageUrl: string; href: st
           <h2 className="mt-3 font-heading text-3xl font-bold tracking-tight text-navy sm:text-4xl">
             Из чего собрана кухня FIONA
           </h2>
-          <p className="mt-3 text-navy/60">
+          <p className="mt-3 text-navy/70">
             Наведите на точки на фото — или пройдитесь по списку. Так же устроены все наши кухни.
           </p>
           <ol className="mt-6 flex flex-col gap-1.5">
