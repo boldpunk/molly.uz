@@ -67,7 +67,7 @@ export function EstimateView({ analysis, cfg, set }: { analysis: KitchenAnalysis
               { value: "exact", label: "Точный расчёт" },
             ]}
           />
-          <p className="mt-1 text-xs text-navy/50">
+          <p className="mt-1 text-xs text-navy/65">
             {cfg.mode === "quick" ? "По погонным метрам и высоте кухни." : "По каждому модулю, фурнитуре и ручкам."} Режимы не складываются: включённый заменяет другой.
           </p>
         </div>
@@ -78,11 +78,11 @@ export function EstimateView({ analysis, cfg, set }: { analysis: KitchenAnalysis
         {e.apron && <Line l={e.apron} />}
       </div>
       <div className="flex items-baseline justify-between border-t border-navy/10 pt-3">
-        <span className="text-sm text-navy/60">Предварительно</span>
+        <span className="text-sm text-navy/70">Предварительно</span>
         <span className="font-heading text-2xl font-bold text-navy">{formatSum(e.total)}</span>
       </div>
       {!e.complete && <p className="text-xs text-amber-700">Часть позиций без цены: их стоимость уточнит менеджер.</p>}
-      <p className="text-xs text-navy/50">Расчёт предварительный и требует проверки специалистом Molly Home. Прайс: {e.priceVersionLabel}.</p>
+      <p className="text-xs text-navy/65">Расчёт предварительный и требует проверки специалистом Molly Home. Прайс: {e.priceVersionLabel}.</p>
       {e.selfPurchases.length > 0 && (
         <div className="rounded-xl bg-navy/[0.03] p-3">
           <p className="text-xs font-semibold text-navy">Приобретается заказчиком самостоятельно</p>
@@ -107,7 +107,7 @@ export function ModulesList({ cfg, catalog, selected, onPick }: { cfg: KitchenCo
         const ms = cfg.modules.filter((m) => m.wall === w.id).sort((a, b) => a.layer.localeCompare(b.layer) || a.x - b.x);
         return (
           <div key={w.id}>
-            <p className="text-xs font-semibold text-navy/60">Стена {w.id} · {w.length} мм</p>
+            <p className="text-xs font-semibold text-navy/70">Стена {w.id} · {w.length} мм</p>
             {ms.length === 0 ? (
               <p className="text-xs text-navy/40">пусто</p>
             ) : (
@@ -116,7 +116,7 @@ export function ModulesList({ cfg, catalog, selected, onPick }: { cfg: KitchenCo
                   <li key={m.id}>
                     <button type="button" onClick={() => onPick?.(m.id)} className={`flex w-full justify-between gap-2 rounded-lg px-2 py-1 text-left ${selected === m.id ? "bg-[#D4A017]/15" : "hover:bg-navy/5"}`}>
                       <span className="text-navy/80">{catalog.modules.find((t) => t.code === m.code)?.name ?? m.code} <span className="text-navy/40">· {layers[m.layer]}</span></span>
-                      <span className="shrink-0 text-navy/60">{m.width}</span>
+                      <span className="shrink-0 text-navy/70">{m.width}</span>
                     </button>
                   </li>
                 ))}

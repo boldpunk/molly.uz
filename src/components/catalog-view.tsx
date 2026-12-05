@@ -112,7 +112,7 @@ export function CatalogView({
   }, [products, colour, hardware, sort]);
 
   return (
-    <div className="mx-auto max-w-7xl px-6 py-10">
+    <div className="mx-auto max-w-7xl px-5 pb-16 pt-6 sm:px-6">
       <CatalogBanner
         title={category ? category.name : "Все продукты"}
         subtitle={
@@ -123,7 +123,7 @@ export function CatalogView({
       {promo}
 
       {/* Category tabs */}
-      <div ref={tabsRef} className="no-scrollbar relative -mx-6 mt-6 flex gap-2 overflow-x-auto scroll-smooth px-6 pb-2">
+      <div ref={tabsRef} className="no-scrollbar relative -mx-5 mt-6 flex gap-2 overflow-x-auto scroll-smooth px-5 pb-2 sm:-mx-6 sm:px-6">
         <Link
           href="/catalog"
           aria-current={!category ? "page" : undefined}
@@ -162,11 +162,11 @@ export function CatalogView({
       </div>
 
       {category?.isPlaceholder ? (
-        <div className="mt-8 rounded-xl border border-dashed border-navy/20 bg-navy/[0.02] px-6 py-16 text-center">
+        <div className="mt-8 rounded-3xl border border-dashed border-navy/20 bg-navy/[0.02] px-6 py-16 text-center">
           <p className="font-heading text-lg font-semibold text-navy">
             Каталог пока наполняется
           </p>
-          <p className="mx-auto mt-2 max-w-md text-sm text-navy/60">
+          <p className="mx-auto mt-2 max-w-md text-sm text-navy/70">
             У нас пока нет товаров в этой категории — мы честно показываем
             это, а не выдумываем модели. Загляните позже или подпишитесь,
             чтобы узнать о новых поступлениях первыми.
@@ -182,11 +182,19 @@ export function CatalogView({
         <div className="mt-6 flex flex-col gap-8 md:flex-row">
           {/* Filters — accordion on mobile, always-open sidebar on desktop */}
           <aside className="shrink-0 md:w-56">
-            <details className="group rounded-lg border border-navy/10 bg-white p-4 md:hidden">
-              <summary className="cursor-pointer text-sm font-semibold text-navy">
-                Фильтры
+            <details className="group rounded-2xl border border-navy/10 bg-white md:hidden">
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-3 px-4 py-3 text-sm font-semibold text-navy [&::-webkit-details-marker]:hidden">
+                <span className="inline-flex items-center gap-2">
+                  <svg viewBox="0 0 24 24" fill="none" aria-hidden className="h-4 w-4 text-clay">
+                    <path d="M4 6h16M7 12h10M10 18h4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+                  </svg>
+                  Фильтры
+                </span>
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden className="h-4 w-4 text-navy/40 transition-transform group-open:rotate-180">
+                  <path d="m6 9 6 6 6-6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
               </summary>
-              <div className="mt-4 flex flex-col gap-6">
+              <div className="flex flex-col gap-6 border-t border-navy/10 px-4 pb-4 pt-4">
                 <FiltersBody
                   hardwareOptions={hardwareOptions}
                   colourOptions={colourOptions}
@@ -214,14 +222,14 @@ export function CatalogView({
           {/* Results */}
           <div className="flex-1">
             <div className="flex items-center justify-between">
-              <span className="text-sm text-navy/60">
+              <span className="text-sm text-navy/70">
                 {filtered.length}{" "}
                 {pluralModels(filtered.length)}
               </span>
               <select
                 value={sort}
                 onChange={(e) => setSort(e.target.value as SortKey)}
-                className="rounded-md border border-navy/15 bg-white px-3 py-1.5 text-sm text-navy"
+                className="rounded-full border border-navy/15 bg-white py-2 pl-4 pr-9 text-sm text-navy transition hover:border-navy/30"
               >
                 <option value="default">По умолчанию</option>
                 <option value="newest">Сначала новые</option>
@@ -231,7 +239,7 @@ export function CatalogView({
               </select>
             </div>
             {filtered.length === 0 ? (
-              <p className="mt-10 text-center text-sm text-navy/50">
+              <p className="mt-10 text-center text-sm text-navy/65">
                 Ничего не найдено по этим фильтрам.
               </p>
             ) : (
@@ -272,7 +280,7 @@ function FilterOption({
       type="button"
       onClick={onClick}
       className={`flex items-center gap-2 rounded-md px-3 py-1.5 text-left text-sm transition ${
-        active ? "bg-accent font-medium text-navy" : "text-navy/60 hover:bg-navy/5"
+        active ? "bg-accent font-medium text-navy" : "text-navy/70 hover:bg-navy/5"
       }`}
     >
       {badge}
@@ -323,7 +331,7 @@ function FiltersBody({
     <>
       {hardwareOptions.length > 0 && (
         <div>
-          <h3 className="text-xs font-semibold uppercase tracking-wide text-navy/50">
+          <h3 className="text-xs font-semibold uppercase tracking-wide text-navy/65">
             Фурнитура
           </h3>
           <div className="mt-2 flex flex-col gap-1">
@@ -346,7 +354,7 @@ function FiltersBody({
       )}
       {colourOptions.length > 0 && (
         <div>
-          <h3 className="text-xs font-semibold uppercase tracking-wide text-navy/50">
+          <h3 className="text-xs font-semibold uppercase tracking-wide text-navy/65">
             Цвет / отделка
           </h3>
           <div className="mt-2 flex flex-col gap-1">
@@ -368,7 +376,7 @@ function FiltersBody({
         </div>
       )}
       {showKitchenNote && (
-        <p className="text-xs text-navy/50">
+        <p className="text-xs text-navy/65">
           Цена указана за погонный метр — итоговая стоимость зависит от
           ширины кухни.
         </p>

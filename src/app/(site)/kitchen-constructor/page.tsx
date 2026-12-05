@@ -25,7 +25,7 @@ export default async function KitchenConstructorPage({ searchParams }: { searchP
   const [catalog, settings, rules, project] = await Promise.all([loadCatalog(), loadSettings(), loadCurrentPriceRules(), loadClientProject(token)]);
   if (!rules) {
     return (
-      <div className="mx-auto max-w-xl px-4 py-16 text-center text-navy/70">
+      <div className="mx-auto max-w-xl px-5 py-16 text-center text-navy/70">
         Конструктор кухни скоро заработает. А пока оставьте заявку, и мы рассчитаем кухню по вашим размерам.
       </div>
     );

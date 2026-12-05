@@ -21,8 +21,8 @@ export default async function CustomerOrderPage({
   if (!request) notFound();
 
   return (
-    <div className="mx-auto max-w-2xl px-6 py-14">
-      <Link href="/account" className="text-sm font-medium text-navy/50 hover:underline">
+    <div className="mx-auto max-w-2xl px-5 sm:px-6 py-14">
+      <Link href="/account" className="text-sm font-medium text-navy/65 hover:underline">
         ← Мои заявки
       </Link>
 
@@ -31,7 +31,7 @@ export default async function CustomerOrderPage({
           <h1 className="font-heading text-2xl font-bold text-navy">
             {request.orderNumber ? `Заявка ${request.orderNumber}` : "Заявка"}
           </h1>
-          <p className="mt-1 text-sm text-navy/60">
+          <p className="mt-1 text-sm text-navy/70">
             {new Date(request.createdAt).toLocaleDateString("ru-RU", {
               day: "numeric",
               month: "long",
@@ -45,19 +45,19 @@ export default async function CustomerOrderPage({
       {(request.totalAmount || request.depositAmount || request.paidAmount) && (
         <div className="mt-6 grid grid-cols-3 gap-3 rounded-xl border border-navy/10 bg-navy/[0.02] p-4 text-center">
           <div>
-            <p className="text-xs text-navy/50">Сумма заказа</p>
+            <p className="text-xs text-navy/65">Сумма заказа</p>
             <p className="mt-1 text-sm font-semibold text-navy">
               {request.totalAmount ? formatSum(request.totalAmount) : "—"}
             </p>
           </div>
           <div>
-            <p className="text-xs text-navy/50">Залог</p>
+            <p className="text-xs text-navy/65">Залог</p>
             <p className="mt-1 text-sm font-semibold text-navy">
               {request.depositAmount ? formatSum(request.depositAmount) : "—"}
             </p>
           </div>
           <div>
-            <p className="text-xs text-navy/50">Оплачено</p>
+            <p className="text-xs text-navy/65">Оплачено</p>
             <p className="mt-1 text-sm font-semibold text-navy">
               {request.paidAmount ? formatSum(request.paidAmount) : "—"}
             </p>
@@ -78,7 +78,7 @@ export default async function CustomerOrderPage({
             >
               {item.productName}
             </Link>
-            <p className="mt-1 text-xs text-navy/60">
+            <p className="mt-1 text-xs text-navy/70">
               {[
                 item.colourLabel,
                 item.hardwareLabel,
@@ -109,7 +109,7 @@ export default async function CustomerOrderPage({
         История статуса
       </h2>
       {request.statusHistory.length === 0 ? (
-        <p className="mt-3 text-sm text-navy/40">Пока нет изменений.</p>
+        <p className="mt-3 text-sm text-navy/70">Пока нет изменений.</p>
       ) : (
         <ol className="mt-4 flex flex-col">
           {[...request.statusHistory].reverse().map((entry, i, arr) => (
@@ -128,7 +128,7 @@ export default async function CustomerOrderPage({
                     entry.status as keyof typeof REQUEST_STATUS_LABELS
                   ] ?? entry.status}
                 </p>
-                <p className="text-xs text-navy/40">
+                <p className="text-xs text-navy/70">
                   {new Date(entry.changedAt).toLocaleString("ru-RU")}
                 </p>
               </div>

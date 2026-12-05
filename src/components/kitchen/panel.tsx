@@ -73,7 +73,7 @@ export function ProjectCheck({ issues, onPick, onStep }: { issues: Issue[]; onPi
       )}
       {todo.length > 0 && (
         <div>
-          <p className="mb-1 text-xs font-semibold uppercase tracking-wide text-navy/50">Осталось выбрать</p>
+          <p className="mb-1 text-xs font-semibold uppercase tracking-wide text-navy/65">Осталось выбрать</p>
           <ul className="flex flex-wrap gap-1.5">
             {todo.map((i, n) => (
               <li key={`t${n}`}>
@@ -87,7 +87,7 @@ export function ProjectCheck({ issues, onPick, onStep }: { issues: Issue[]; onPi
       )}
       {specialist.length > 0 && (
         <div>
-          <button type="button" onClick={() => setOpen((v) => !v)} className="text-xs text-navy/60 underline underline-offset-2 hover:text-navy">
+          <button type="button" onClick={() => setOpen((v) => !v)} className="text-xs text-navy/70 underline underline-offset-2 hover:text-navy">
             {open ? "Скрыть" : `Что ещё проверит специалист (${specialist.length})`}
           </button>
           {open && (
@@ -114,11 +114,11 @@ export function PriceCard({ analysis, cfg, set }: { analysis: KitchenAnalysis; c
   const open = lines.filter((l) => l.total == null);
   return (
     <div className="flex flex-col gap-2">
-      <p className="text-xs text-navy/50">Предварительная стоимость</p>
+      <p className="text-xs text-navy/65">Предварительная стоимость</p>
       <p className="font-heading text-3xl font-bold leading-tight text-navy">{formatSum(e.total)}</p>
       {open.length > 0 && <p className="text-xs text-amber-700">+ {open.length} {open.length === 1 ? "позиция" : "позиции"}, их стоимость уточнит менеджер</p>}
       <details className="group mt-1">
-        <summary className="cursor-pointer list-none text-xs text-navy/60 underline underline-offset-2 hover:text-navy">Из чего складывается</summary>
+        <summary className="cursor-pointer list-none text-xs text-navy/70 underline underline-offset-2 hover:text-navy">Из чего складывается</summary>
         <div className="mt-3 flex flex-col gap-3">
           <Segmented
             value={cfg.mode}
@@ -137,13 +137,13 @@ export function PriceCard({ analysis, cfg, set }: { analysis: KitchenAnalysis; c
             ))}
             {open.map((l) => (
               <div key={l.code} className="flex justify-between gap-3 py-1.5" title={l.note}>
-                <span className="text-navy/60">{l.label}</span>
+                <span className="text-navy/70">{l.label}</span>
                 <span className="shrink-0 text-xs text-amber-700">уточнит менеджер</span>
               </div>
             ))}
           </div>
           {e.selfPurchases.length > 0 && (
-            <p className="text-xs text-navy/60">
+            <p className="text-xs text-navy/70">
               <span className="font-semibold text-navy/80">Покупаете сами: </span>
               {e.selfPurchases.map((s) => s.label.toLowerCase()).join(", ")}.
             </p>

@@ -256,7 +256,7 @@ export function KitchenConstructor({
             <li key={g.title}>
               <button type="button" onClick={() => go(g.steps[0])} className="flex w-full flex-col gap-1.5 text-left">
                 <span className={`h-1.5 rounded-full ${i <= stage ? "bg-navy" : "bg-navy/10"}`} />
-                <span className={`text-[11px] font-semibold leading-tight sm:text-xs ${i === stage ? "text-navy" : done ? "text-navy/60" : "text-navy/40"}`}>{g.title}</span>
+                <span className={`text-[11px] font-semibold leading-tight sm:text-xs ${i === stage ? "text-navy" : done ? "text-navy/70" : "text-navy/40"}`}>{g.title}</span>
               </button>
             </li>
           );
@@ -302,7 +302,7 @@ export function KitchenConstructor({
 
   const actions = staff ? (
     <div className="flex flex-col gap-2">
-      <label className="flex flex-col gap-1 text-xs text-navy/60">
+      <label className="flex flex-col gap-1 text-xs text-navy/70">
         Что изменено
         <textarea className="input text-sm" rows={2} value={staffNote} onChange={(e) => setStaffNote(e.target.value)} maxLength={500} />
       </label>
@@ -311,7 +311,7 @@ export function KitchenConstructor({
       </button>
       {staffSave.msg && <p className="text-xs text-emerald-700">{staffSave.msg}</p>}
       {staffSave.error && <p className="text-xs text-red-600">{staffSave.error}</p>}
-      <a href={`/admin/kitchen/projects/${staff.projectId}`} className="text-center text-xs text-navy/50 underline">Вернуться к проекту</a>
+      <a href={`/admin/kitchen/projects/${staff.projectId}`} className="text-center text-xs text-navy/65 underline">Вернуться к проекту</a>
     </div>
   ) : (
     <div className="flex flex-col gap-2">
@@ -368,7 +368,7 @@ export function KitchenConstructor({
       )}
       <header className="mb-5">
         <h1 className="font-heading text-2xl font-bold text-navy md:text-3xl">Соберите кухню онлайн</h1>
-        <p className="mt-1 max-w-2xl text-sm text-navy/60">Размеры, модули и материалы, а предварительная цена считается сразу.</p>
+        <p className="mt-1 max-w-2xl text-sm text-navy/70">Размеры, модули и материалы, а предварительная цена считается сразу.</p>
       </header>
 
       <div className="grid gap-6 lg:grid-cols-[minmax(360px,440px)_minmax(0,1fr)]">
@@ -387,7 +387,7 @@ export function KitchenConstructor({
       {/* Mobile: one bar with the price and the three views */}
       <div className="fixed inset-x-0 bottom-0 z-30 border-t border-navy/10 bg-white/95 px-4 pb-[max(env(safe-area-inset-bottom),0.5rem)] pt-2 backdrop-blur lg:hidden">
         <div className="mb-2 flex items-baseline justify-between gap-3">
-          <span className="text-[11px] text-navy/50">Предварительно</span>
+          <span className="text-[11px] text-navy/65">Предварительно</span>
           <span className="font-heading text-lg font-bold text-navy">{formatSum(analysis.estimate.total)}</span>
         </div>
         <div className="grid grid-cols-3 gap-1 rounded-full bg-navy/[0.05] p-1">
@@ -396,7 +396,7 @@ export function KitchenConstructor({
             ["scheme", "Схема"],
             ["total", counts.conflicts ? `Итог · ${counts.conflicts}` : "Итог"],
           ] as const).map(([v, label]) => (
-            <button key={v} type="button" onClick={() => setTab(v)} className={`min-h-9 rounded-full text-sm ${tab === v ? "bg-white font-semibold text-navy shadow-sm" : "text-navy/60"}`}>
+            <button key={v} type="button" onClick={() => setTab(v)} className={`min-h-9 rounded-full text-sm ${tab === v ? "bg-white font-semibold text-navy shadow-sm" : "text-navy/70"}`}>
               {label}
             </button>
           ))}

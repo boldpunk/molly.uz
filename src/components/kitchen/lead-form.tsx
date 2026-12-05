@@ -37,19 +37,19 @@ export function LeadForm({ cfg, token, onDone, hasConflicts }: { cfg: KitchenCon
           В проекте есть конфликты. Его всё равно можно отправить: специалист Molly Home проверит раскладку и предложит, как её исправить.
         </p>
       )}
-      <label className="flex flex-col gap-1 text-xs text-navy/60">
+      <label className="flex flex-col gap-1 text-xs text-navy/70">
         Имя
         <input className="input h-11 text-base" value={name} onChange={(e) => setName(e.target.value)} required autoComplete="name" />
       </label>
-      <label className="flex flex-col gap-1 text-xs text-navy/60">
+      <label className="flex flex-col gap-1 text-xs text-navy/70">
         Телефон
         <PhoneInput value={phone} onChange={setPhone} />
       </label>
-      <div className="flex flex-col gap-1 text-xs text-navy/60">
+      <div className="flex flex-col gap-1 text-xs text-navy/70">
         Как с вами связаться
         <Segmented value={contact} onChange={setContact} options={[{ value: "call", label: "Звонок" }, { value: "telegram", label: "Telegram" }, { value: "whatsapp", label: "WhatsApp" }]} />
       </div>
-      <label className="flex flex-col gap-1 text-xs text-navy/60">
+      <label className="flex flex-col gap-1 text-xs text-navy/70">
         Комментарий
         <textarea className="input text-sm" rows={3} value={comment} onChange={(e) => setComment(e.target.value)} maxLength={2000} />
       </label>

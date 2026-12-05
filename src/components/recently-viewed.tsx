@@ -30,9 +30,9 @@ export function RecentlyViewed({
   if (items.length < 2) return null;
 
   return (
-    <section className={`animate-fade-in ${contained ? "" : "mx-auto max-w-7xl px-4 sm:px-6"} ${className}`}>
+    <section className={`animate-fade-in ${contained ? "" : "mx-auto max-w-7xl px-5 sm:px-6"} ${className}`}>
       <h2 className="font-heading text-xl font-bold tracking-tight text-navy sm:text-2xl">{title}</h2>
-      <div className="no-scrollbar -mx-4 mt-5 flex snap-x gap-4 overflow-x-auto px-4 pb-2 sm:-mx-6 sm:px-6">
+      <div className="no-scrollbar -mx-5 mt-5 flex snap-x gap-4 overflow-x-auto px-5 pb-2 sm:-mx-6 sm:px-6">
         {items.map((p) => (
           <Link
             key={p.slug}
@@ -51,7 +51,7 @@ export function RecentlyViewed({
               )}
             </span>
             <span className="mt-2 block truncate text-sm font-semibold text-navy group-hover:text-clay">{p.name}</span>
-            {p.priceLabel && <span className="block truncate text-xs text-navy/55">{p.priceLabel}</span>}
+            {p.priceLabel && <span className="block truncate text-xs text-navy/65">{p.priceLabel}</span>}
           </Link>
         ))}
       </div>

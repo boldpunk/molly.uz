@@ -133,7 +133,7 @@ function SectionHeading({
         {title}
       </h2>
       {text && (
-        <p className={`mt-3 text-sm sm:text-base ${light ? "text-white/65" : "text-navy/60"}`}>
+        <p className={`mt-3 text-sm sm:text-base ${light ? "text-white/65" : "text-navy/70"}`}>
           {text}
         </p>
       )}
@@ -243,7 +243,7 @@ export default async function HomePage() {
       <HeroSlider slides={slides} />
 
       {/* Categories — bento grid */}
-      <section className="mx-auto max-w-7xl px-6 py-20">
+      <section className="mx-auto max-w-7xl px-5 sm:px-6 py-14 sm:py-20">
         <Reveal className="flex flex-wrap items-end justify-between gap-4">
           <SectionHeading
             eyebrow="Каталог"
@@ -322,8 +322,8 @@ export default async function HomePage() {
 
       {/* Featured products */}
       {featured.length > 0 && (
-        <section className="bg-cream-light/70 py-20">
-          <div className="mx-auto max-w-7xl px-6">
+        <section className="bg-cream-light/70 py-14 sm:py-20">
+          <div className="mx-auto max-w-7xl px-5 sm:px-6">
             <Reveal className="flex flex-wrap items-end justify-between gap-4">
               <SectionHeading
                 eyebrow="Популярное"
@@ -339,9 +339,9 @@ export default async function HomePage() {
       )}
 
       {/* Why us */}
-      <section className="mx-auto grid max-w-7xl items-center gap-12 px-6 py-20 lg:grid-cols-2">
+      <section className="mx-auto grid max-w-7xl items-center gap-12 px-5 sm:px-6 py-14 sm:py-20 lg:grid-cols-2">
         <Reveal className="relative">
-          <div className="relative aspect-[4/5] w-full overflow-hidden rounded-[2rem] sm:aspect-[5/4]">
+          <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[2rem] sm:aspect-[5/4]">
             {brandImage?.url ? (
               <Image
                 src={brandImage.url}
@@ -366,7 +366,7 @@ export default async function HomePage() {
             </span>
             <div>
               <p className="text-sm font-bold text-navy">Собственное производство</p>
-              <p className="text-xs text-navy/50">Ташкент, Узбекистан</p>
+              <p className="text-xs text-navy/65">Ташкент, Узбекистан</p>
             </div>
           </div>
           <div aria-hidden className="absolute -left-6 -top-6 -z-10 h-40 w-40 rounded-full bg-clay-light blur-2xl" />
@@ -387,8 +387,8 @@ export default async function HomePage() {
                 >
                   <UspIcon icon={item.icon} className="h-5 w-5" />
                 </span>
-                <p className="mt-3 text-sm font-bold text-navy">{item.value}</p>
-                <p className="mt-0.5 text-xs text-navy/55">{item.label}</p>
+                <p className="mt-3 text-sm font-bold text-navy first-letter:uppercase">{item.value}</p>
+                <p className="mt-0.5 text-xs text-navy/65">{item.label}</p>
               </div>
             ))}
           </div>
@@ -403,10 +403,10 @@ export default async function HomePage() {
       )}
 
       {/* Process */}
-      <section className="relative overflow-hidden bg-ink py-20 text-white">
+      <section className="relative overflow-hidden bg-ink py-14 sm:py-20 text-white">
         <div aria-hidden className="absolute -right-24 -top-24 h-96 w-96 rounded-full bg-clay/20 blur-3xl" />
         <div aria-hidden className="absolute -bottom-32 -left-24 h-96 w-96 rounded-full bg-sage/20 blur-3xl" />
-        <div className="relative mx-auto max-w-7xl px-6">
+        <div className="relative mx-auto max-w-7xl px-5 sm:px-6">
           <Reveal>
             <SectionHeading
               light
@@ -434,7 +434,7 @@ export default async function HomePage() {
               </Reveal>
             ))}
           </div>
-          <Reveal delay={200} className="mt-12 flex flex-wrap gap-3">
+          <Reveal delay={200} className="btn-row mt-10 sm:mt-12">
             <Link href="/request" className="btn btn-light">
               Оставить заявку <ArrowIcon />
             </Link>
@@ -446,7 +446,7 @@ export default async function HomePage() {
       </section>
 
       {/* Configurator teaser */}
-      <section className="mx-auto max-w-7xl px-6 py-20">
+      <section className="mx-auto max-w-7xl px-5 sm:px-6 py-14 sm:py-20">
         <div className="grid overflow-hidden rounded-[2rem] bg-cream md:grid-cols-2">
           <Reveal className="relative min-h-72 md:order-2">
             <Image
@@ -498,7 +498,7 @@ export default async function HomePage() {
       </section>
 
       {/* Gallery slider */}
-      <section className="mx-auto max-w-7xl px-6 pb-20">
+      <section className="mx-auto max-w-7xl px-5 sm:px-6 pb-14 sm:pb-20">
         <Reveal>
           <SectionHeading
             eyebrow="Вдохновение"
@@ -513,8 +513,8 @@ export default async function HomePage() {
 
       {/* Reviews */}
       {reviews.length > 0 && (
-        <section className="bg-sage-light/60 py-20">
-          <div className="mx-auto max-w-7xl px-6">
+        <section className="bg-sage-light/60 py-14 sm:py-20">
+          <div className="mx-auto max-w-7xl px-5 sm:px-6">
             <Reveal>
               <SectionHeading eyebrow="Отзывы" title="Что говорят клиенты" />
             </Reveal>
@@ -525,8 +525,11 @@ export default async function HomePage() {
         </section>
       )}
 
-      {/* Instagram */}
-      <section className="mx-auto max-w-7xl px-6 py-20">
+      {/* Instagram — without the tinted reviews band above it, the gallery's
+          bottom padding already separates the two white sections. */}
+      <section
+        className={`mx-auto max-w-7xl px-5 sm:px-6 ${reviews.length > 0 ? "py-14 sm:py-20" : "pb-14 sm:pb-20"}`}
+      >
         <Reveal className="flex flex-wrap items-end justify-between gap-4">
           <SectionHeading eyebrow="Instagram" title="Следите за новинками" />
           <a
@@ -580,8 +583,8 @@ export default async function HomePage() {
       {/* Partner brands */}
       {partnerBrands.length > 0 && (
         <section className="border-t border-navy/10">
-          <Reveal className="mx-auto max-w-7xl px-6 py-12">
-            <p className="text-center text-xs font-semibold uppercase tracking-[0.18em] text-navy/40">
+          <Reveal className="mx-auto max-w-7xl px-5 sm:px-6 py-12">
+            <p className="text-center text-xs font-semibold uppercase tracking-[0.18em] text-navy/70">
               Работаем на фурнитуре мировых брендов
             </p>
             <div className="mt-4">
@@ -594,8 +597,8 @@ export default async function HomePage() {
       <RecentlyViewed title="Продолжить просмотр" className="pb-16" />
 
       {/* Closing CTA */}
-      <section className="px-4 pb-4 sm:px-6">
-        <Reveal className="relative mx-auto max-w-7xl overflow-hidden rounded-[2rem] bg-clay px-8 py-14 text-white sm:px-14">
+      <section className="px-5 pb-14 sm:px-6 sm:pb-20">
+        <Reveal className="relative mx-auto max-w-7xl overflow-hidden rounded-[2rem] bg-clay-deep px-6 py-12 text-white sm:px-14 sm:py-14">
           <div aria-hidden className="absolute -right-20 -top-20 h-72 w-72 rounded-full bg-white/10" />
           <div aria-hidden className="absolute -bottom-28 right-40 h-56 w-56 rounded-full bg-navy/15" />
           <div className="relative flex flex-col items-start justify-between gap-8 md:flex-row md:items-center">
@@ -608,7 +611,7 @@ export default async function HomePage() {
                 помещению. Точный расчёт стоимости — после замера.
               </p>
             </div>
-            <div className="flex flex-wrap gap-3">
+            <div className="btn-row w-full md:w-auto">
               <Link href="/request" className="btn btn-light">
                 Записаться на замер <ArrowIcon />
               </Link>

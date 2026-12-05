@@ -95,7 +95,7 @@ export function RoomStep({ cfg, set }: StepProps) {
               <MmField label="Высота" value={o.height} min={300} max={3000} onChange={(v) => updOpening(o.id, { height: v ?? 300 })} />
             </div>
             <div className="mt-3">
-              <p className="mb-1 text-xs text-navy/60">Открывается</p>
+              <p className="mb-1 text-xs text-navy/70">Открывается</p>
               <Segmented
                 value={o.opens}
                 onChange={(v) => updOpening(o.id, { opens: v })}
@@ -156,7 +156,7 @@ export function BoilerStep({ cfg, set }: StepProps) {
       {b && (
         <div className="mt-4 grid gap-3">
           <Segmented value={b.kind} onChange={(v) => upd({ kind: v })} options={[{ value: "boiler", label: "Газовый котёл" }, { value: "water_heater", label: "Бойлер" }, { value: "other", label: "Другое" }]} />
-          <label className="flex flex-col gap-1 text-xs text-navy/60">
+          <label className="flex flex-col gap-1 text-xs text-navy/70">
             Модель
             <input className="input h-11 text-base" value={b.model} onChange={(e) => upd({ model: e.target.value })} placeholder="Например, Ariston …" />
           </label>
@@ -174,7 +174,7 @@ export function BoilerStep({ cfg, set }: StepProps) {
             <input type="checkbox" className="h-5 w-5" checked={b.keepFloorClear} onChange={(e) => upd({ keepFloorClear: e.target.checked })} />
             Под оборудованием нельзя ставить мебель
           </label>
-          <label className="flex flex-col gap-1 text-xs text-navy/60">
+          <label className="flex flex-col gap-1 text-xs text-navy/70">
             Трубы, вентиляция, обслуживание
             <textarea className="input text-sm" rows={2} value={b.notes} onChange={(e) => upd({ notes: e.target.value })} />
           </label>
@@ -227,7 +227,7 @@ export function ModulesStep({ n, title, intro, groups, cfg, set, catalog, settin
           На стене {wall} {placed.length > 0 && <span className="font-normal text-navy/40">· {placed.length}</span>}
         </h3>
         {placed.length === 0 ? (
-          <p className="rounded-xl border border-dashed border-navy/15 p-3 text-sm text-navy/50">Пока пусто. Нажмите на модуль ниже, чтобы добавить его.</p>
+          <p className="rounded-xl border border-dashed border-navy/15 p-3 text-sm text-navy/65">Пока пусто. Нажмите на модуль ниже, чтобы добавить его.</p>
         ) : (
           <div className="flex flex-col gap-1.5">
             {placed.map((m) => (
@@ -279,7 +279,7 @@ function PlacedRow({ m, cfg, set, catalog, selected, setSelected }: StepProps & 
         <button type="button" onClick={() => setSelected(open ? null : m.id)} className="flex min-w-0 flex-1 items-center gap-2 text-left" aria-expanded={open}>
           <ModuleThumb type={t} className="h-9 w-9 shrink-0" />
           <span className="min-w-0 flex-1 text-sm text-navy [overflow-wrap:anywhere]">{t.name}</span>
-          <span className="shrink-0 text-xs text-navy/50">{m.width} мм</span>
+          <span className="shrink-0 text-xs text-navy/65">{m.width} мм</span>
         </button>
         <button
           type="button"
@@ -293,7 +293,7 @@ function PlacedRow({ m, cfg, set, catalog, selected, setSelected }: StepProps & 
       {open && (
         <>
       <div className="mt-2 grid grid-cols-2 gap-2">
-        <label className="flex flex-col gap-1 text-xs text-navy/60">
+        <label className="flex flex-col gap-1 text-xs text-navy/70">
           Ширина
           {choices.length ? (
             <select className="input h-11" value={m.width} onChange={(e) => upd({ width: Number(e.target.value) })}>
@@ -369,7 +369,7 @@ function Section({ title, hint, children }: { title: string; hint?: string; chil
     <section className="flex flex-col gap-2">
       <div>
         <h3 className="text-sm font-semibold text-navy">{title}</h3>
-        {hint && <p className="text-xs text-navy/50">{hint}</p>}
+        {hint && <p className="text-xs text-navy/65">{hint}</p>}
       </div>
       {children}
     </section>
@@ -561,17 +561,17 @@ export function CountertopStep({ cfg, set, catalog, goTo }: StepProps) {
         </Section>
         <div className="flex flex-col gap-2">
           <InfoRow visual={<Swatch hex={ct?.hex ?? "#eeeeee"} imageUrl={ct?.imageUrl} className="h-12 w-12" />} title="Фартук">
-            <span className="text-xs text-navy/60">{ct ? `${ct.name}, в цвет столешницы. Выбирается автоматически.` : "Будет в цвет столешницы: сначала выберите её выше."}</span>
+            <span className="text-xs text-navy/70">{ct ? `${ct.name}, в цвет столешницы. Выбирается автоматически.` : "Будет в цвет столешницы: сначала выберите её выше."}</span>
           </InfoRow>
           <InfoRow
             visual={<svg viewBox="0 0 64 64" className="h-12 w-12" aria-hidden><rect width="64" height="64" rx="10" fill="#F4F2EE" /><rect x="12" y="26" width="40" height="16" rx="4" fill="#1E1E1E" /><path d="M32 10 v12 h8" stroke="#1E1E1E" strokeWidth={3} fill="none" /></svg>}
             title="Мойка и смеситель"
           >
             {hasSink ? (
-              <span className="text-xs text-navy/60">Чёрная гранитная мойка и чёрный смеситель. Их покупаете вы, вырез сделаем по модели.</span>
+              <span className="text-xs text-navy/70">Чёрная гранитная мойка и чёрный смеситель. Их покупаете вы, вырез сделаем по модели.</span>
             ) : (
               <>
-                <span className="text-xs text-navy/60">Мойка ставится в модуль под мойку. Его пока нет в проекте.</span>
+                <span className="text-xs text-navy/70">Мойка ставится в модуль под мойку. Его пока нет в проекте.</span>
                 {goTo && (
                   <span>
                     <SmallButton tone="primary" onClick={() => goTo(3)}>Добавить модуль под мойку</SmallButton>

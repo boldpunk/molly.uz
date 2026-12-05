@@ -41,7 +41,7 @@ export function NotFoundWardrobe() {
                   <span aria-hidden className="absolute inset-x-2 top-[22%] h-1 rounded bg-[#c4b098]" />
                   <span aria-hidden className="absolute inset-x-2 top-[48%] h-1 rounded bg-[#c4b098]" />
                   <span className="font-heading text-sm font-bold text-navy sm:text-base">{door.label}</span>
-                  <span className="text-[11px] leading-tight text-navy/55">{door.note}</span>
+                  <span className="text-[11px] leading-tight text-navy/65">{door.note}</span>
                   <span className="mt-2 flex h-8 w-8 items-center justify-center rounded-full bg-navy text-white">
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden>
                       <path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
@@ -77,7 +77,7 @@ export function NotFoundWardrobe() {
       </div>
       <div className="mx-1 h-4 rounded-b-md bg-[#d6c6b0]" />
       <div className="mx-auto h-3 w-[90%] rounded-[50%] bg-navy/10 blur-md" />
-      <p className="mt-3 text-center text-xs text-navy/45">Откройте любую дверцу</p>
+      <p className="mt-3 text-center text-xs text-navy/70">Откройте любую дверцу</p>
     </div>
   );
 }
