@@ -1,0 +1,44 @@
+name: Set up nightly backups
+
+# Installs scripts/backup.sh on the server, where a systemd timer runs it every
+# night, and makes one verified copy right away. The backups themselves never
+# pass through GitHub: this repository, its logs and artifacts are public.
+on:
+  push:
+    branches: [claude/create-fork-ket7sv]
+    paths:
+      - scripts/backup.sh
+      - scripts/install-backup.sh
+      - .github/workflows/backup.yml
+  workflow_dispatch: {}
+
+concurrency:
+  group: backup
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  install:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Copy scripts to the server
+        uses: appleboy/scp-action@v0.1.7
+        with:
+          host: ${{ secrets.SSH_HOST }}
+          username: ${{ secrets.SSH_USER }}
+          key: ${{ secrets.SSH_PRIVATE_KEY }}
+          source: scripts/backup.sh,scripts/install-backup.sh
+          target: /opt/molly-uz/backup
+          strip_components: 1
+          overwrite: true
+      - name: Install the timer and make a verified copy
+        uses: appleboy/ssh-action@v1.2.0
+        with:
+          host: ${{ secrets.SSH_HOST }}
+          username: ${{ secrets.SSH_USER }}
+          key: ${{ secrets.SSH_PRIVATE_KEY }}
+          command_timeout: 20m
+          script: bash /opt/molly-uz/backup/install-backup.sh
