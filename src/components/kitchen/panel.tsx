@@ -1,5 +1,6 @@
 "use client";
 
+import { ArrowRight } from "@/components/icons/ui";
 import { useState } from "react";
 import type { KitchenAnalysis } from "@/lib/kitchen";
 import { formatSum } from "@/lib/kitchen/labels";
@@ -78,7 +79,7 @@ export function ProjectCheck({ issues, onPick, onStep }: { issues: Issue[]; onPi
             {todo.map((i, n) => (
               <li key={`t${n}`}>
                 <button type="button" onClick={() => onStep(TODO_STEP[i.code])} className="rounded-full border border-navy/15 px-3 py-1 text-xs text-navy hover:bg-navy/5">
-                  {i.message.replace(/^Выберите\s*/i, "").replace(/\.$/, "").replace(/^./, (c) => c.toUpperCase())} →
+                  {i.message.replace(/^Выберите\s*/i, "").replace(/\.$/, "").replace(/^./, (c) => c.toUpperCase())} <ArrowRight />
                 </button>
               </li>
             ))}
@@ -148,7 +149,7 @@ export function PriceCard({ analysis, cfg, set }: { analysis: KitchenAnalysis; c
               {e.selfPurchases.map((s) => s.label.toLowerCase()).join(", ")}.
             </p>
           )}
-          <p className="text-[11px] text-navy/40">Расчёт предварительный, его проверит специалист Molly Home. {e.priceVersionLabel}.</p>
+          <p className="text-xs text-navy/65">Расчёт предварительный, его проверит специалист Molly Home. {e.priceVersionLabel}.</p>
         </div>
       </details>
     </div>

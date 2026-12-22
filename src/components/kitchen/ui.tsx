@@ -28,7 +28,7 @@ export function ChoiceCard({
       <span className="flex min-w-0 flex-1 flex-col gap-0.5 text-left">
         <span className="text-sm font-semibold text-navy">{title}</span>
         {description && <span className="text-xs text-navy/70">{description}</span>}
-        {note && <span className="text-[11px] text-amber-700">{note}</span>}
+        {note && <span className="text-xs text-amber-700">{note}</span>}
         {children}
       </span>
     </>
@@ -82,9 +82,9 @@ export function MmField({
             if (Number.isFinite(n)) onChange(Math.max(min, Math.min(max, n)));
           }}
         />
-        <span className="text-navy/40">мм</span>
+        <span className="text-navy/65">мм</span>
       </span>
-      {hint && <span className="text-[11px] text-navy/40">{hint}</span>}
+      {hint && <span className="text-xs text-navy/65">{hint}</span>}
     </label>
   );
 }
@@ -109,7 +109,7 @@ export function Segmented<T extends string>({ value, options, onChange }: { valu
 export function StepTitle({ n, title, children }: { n: number; title: string; children?: ReactNode }) {
   return (
     <div className="mb-4">
-      <p className="text-xs font-medium uppercase tracking-wide text-navy/40">Шаг {n}</p>
+      <p className="text-xs font-medium uppercase tracking-wide text-navy/65">Шаг {n}</p>
       <h2 className="font-heading text-xl font-bold text-navy">{title}</h2>
       {children && <p className="mt-1 text-sm text-navy/70">{children}</p>}
     </div>
@@ -145,7 +145,7 @@ export function Tile({ visual, title, subtitle, selected, onClick }: { visual: R
     >
       <span className="block aspect-[5/3] w-full overflow-hidden rounded-xl">{visual}</span>
       {title && <span className="px-1 text-xs font-medium leading-snug text-navy [overflow-wrap:anywhere]">{title}</span>}
-      {subtitle && <span className="-mt-1 px-1 text-[11px] leading-snug text-navy/65">{subtitle}</span>}
+      {subtitle && <span className="-mt-1 px-1 text-xs leading-snug text-navy/65">{subtitle}</span>}
       {selected && (
         <span className="absolute right-2.5 top-2.5 flex h-5 w-5 items-center justify-center rounded-full bg-navy text-white shadow" aria-hidden>
           <svg viewBox="0 0 12 12" className="h-3 w-3"><path d="M2.5 6.2 5 8.5l4.5-5" stroke="currentColor" strokeWidth={1.8} fill="none" strokeLinecap="round" strokeLinejoin="round" /></svg>

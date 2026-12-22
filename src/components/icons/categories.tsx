@@ -86,7 +86,7 @@ export function WardrobeIcon({ className = base }: IconProps) {
       <path
         d="M9 11v.01M15 11v.01"
         stroke="currentColor"
-        strokeWidth="2.25"
+        strokeWidth="1.75"
         strokeLinecap="round"
       />
     </svg>

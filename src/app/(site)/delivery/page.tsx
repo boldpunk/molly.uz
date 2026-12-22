@@ -25,7 +25,6 @@ export default async function DeliveryPage() {
   return (
     <>
       <PageHero
-        eyebrow="Покупателям"
         title={page?.title ?? "Доставка и оплата"}
         text={intro?.text}
       />

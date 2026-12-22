@@ -38,7 +38,7 @@ export default async function AccountPage({
     ]);
     return (
       <div className="mx-auto max-w-4xl px-5 sm:px-6 py-12">
-        <div className="flex flex-wrap items-center justify-between gap-4 rounded-[2rem] bg-cream-light p-7 sm:p-9">
+        <div className="flex flex-wrap items-center justify-between gap-4 rounded-panel bg-cream-light p-7 sm:p-9">
           <div className="flex items-center gap-4">
             <span className="flex h-14 w-14 items-center justify-center rounded-full bg-navy font-heading text-xl font-bold text-cream">
               {customer.name.trim().charAt(0).toUpperCase() || "M"}
@@ -64,7 +64,7 @@ export default async function AccountPage({
           Мои заявки
         </h2>
         {myRequests.length === 0 ? (
-          <div className="mt-4 rounded-3xl border border-dashed border-navy/20 bg-cream-light/50 px-6 py-14 text-center">
+          <div className="mt-4 rounded-panel border border-dashed border-navy/20 bg-cream-light/50 px-6 py-14 text-center">
             <p className="text-sm text-navy/70">Заявок пока нет.</p>
             <Link href="/catalog" className="btn btn-primary mt-6">
               Перейти в каталог
@@ -151,10 +151,10 @@ export default async function AccountPage({
 
   return (
     <div className="mx-auto max-w-5xl px-5 py-12 sm:px-6">
-    <div className="grid overflow-hidden rounded-[2rem] border border-navy/10 bg-white shadow-2xl shadow-navy/[0.06] md:grid-cols-2">
+    <div className="grid overflow-hidden rounded-panel border border-navy/10 bg-white shadow-2xl shadow-navy/[0.06] md:grid-cols-2">
     <div className="relative hidden overflow-hidden bg-navy p-10 text-white md:block">
       <div aria-hidden className="absolute -right-16 -top-16 h-56 w-56 rounded-full bg-clay/30 blur-2xl" />
-      <span className="relative text-xs font-semibold uppercase tracking-[0.16em] text-cream/70">Личный кабинет</span>
+      <span className="relative text-xs font-semibold uppercase tracking-[0.08em] text-cream/70">Личный кабинет</span>
       <p className="relative mt-4 font-heading text-3xl font-bold leading-tight">
         Все ваши заявки и избранное — в одном месте
       </p>
@@ -163,7 +163,7 @@ export default async function AccountPage({
           <li key={t} className="flex items-center gap-3">
             <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-cream text-navy">
               <svg viewBox="0 0 24 24" fill="none" className="h-3.5 w-3.5" aria-hidden>
-                <path d="M5 12.5l4.5 4.5L19 7.5" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+                <path d="M5 12.5l4.5 4.5L19 7.5" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" />
               </svg>
             </span>
             {t}

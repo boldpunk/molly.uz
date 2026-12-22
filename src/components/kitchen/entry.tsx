@@ -6,7 +6,7 @@ export function KitchenConstructorEntry() {
   return (
     <Link
       href="/kitchen-constructor"
-      className="mt-6 flex items-center gap-4 rounded-3xl bg-navy p-5 text-white shadow-lg shadow-navy/20 transition hover:bg-navy/90 sm:p-6"
+      className="mt-6 flex items-center gap-4 rounded-panel bg-navy p-5 text-white shadow-lg shadow-navy/20 transition hover:bg-navy/90 sm:p-6"
     >
       <span className="hidden shrink-0 rounded-2xl bg-white/95 p-2 sm:block">
         <ShapeThumb shape="l_shaped" className="h-16 w-16" />

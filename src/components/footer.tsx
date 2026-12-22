@@ -17,8 +17,8 @@ export function Footer({
   return (
     <footer className="relative mt-16 print:hidden overflow-hidden bg-navy text-cream">
       <div aria-hidden className="pointer-events-none absolute -right-32 -top-32 h-80 w-80 rounded-full bg-clay/15 blur-3xl" />
-      <div className="relative mx-auto grid max-w-7xl grid-cols-2 gap-8 px-5 sm:px-6 py-14 md:grid-cols-4">
-        <div className="col-span-2 md:col-span-1">
+      <div className="relative mx-auto grid max-w-7xl grid-cols-2 gap-8 px-5 sm:px-6 py-14 md:grid-cols-3 lg:grid-cols-4">
+        <div className="col-span-2 md:col-span-3 lg:col-span-1">
           <Logo width={176} tone="cream" src={logoSrc} scale={logoScale} />
           <p className="mt-4 max-w-xs text-sm text-cream/60">
             Производитель комфортной мебели для дома. Современные технологии,
@@ -26,7 +26,7 @@ export function Footer({
           </p>
         </div>
         <div>
-          <h3 className="text-xs font-semibold uppercase tracking-[0.18em] text-clay">
+          <h3 className="text-xs font-semibold uppercase tracking-[0.08em] text-clay">
             Каталог
           </h3>
           <ul className="mt-4 flex flex-col gap-2.5 text-sm text-cream/75">
@@ -40,7 +40,7 @@ export function Footer({
           </ul>
         </div>
         <div>
-          <h3 className="text-xs font-semibold uppercase tracking-[0.18em] text-clay">
+          <h3 className="text-xs font-semibold uppercase tracking-[0.08em] text-clay">
             Компания
           </h3>
           <ul className="mt-4 flex flex-col gap-2.5 text-sm text-cream/75">
@@ -72,8 +72,8 @@ export function Footer({
           </ul>
         </div>
         {/* Full width on phones so the Telegram card has room for one line. */}
-        <div className="col-span-2 md:col-span-1">
-          <h3 className="text-xs font-semibold uppercase tracking-[0.18em] text-clay">
+        <div className="col-span-2 md:col-span-3 lg:col-span-1">
+          <h3 className="text-xs font-semibold uppercase tracking-[0.08em] text-clay">
             Связь
           </h3>
           <ul className="mt-4 flex flex-col gap-2.5 text-sm text-cream/75">
@@ -92,7 +92,7 @@ export function Footer({
                 href="https://t.me/mollyhomeuzbot"
                 target="_blank"
                 rel="noreferrer"
-                className="group mt-1 flex max-w-xs items-center gap-3 rounded-2xl bg-cream/[0.08] p-3 ring-1 ring-cream/10 transition hover:bg-cream hover:ring-cream"
+                className="group mt-1 flex w-full max-w-xs items-center gap-3 rounded-2xl bg-cream/[0.08] p-3 ring-1 ring-cream/10 transition hover:bg-cream hover:ring-cream"
               >
                 <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#2AABEE] text-white">
                   <svg viewBox="0 0 24 24" className="h-4 w-4 -translate-x-px" aria-hidden>
@@ -101,7 +101,7 @@ export function Footer({
                 </span>
                 <span className="min-w-0">
                   <span className="block whitespace-nowrap text-sm font-semibold text-cream transition group-hover:text-navy">Статус заявки</span>
-                  <span className="block whitespace-nowrap text-xs text-cream/55 transition group-hover:text-navy/70">в Telegram-боте</span>
+                  <span className="block whitespace-nowrap text-xs text-cream/65 transition group-hover:text-navy/70">в Telegram-боте</span>
                 </span>
               </a>
             </li>
@@ -109,7 +109,7 @@ export function Footer({
         </div>
       </div>
       <div className="relative mx-auto flex max-w-7xl flex-col items-center gap-4 border-t border-cream/10 px-5 sm:px-6 pb-24 pt-5 text-xs text-cream/60 md:flex-row md:justify-between md:pb-5">
-        <span className="text-[13px] text-cream/55">© {new Date().getFullYear()} Molly Home</span>
+        <span className="text-cream/65">© {new Date().getFullYear()} Molly Home</span>
         <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 whitespace-nowrap">
           <Link href="/privacy" className="transition hover:text-white">
             Политика конфиденциальности
@@ -126,14 +126,14 @@ export function Footer({
         >
           <span>Дизайн и разработка —</span>
           <span className="font-semibold text-[#c8f135]">@boldpunk</span>
-          <span className="hidden font-mono text-[12px] text-cream/60 sm:inline">boldstudio.uz</span>
+          <span className="hidden font-mono text-xs text-cream/60 sm:inline">boldstudio.uz</span>
           <svg
             viewBox="0 0 24 24"
             fill="none"
             aria-hidden
             className="h-3.5 w-3.5 text-cream/70 transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-white"
           >
-            <path d="M7 17 17 7M9 7h8v8" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+            <path d="M7 17 17 7M9 7h8v8" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" />
           </svg>
         </a>
       </div>

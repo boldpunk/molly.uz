@@ -33,7 +33,7 @@ export default async function ProposalTemplatesPage() {
           <form action={createTextTemplate} className="flex flex-col gap-4">
             <div className="grid gap-4 sm:grid-cols-[1fr_200px]">
               <div>
-                <label className="mb-1.5 block text-xs font-medium text-navy/60">
+                <label className="mb-1.5 block text-xs font-medium text-navy/65">
                   Название
                 </label>
                 <input
@@ -44,7 +44,7 @@ export default async function ProposalTemplatesPage() {
                 />
               </div>
               <div>
-                <label className="mb-1.5 block text-xs font-medium text-navy/60">
+                <label className="mb-1.5 block text-xs font-medium text-navy/65">
                   Язык
                 </label>
                 <select name="language" className={inputClass}>
@@ -57,7 +57,7 @@ export default async function ProposalTemplatesPage() {
               </div>
             </div>
             <div>
-              <label className="mb-1.5 block text-xs font-medium text-navy/60">
+              <label className="mb-1.5 block text-xs font-medium text-navy/65">
                 Текст
               </label>
               <textarea
@@ -69,7 +69,7 @@ export default async function ProposalTemplatesPage() {
               />
             </div>
             <div className="flex items-center justify-between gap-3">
-              <label className="flex items-center gap-2 text-xs text-navy/60">
+              <label className="flex items-center gap-2 text-xs text-navy/65">
                 <input
                   type="checkbox"
                   name="active"
@@ -93,7 +93,7 @@ export default async function ProposalTemplatesPage() {
           description={`Всего: ${templates.length}`}
         >
           {templates.length === 0 ? (
-            <p className="text-sm text-navy/40">Пока нет сохранённых текстов.</p>
+            <p className="text-sm text-navy/65">Пока нет сохранённых текстов.</p>
           ) : (
             <div className="flex flex-col gap-4">
               {templates.map((template) => (
@@ -128,7 +128,7 @@ export default async function ProposalTemplatesPage() {
                   />
                   <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
                     <div className="flex items-center gap-4">
-                      <label className="flex items-center gap-2 text-xs text-navy/60">
+                      <label className="flex items-center gap-2 text-xs text-navy/65">
                         <input
                           type="checkbox"
                           name="active"
@@ -138,7 +138,7 @@ export default async function ProposalTemplatesPage() {
                         Активен
                       </label>
                       {template.authorName && (
-                        <span className="text-[11px] text-navy/35">
+                        <span className="text-xs text-navy/65">
                           Автор: {template.authorName}
                         </span>
                       )}
@@ -154,7 +154,7 @@ export default async function ProposalTemplatesPage() {
                         type="submit"
                         formAction={deleteTextTemplate.bind(null, template.id)}
                         aria-label="Удалить текст"
-                        className="rounded-md p-1.5 text-navy/40 transition hover:bg-red-50 hover:text-red-600"
+                        className="rounded-md p-1.5 text-navy/65 transition hover:bg-red-50 hover:text-red-600"
                       >
                         <TrashIcon className="h-4 w-4" />
                       </button>

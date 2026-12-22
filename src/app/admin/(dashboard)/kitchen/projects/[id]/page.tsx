@@ -37,8 +37,8 @@ function EstimateTable({ e }: { e: Estimate }) {
         <span>Итого ({e.mode === "quick" ? "быстрый" : "точный"} расчёт)</span>
         <span>{formatSum(e.total)}</span>
       </div>
-      <p className="mt-1 text-xs text-navy/50">Прайс: {e.priceVersionLabel}</p>
-      {e.selfPurchases.length > 0 && <p className="mt-2 text-xs text-navy/60">Приобретается заказчиком: {e.selfPurchases.map((s) => `${s.label} (${s.detail})`).join(", ")}</p>}
+      <p className="mt-1 text-xs text-navy/65">Прайс: {e.priceVersionLabel}</p>
+      {e.selfPurchases.length > 0 && <p className="mt-2 text-xs text-navy/65">Приобретается заказчиком: {e.selfPurchases.map((s) => `${s.label} (${s.detail})`).join(", ")}</p>}
     </div>
   );
 }
@@ -75,7 +75,7 @@ export default async function KcProjectPage({ params, searchParams }: { params: 
               <p className="mt-4 text-sm text-red-700">Не удалось прочитать проект этой версии.</p>
             )}
             {cfg && (
-              <p className="mt-2 text-xs text-navy/60">
+              <p className="mt-2 text-xs text-navy/65">
                 Стены {cfg.walls.map((w) => `${w.id} ${w.length}`).join(" / ")} мм · потолок {cfg.ceilingHeight} · кухня {cfg.kitchenHeight}
                 {cfg.mezzanineHeight ? ` · антресоли ${cfg.mezzanineHeight}` : ""} · ножки {cfg.legHeight}
               </p>
@@ -111,28 +111,28 @@ export default async function KcProjectPage({ params, searchParams }: { params: 
           <FormSection title="Клиент">
             {lead ? (
               <dl className="grid grid-cols-[110px_1fr] gap-y-1 text-sm">
-                <dt className="text-navy/50">Имя</dt>
+                <dt className="text-navy/65">Имя</dt>
                 <dd className="text-navy">{lead.name}</dd>
-                <dt className="text-navy/50">Телефон</dt>
+                <dt className="text-navy/65">Телефон</dt>
                 <dd><a className="text-navy underline" href={`tel:${lead.phone.replace(/[^+\d]/g, "")}`}>{lead.phone}</a></dd>
-                <dt className="text-navy/50">Связь</dt>
+                <dt className="text-navy/65">Связь</dt>
                 <dd className="text-navy">{CONTACTS[lead.contactMethod]}</dd>
                 {lead.comment && (
                   <>
-                    <dt className="text-navy/50">Комментарий</dt>
+                    <dt className="text-navy/65">Комментарий</dt>
                     <dd className="whitespace-pre-wrap text-navy">{lead.comment}</dd>
                   </>
                 )}
-                <dt className="text-navy/50">Согласие</dt>
+                <dt className="text-navy/65">Согласие</dt>
                 <dd className="text-navy/70">{lead.consentAt.toLocaleString("ru-RU", tz)} · {lead.consentVersion}</dd>
               </dl>
             ) : (
-              <p className="text-sm text-navy/50">Клиент ещё не отправлял заявку.</p>
+              <p className="text-sm text-navy/65">Клиент ещё не отправлял заявку.</p>
             )}
           </FormSection>
 
           <FormSection title="Расчёт" description={storedEstimate ? "Сохранён в момент отправки, с прайсом той версии." : "Пересчитан по текущему прайсу."}>
-            {storedEstimate ? <EstimateTable e={storedEstimate.snapshot} /> : live ? <EstimateTable e={live.estimate} /> : <p className="text-sm text-navy/50">Нет прайса.</p>}
+            {storedEstimate ? <EstimateTable e={storedEstimate.snapshot} /> : live ? <EstimateTable e={live.estimate} /> : <p className="text-sm text-navy/65">Нет прайса.</p>}
           </FormSection>
 
           <FormSection title="История версий" description="Версия клиента не меняется: правки сотрудников сохраняются отдельно.">
@@ -142,8 +142,8 @@ export default async function KcProjectPage({ params, searchParams }: { params: 
                   <Link href={`/admin/kitchen/projects/${project.id}?rev=${r.number}`} className={`block rounded-lg px-2 py-1 ${r.number === revision.number ? "bg-navy/10" : "hover:bg-navy/5"}`}>
                     <span className="font-semibold text-navy">№{r.number}</span>{" "}
                     <span className="text-navy/70">{r.authorKind === "client" ? "клиент" : (r.authorName ?? "сотрудник")}</span>
-                    {r.id === project.clientRevisionId && <span className="ml-1 rounded bg-sky-100 px-1 text-[11px] text-sky-900">отправлена клиентом</span>}
-                    <span className="block text-xs text-navy/50">{r.reason} · {r.createdAt.toLocaleString("ru-RU", tz)}</span>
+                    {r.id === project.clientRevisionId && <span className="ml-1 rounded bg-sky-100 px-1 text-xs text-sky-900">отправлена клиентом</span>}
+                    <span className="block text-xs text-navy/65">{r.reason} · {r.createdAt.toLocaleString("ru-RU", tz)}</span>
                   </Link>
                 </li>
               ))}

@@ -45,7 +45,7 @@ export default function SiteError({
         </Link>
       </div>
       {error.digest && (
-        <p className="mt-8 font-mono text-[11px] text-navy/30">
+        <p className="mt-8 font-mono text-xs text-navy/30">
           Код ошибки: {error.digest}
         </p>
       )}

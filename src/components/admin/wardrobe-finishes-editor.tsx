@@ -83,7 +83,7 @@ export function WardrobeFinishesEditor({
             <button
               type="button"
               onClick={() => removeRow(i)}
-              className="ml-auto flex h-8 w-8 shrink-0 items-center justify-center rounded-md text-navy/40 transition hover:bg-red-50 hover:text-red-600"
+              className="ml-auto flex h-8 w-8 shrink-0 items-center justify-center rounded-md text-navy/65 transition hover:bg-red-50 hover:text-red-600"
               aria-label="Удалить отделку"
             >
               <TrashIcon />

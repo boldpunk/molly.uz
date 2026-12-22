@@ -26,7 +26,7 @@ function Arrow({ dir }: { dir: -1 | 1 }) {
       <path
         d={dir < 0 ? "M15 5l-7 7 7 7" : "M9 5l7 7-7 7"}
         stroke="currentColor"
-        strokeWidth="2"
+        strokeWidth="1.75"
         strokeLinecap="round"
         strokeLinejoin="round"
       />
@@ -92,7 +92,7 @@ export function HeroSlider({ slides }: { slides: HeroSlide[] }) {
             touchStart.current = null;
           }}
         >
-          <div className="relative aspect-[5/4] overflow-hidden rounded-[2rem] bg-cream shadow-2xl shadow-navy/15 sm:rounded-[2.5rem]">
+          <div className="relative aspect-[5/4] overflow-hidden rounded-panel bg-cream shadow-2xl shadow-navy/15 sm:rounded-panel">
             {slides.map((s, i) => (
               <div
                 key={s.image + i}
@@ -104,15 +104,15 @@ export function HeroSlider({ slides }: { slides: HeroSlide[] }) {
                 {(i === 0 || i === index || restReady) && (
                   // A slow push-in on the slide that is showing keeps the
                   // photo alive; it restarts each time the slide comes back.
-                  <div key={i === index ? `on-${index}` : "off"} className={`absolute inset-0 ${i === index ? "animate-drift" : ""}`}>
+                  <div key={i === index ? `on-${index}` : "off"} className={`absolute inset-0 bg-cream ${i === index ? "animate-drift" : ""}`}>
                   <Image
-                    src={s.image}
+                    src={`${s.image}#fit-1.25`}
                     alt={s.alt}
                     fill
                     priority={i === 0}
                     quality={85}
                     sizes="(min-width: 1280px) 680px, (min-width: 1024px) 55vw, 100vw"
-                    className="object-cover"
+                    className="object-cover mix-blend-multiply"
                     onLoad={i === 0 ? () => setRestReady(true) : undefined}
                   />
                   </div>
@@ -166,8 +166,7 @@ export function HeroSlider({ slides }: { slides: HeroSlide[] }) {
         {/* Text */}
         <div className="lg:order-1">
           <div key={index} className="min-h-[280px] sm:min-h-[300px]">
-            <span className="eyebrow animate-fade-up [animation-delay:60ms]">{slide.eyebrow}</span>
-            <h1 className="mt-4 animate-fade-up font-heading text-4xl font-bold leading-[1.08] tracking-tight text-navy [animation-delay:140ms] sm:text-5xl xl:text-6xl">
+            <h1 className="animate-fade-up font-heading text-4xl font-bold leading-[1.08] tracking-tight text-navy [animation-delay:140ms] sm:text-5xl xl:text-6xl">
               {slide.title}
             </h1>
             <p className="mt-5 max-w-lg animate-fade-up text-base text-navy/65 [animation-delay:240ms] sm:text-lg">
@@ -177,7 +176,7 @@ export function HeroSlider({ slides }: { slides: HeroSlide[] }) {
               <Link href={slide.cta.href} className="btn btn-primary">
                 {slide.cta.label}
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden>
-                  <path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                  <path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" />
                 </svg>
               </Link>
               {slide.secondary && (
@@ -200,16 +199,16 @@ export function HeroSlider({ slides }: { slides: HeroSlide[] }) {
                   aria-current={i === index}
                   className="group text-left"
                 >
-                  <span className="hidden items-center gap-2.5 sm:flex">
+                  <span className="hidden items-center gap-2.5 sm:flex lg:flex-col lg:items-start lg:gap-2 xl:flex-row xl:items-center xl:gap-2.5">
                     <span
                       className={`relative h-11 w-11 shrink-0 overflow-hidden rounded-xl transition duration-300 ${
                         i === index ? "ring-2 ring-navy ring-offset-2 ring-offset-cream-light" : "opacity-60 group-hover:opacity-100"
                       }`}
                     >
-                      <Image src={s.image} alt="" fill sizes="96px" className="object-cover" />
+                      <Image src={`${s.image}#fit-1`} alt="" fill sizes="96px" className="object-cover" />
                     </span>
                     <span
-                      className={`truncate text-xs font-semibold leading-tight transition ${
+                      className={`text-xs font-semibold leading-tight transition ${
                         i === index ? "text-navy" : "text-navy/70 group-hover:text-navy/80"
                       }`}
                     >

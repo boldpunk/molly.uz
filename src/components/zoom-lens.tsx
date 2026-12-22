@@ -33,7 +33,7 @@ export function ZoomLens({ src }: { src: string }) {
     >
       {active && (
         <div
-          className="absolute inset-0 animate-fade-in bg-cream-light bg-no-repeat"
+          className="absolute inset-0 animate-fade-in bg-cream-light bg-no-repeat bg-blend-multiply"
           style={{
             backgroundImage: `url("${imageLoader({ src, width: 1920, quality: 85 })}")`,
             backgroundSize: "220%",

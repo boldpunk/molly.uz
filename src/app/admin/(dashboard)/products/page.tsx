@@ -53,9 +53,9 @@ export default async function AdminProductsPage() {
         action={{ href: "/admin/products/new", label: "Добавить товар" }}
       />
       {rows.length === 0 ? (
-        <div className="mt-6 flex flex-col items-center gap-2 rounded-[1.5rem] border border-navy/[0.07] bg-white py-16 text-center">
+        <div className="mt-6 flex flex-col items-center gap-2 rounded-panel border border-navy/[0.07] bg-white py-16 text-center">
           <ProductsIcon className="h-8 w-8 text-navy/20" />
-          <p className="text-sm text-navy/45">Товаров пока нет.</p>
+          <p className="text-sm text-navy/65">Товаров пока нет.</p>
         </div>
       ) : (
         <ProductsTable groups={groups} categories={categories} />

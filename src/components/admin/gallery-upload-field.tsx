@@ -88,9 +88,9 @@ export function GalleryUploadField({
             </button>
           </div>
         ))}
-        <label className="flex h-20 w-20 shrink-0 cursor-pointer flex-col items-center justify-center gap-1 rounded-lg border border-dashed border-navy/20 text-navy/40 transition hover:bg-navy/[0.03] hover:text-navy">
+        <label className="flex h-20 w-20 shrink-0 cursor-pointer flex-col items-center justify-center gap-1 rounded-lg border border-dashed border-navy/20 text-navy/65 transition hover:bg-navy/[0.03] hover:text-navy">
           <span className="text-lg leading-none">+</span>
-          <span className="text-[10px]">
+          <span className="text-xs">
             {status === "uploading" ? "Загрузка…" : "Добавить"}
           </span>
           <input
@@ -104,7 +104,7 @@ export function GalleryUploadField({
         </label>
       </div>
       {error && <p className="text-xs text-red-600">{error}</p>}
-      <p className="text-xs text-navy/40">{hint}</p>
+      <p className="text-xs text-navy/65">{hint}</p>
     </div>
   );
 }

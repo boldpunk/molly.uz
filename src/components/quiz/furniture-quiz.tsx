@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { ArrowLeft, ArrowRight } from "@/components/icons/ui";
 import { useMemo, useState } from "react";
 import type { Product } from "@/lib/types";
 import { MOODS, ROOMS, SIZES, TIMING, recommend, type Mood, type Room } from "@/lib/quiz";
@@ -37,7 +38,7 @@ function TapeProgress({ step }: { step: number }) {
             backgroundRepeat: "no-repeat",
           }}
         />
-        <div className="absolute inset-0 flex items-end justify-between px-2 pb-0.5 text-[9px] font-semibold text-navy/70">
+        <div className="absolute inset-0 flex items-end justify-between px-2 pb-0.5 text-xs font-semibold text-navy/70">
           {STEPS.map((s, i) => (
             <span key={s} className={i < step ? "text-navy" : ""}>
               {(i + 1) * 25}
@@ -70,7 +71,7 @@ function Option({
       type="button"
       onClick={onClick}
       aria-pressed={active}
-      className={`group relative flex rounded-3xl p-5 text-left transition duration-300 hover:-translate-y-0.5 ${
+      className={`group relative flex rounded-panel p-5 text-left transition duration-300 hover:-translate-y-0.5 ${
         active
           ? "bg-navy text-white shadow-xl shadow-navy/20"
           : "bg-white text-navy ring-1 ring-navy/10 hover:shadow-lg hover:shadow-navy/10 hover:ring-navy/25"
@@ -158,7 +159,7 @@ export function FurnitureQuiz({
           <span>{done ? "Готово" : `Шаг ${step + 1} из ${STEPS.length} · ${STEPS[step]}`}</span>
           {step > 0 && status !== "submitted" && (
             <button type="button" onClick={() => setStep((s) => s - 1)} className="font-semibold text-navy/70 hover:text-navy">
-              ← Назад
+              <ArrowLeft /> Назад
             </button>
           )}
         </div>
@@ -249,8 +250,7 @@ export function FurnitureQuiz({
 
           {done && (
             <>
-              <span className="eyebrow">Ваша подборка</span>
-              <h2 className="mt-3 font-heading text-2xl font-bold tracking-tight text-navy sm:text-4xl">
+              <h2 className="font-heading text-2xl font-bold tracking-tight text-navy sm:text-4xl">
                 {picks.length > 0 ? "Вот что подойдёт вам" : "Сделаем под вас"}
               </h2>
               <p className="mt-2 max-w-xl text-sm text-navy/70">
@@ -269,12 +269,11 @@ export function FurnitureQuiz({
                     href="/configurator/shkaf"
                     className="group flex h-full min-h-56 flex-col justify-between rounded-2xl bg-navy p-5 text-white transition hover:-translate-y-1"
                   >
-                    <span className="eyebrow text-cream">Конфигуратор</span>
                     <span>
                       <span className="block font-heading text-xl font-bold">Соберите шкаф сами</span>
                       <span className="mt-1 block text-sm text-white/60">Ширина, наполнение, цвет — схема меняется сразу</span>
                     </span>
-                    <span className="text-sm font-semibold text-cream group-hover:underline">Открыть →</span>
+                    <span className="text-sm font-semibold text-cream group-hover:underline">Открыть <ArrowRight /></span>
                   </Link>
                 )}
               </div>
@@ -285,9 +284,9 @@ export function FurnitureQuiz({
 
       {/* Project card — fills in as the visitor answers */}
       <aside className="lg:sticky lg:top-24 lg:self-start">
-        <div className="overflow-hidden rounded-[2rem] bg-white shadow-xl shadow-navy/[0.06] ring-1 ring-navy/10">
+        <div className="overflow-hidden rounded-panel bg-white shadow-xl shadow-navy/[0.06] ring-1 ring-navy/10">
           <div className="relative bg-cream-light px-6 py-5">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-clay-deep">Ваш проект</p>
+            <p className="text-xs font-semibold uppercase tracking-[0.08em] text-clay-deep">Ваш проект</p>
             <p className="mt-1 font-heading text-lg font-bold text-navy">{roomInfo?.label ?? "Новый интерьер"}</p>
             {moodInfo && (
               <div className="mt-3 flex h-2 overflow-hidden rounded-full">
@@ -328,7 +327,7 @@ export function FurnitureQuiz({
               <button type="submit" disabled={status === "submitting"} className="btn btn-light py-3 disabled:opacity-60">
                 {status === "submitting" ? "Отправляем…" : "Отправить подборку"}
               </button>
-              <p className="text-[11px] text-white/60">
+              <p className="text-xs text-white/60">
                 Нажимая кнопку, вы соглашаетесь с{" "}
                 <Link href="/privacy" className="underline hover:text-white">
                   политикой конфиденциальности

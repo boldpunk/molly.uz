@@ -27,7 +27,7 @@ function Section({
 export default function PrivacyPage() {
   return (
     <>
-    <PageHero eyebrow="Документы" title="Политика конфиденциальности" text="Действует с 2026 года" />
+    <PageHero title="Политика конфиденциальности" text="Действует с 2026 года" />
     <article className="mx-auto max-w-3xl px-5 sm:px-6 pb-16 pt-6">
 
       <Section title="1. Общие положения">

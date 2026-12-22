@@ -111,7 +111,7 @@ export function ImageDropField({
               className="h-full w-full object-contain"
             />
           ) : (
-            <span className="px-2 text-center text-[11px] text-navy/30">
+            <span className="px-2 text-center text-xs text-navy/65">
               Нет фото
             </span>
           )}
@@ -131,13 +131,13 @@ export function ImageDropField({
             <button
               type="button"
               onClick={() => onChange(null)}
-              className="text-xs font-medium text-navy/40 transition hover:text-red-600"
+              className="text-xs font-medium text-navy/65 transition hover:text-red-600"
             >
               Удалить
             </button>
           )}
         </div>
-        {error && <p className="text-[11px] text-red-600">{error}</p>}
+        {error && <p className="text-xs text-red-600">{error}</p>}
       </div>
     );
   }
@@ -187,10 +187,10 @@ export function ImageDropField({
         }`}
       >
         {uploading ? (
-          <p className="text-xs font-medium text-navy/60">Загружаем…</p>
+          <p className="text-xs font-medium text-navy/65">Загружаем…</p>
         ) : (
           <>
-            <p className="text-xs leading-relaxed text-navy/50">
+            <p className="text-xs leading-relaxed text-navy/65">
               Перетащите изображение сюда
               <br />
               или вставьте с помощью Ctrl+V
@@ -225,7 +225,7 @@ export function ImageDropField({
             setError(null);
             setUrlDraft("");
           }}
-          className="flex-1 rounded-full bg-navy/5 px-3 py-2 text-xs font-medium text-navy/60 transition hover:bg-navy/10"
+          className="flex-1 rounded-full bg-navy/5 px-3 py-2 text-xs font-medium text-navy/65 transition hover:bg-navy/10"
         >
           Отменить
         </button>
@@ -240,7 +240,7 @@ export function ImageDropField({
         )}
       </div>
 
-      {error && <p className="text-[11px] text-red-600">{error}</p>}
+      {error && <p className="text-xs text-red-600">{error}</p>}
     </div>
   );
 }

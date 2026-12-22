@@ -39,7 +39,7 @@ export function ImageLightbox({
           <path
             d="M6 6l12 12M18 6L6 18"
             stroke="currentColor"
-            strokeWidth="2"
+            strokeWidth="1.75"
             strokeLinecap="round"
           />
         </svg>

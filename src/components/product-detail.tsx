@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { ArrowRight } from "@/components/icons/ui";
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
@@ -236,7 +237,7 @@ export function ProductDetail({
   );
 
   const primaryLabel = submitted
-    ? "Добавлено ✓"
+    ? "Добавлено"
     : isConfigurable
       ? "Оставить заявку на замер"
       : isFixedPrice
@@ -269,7 +270,7 @@ export function ProductDetail({
         {/* Gallery */}
         <div className="lg:sticky lg:top-24 lg:self-start">
           <div
-            className="group relative overflow-hidden rounded-[2rem] bg-cream-light"
+            className="group relative overflow-hidden rounded-panel bg-cream-light"
             onTouchStart={(e) => (touchStartX.current = e.touches[0].clientX)}
             onTouchEnd={(e) => {
               if (touchStartX.current === null) return;
@@ -292,7 +293,7 @@ export function ProductDetail({
                   fill
                   sizes="(min-width: 1024px) 55vw, 100vw"
                   priority
-                  className="animate-fade-in object-contain"
+                  className="animate-fade-in object-contain mix-blend-multiply"
                 />
                 <ZoomLens key={`zoom-${activeImage}`} src={activeImage} />
               </button>
@@ -322,7 +323,7 @@ export function ProductDetail({
                       <path
                         d={dir < 0 ? "M15 5l-7 7 7 7" : "M9 5l7 7-7 7"}
                         stroke="currentColor"
-                        strokeWidth="2"
+                        strokeWidth="1.75"
                         strokeLinecap="round"
                         strokeLinejoin="round"
                       />
@@ -359,11 +360,11 @@ export function ProductDetail({
                   }`}
                 >
                   <Image
-                    src={url}
+                    src={`${url}#fit-1`}
                     alt=""
                     fill
                     sizes="96px"
-                    className="object-cover"
+                    className="object-cover mix-blend-multiply"
                   />
                 </button>
               ))}
@@ -398,7 +399,7 @@ export function ProductDetail({
             <p className="mt-2 text-sm text-navy/70">{product.specLine}</p>
           )}
 
-          <div className="mt-6 flex flex-col gap-6 rounded-[1.75rem] border border-navy/10 bg-white p-6 shadow-xl shadow-navy/[0.04]">
+          <div className="mt-6 flex flex-col gap-6 rounded-panel border border-navy/10 bg-white p-6 shadow-xl shadow-navy/[0.04]">
             {isConfigurable && product.hardwareOptions && (
               <div>
                 <h3 className="text-sm font-semibold text-navy">Фурнитура</h3>
@@ -419,7 +420,7 @@ export function ProductDetail({
                         }`}
                       >
                         <span
-                          className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-[10px] font-bold"
+                          className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-xs font-bold"
                           style={{ backgroundColor: badge.bg, color: badge.fg }}
                         >
                           {badge.letter}
@@ -490,17 +491,17 @@ export function ProductDetail({
             <div className="relative overflow-hidden rounded-2xl bg-navy p-5 text-white">
               <div aria-hidden className="absolute -right-10 -top-10 h-32 w-32 rounded-full bg-clay/30 blur-2xl" />
               <div className="relative flex items-center gap-2">
-                <p className="text-xs font-semibold uppercase tracking-[0.16em] text-cream/70">
+                <p className="text-xs font-semibold uppercase tracking-[0.08em] text-cream/70">
                   {isConfigurable ? "Примерная стоимость" : isFixedPrice ? "Цена" : "Стоимость"}
                 </p>
                 {(isConfigurable ? product.discountPercent : displayPrice?.discountPercent) ? (
-                  <span className="rounded-full bg-clay px-2 py-0.5 text-[10px] font-bold">
+                  <span className="rounded-full bg-clay px-2 py-0.5 text-xs font-bold">
                     −{isConfigurable ? product.discountPercent : displayPrice?.discountPercent}%
                   </span>
                 ) : null}
               </div>
               <div className="relative mt-1 flex flex-wrap items-baseline gap-x-3">
-                <p key={estimate ?? displayPrice?.amount ?? 0} className="animate-fade-in font-heading text-3xl font-bold">
+                <p key={estimate ?? displayPrice?.amount ?? 0} className="animate-fade-in whitespace-nowrap font-heading text-2xl font-bold sm:text-3xl">
                   {isConfigurable
                     ? estimate !== null
                       ? formatSum(estimate)
@@ -542,7 +543,7 @@ export function ProductDetail({
             <div className="flex flex-wrap gap-x-5 gap-y-2 text-sm">
               {category.slug === "garderoby" && (
                 <Link href="/configurator/shkaf" className="font-medium text-clay-deep underline-offset-4 hover:underline">
-                  Собрать в конфигураторе →
+                  Собрать в конфигураторе <ArrowRight />
                 </Link>
               )}
               <a
@@ -551,40 +552,39 @@ export function ProductDetail({
                 rel="noreferrer"
                 className="font-medium text-navy/70 underline-offset-4 transition hover:text-navy hover:underline"
               >
-                Задать вопрос в Telegram →
+                Задать вопрос в Telegram <ArrowRight />
               </a>
               <ShareButton title={`${product.name} — Molly Home`} url={productUrl} />
             </div>
           </div>
 
-          <ul className="mt-6 grid grid-cols-3 gap-2 sm:gap-3">
+          {/* A ruled list, not three boxes: «производство» alone is wider than
+              a third of a small phone and used to push the page sideways. */}
+          <ul className="mt-6 grid divide-y divide-navy/10 border-y border-navy/10 sm:grid-cols-3 sm:divide-x sm:divide-y-0 lg:grid-cols-1 lg:divide-x-0 lg:divide-y xl:grid-cols-3 xl:divide-x xl:divide-y-0">
             {[
-              { icon: "ruler", title: "Заказать замер", tone: "bg-clay-light text-clay", href: "/request" },
-              { icon: "shield", title: "Своё производство", tone: "bg-sage-light text-sage" },
-              { icon: "truck", title: "Доставка и монтаж", tone: "bg-cream text-accent-dark" },
-            ].map((f) => (
-              <li key={f.title}>
-                {(() => {
-                  const inner = (
-                    <>
-                      <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ${f.tone}`}>
-                        <UspIcon icon={f.icon} className="h-4 w-4" />
-                      </span>
-                      <span className="text-xs font-semibold text-navy">{f.title}</span>
-                    </>
-                  );
-                  const cls =
-                    "flex h-full flex-col items-center gap-2 rounded-2xl border border-navy/10 p-3 text-center sm:flex-row sm:text-left";
-                  return f.href ? (
-                    <Link href={f.href} className={`${cls} transition hover:border-navy/30 hover:shadow-md`}>
+              { icon: "ruler", title: "Заказать замер", href: "/request" },
+              { icon: "shield", title: "Своё производство" },
+              { icon: "truck", title: "Доставка и монтаж" },
+            ].map((f) => {
+              const inner = (
+                <>
+                  <UspIcon icon={f.icon} className="h-5 w-5 shrink-0 text-clay-deep" />
+                  <span className="text-sm font-semibold leading-snug text-navy">{f.title}</span>
+                </>
+              );
+              const cls = "flex h-full items-center gap-3 py-3 sm:px-3 sm:py-4 lg:px-0 lg:py-3 xl:px-3 xl:py-4";
+              return (
+                <li key={f.title}>
+                  {f.href ? (
+                    <Link href={f.href} className={`${cls} underline-offset-4 hover:underline`}>
                       {inner}
                     </Link>
                   ) : (
                     <div className={cls}>{inner}</div>
-                  );
-                })()}
-              </li>
-            ))}
+                  )}
+                </li>
+              );
+            })}
           </ul>
         </div>
       </div>
@@ -646,8 +646,7 @@ export function ProductDetail({
       {/* Related products */}
       {related.length > 0 && (
         <div className="mt-10 border-t border-navy/10 pt-14">
-          <span className="eyebrow">Ещё из раздела</span>
-          <h2 className="mt-3 font-heading text-3xl font-bold tracking-tight text-navy">
+          <h2 className="font-heading text-3xl font-bold tracking-tight text-navy">
             Похожие модели
           </h2>
           <div className="mt-8 grid grid-cols-2 gap-x-4 gap-y-8 md:grid-cols-4">
@@ -683,7 +682,7 @@ export function ProductDetail({
             tabIndex={showStickyCta ? 0 : -1}
             className="btn btn-primary shrink-0 px-5 py-3 text-sm"
           >
-            {submitted ? "Добавлено ✓" : isConfigurable ? "Заявка на замер" : primaryLabel}
+            {submitted ? "Добавлено" : isConfigurable ? "Заявка на замер" : primaryLabel}
           </button>
         </div>
       </div>

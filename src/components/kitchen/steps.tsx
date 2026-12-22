@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { ArrowLeft, ArrowRight, Close } from "@/components/icons/ui";
 import type { Heights } from "@/lib/kitchen/heights";
 import { APPLIANCE_LABELS } from "@/lib/kitchen/labels";
 import { centreOnWindow, defaultWidth, firstFreeX, layerFor, mirrorBaseToWall, newId, reshape, widestGap, widthChoices } from "@/lib/kitchen/placement";
@@ -224,7 +225,7 @@ export function ModulesStep({ n, title, intro, groups, cfg, set, catalog, settin
 
       <section className="flex flex-col gap-2">
         <h3 className="text-sm font-semibold text-navy">
-          На стене {wall} {placed.length > 0 && <span className="font-normal text-navy/40">· {placed.length}</span>}
+          На стене {wall} {placed.length > 0 && <span className="font-normal text-navy/65">· {placed.length}</span>}
         </h3>
         {placed.length === 0 ? (
           <p className="rounded-xl border border-dashed border-navy/15 p-3 text-sm text-navy/65">Пока пусто. Нажмите на модуль ниже, чтобы добавить его.</p>
@@ -254,8 +255,8 @@ export function ModulesStep({ n, title, intro, groups, cfg, set, catalog, settin
               >
                 <ModuleThumb type={t} className="h-16 w-16" />
                 <span className="text-xs font-medium leading-snug text-navy [overflow-wrap:anywhere]">{t.name}</span>
-                <span className="text-[11px] text-navy/40">{w ? describeWidthRule(t.width) : "размер уточнит специалист"}</span>
-                <span className="mt-0.5 text-[11px] font-semibold text-navy/0 transition group-hover:text-navy/70">+ добавить</span>
+                <span className="text-xs text-navy/65">{w ? describeWidthRule(t.width) : "размер уточнит специалист"}</span>
+                <span className="mt-0.5 text-xs font-semibold text-navy/0 transition group-hover:text-navy/70">+ добавить</span>
               </button>
             );
           })}
@@ -287,7 +288,7 @@ function PlacedRow({ m, cfg, set, catalog, selected, setSelected }: StepProps & 
           onClick={() => set((c) => ({ ...c, modules: c.modules.filter((x) => x.id !== m.id), appliances: c.appliances.map((a) => (a.moduleId === m.id ? { ...a, moduleId: null } : a)) }))}
           className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-navy/40 hover:bg-red-50 hover:text-red-600"
         >
-          ✕
+          <Close />
         </button>
       </div>
       {open && (
@@ -309,8 +310,8 @@ function PlacedRow({ m, cfg, set, catalog, selected, setSelected }: StepProps & 
         <MmField label="От левого края стены" value={m.x} min={-2000} onChange={(v) => upd({ x: v ?? 0 })} />
       </div>
       <div className="mt-2 flex flex-wrap gap-2">
-        <SmallButton onClick={() => upd({ x: m.x - 50 })}>← 50</SmallButton>
-        <SmallButton onClick={() => upd({ x: m.x + 50 })}>50 →</SmallButton>
+        <SmallButton onClick={() => upd({ x: m.x - 50 })}><ArrowLeft /> 50</SmallButton>
+        <SmallButton onClick={() => upd({ x: m.x + 50 })}>50 <ArrowRight /></SmallButton>
         {t.role === "sink" && hasWindow && <SmallButton onClick={() => set((c) => centreOnWindow(c, m.id))}>По центру окна</SmallButton>}
       </div>
       {t.group === "corner" && (

@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
+import { ArrowLeft, ArrowRight, Close } from "@/components/icons/ui";
 import { VIDEO_CHUNK_BYTES, VIDEO_MAX_BYTES } from "@/lib/video-upload";
 
 export interface ReelItem {
@@ -94,15 +95,15 @@ export function VideoUploadField({
               <div className="relative aspect-[9/16] overflow-hidden rounded-xl bg-navy/5">
                 <video src={item.url} muted loop playsInline autoPlay className="h-full w-full object-cover" />
                 <div className="absolute right-1.5 top-1.5 flex gap-1">
-                  <button type="button" onClick={() => move(i, i - 1)} className="rounded-full bg-white/90 px-2 py-0.5 text-xs" aria-label="Левее">←</button>
-                  <button type="button" onClick={() => move(i, i + 1)} className="rounded-full bg-white/90 px-2 py-0.5 text-xs" aria-label="Правее">→</button>
+                  <button type="button" onClick={() => move(i, i - 1)} className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-white/90 text-sm" aria-label="Левее"><ArrowLeft /></button>
+                  <button type="button" onClick={() => move(i, i + 1)} className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-white/90 text-sm" aria-label="Правее"><ArrowRight /></button>
                   <button
                     type="button"
                     onClick={() => update(items.filter((_, j) => j !== i))}
-                    className="rounded-full bg-white/90 px-2 py-0.5 text-xs text-red-600"
+                    className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-white/90 text-sm text-red-600"
                     aria-label="Убрать"
                   >
-                    ✕
+                    <Close />
                   </button>
                 </div>
               </div>
@@ -134,7 +135,7 @@ export function VideoUploadField({
           className="hidden"
           onChange={(e) => handleFiles(e.target.files)}
         />
-        <span className="text-xs text-navy/50">
+        <span className="text-xs text-navy/65">
           Вертикальные ролики из Instagram (Reels) — MP4, до {VIDEO_MAX_BYTES / 1024 / 1024} МБ. На сайте играют без звука по кругу, звук — по нажатию.
         </span>
       </div>

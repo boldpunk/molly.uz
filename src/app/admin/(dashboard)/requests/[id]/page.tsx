@@ -4,8 +4,8 @@ import { notFound } from "next/navigation";
 import { db } from "@/db";
 import { requests, requestItems, employees } from "@/db/schema";
 import { formatSum } from "@/lib/format";
-import { REQUEST_STATUS_LABELS } from "@/lib/types";
-import { StatusBadge } from "@/components/admin/status-badge";
+import { REQUEST_STATUS_LABELS, type RequestStatus } from "@/lib/types";
+import { StatusBadge, statusText } from "@/components/admin/status-badge";
 import { updateRequest, deleteRequest } from "@/lib/admin-actions";
 import { createProposalFromRequest } from "@/lib/proposal-actions";
 import { getProposalsForRequests } from "@/lib/proposals";
@@ -50,31 +50,31 @@ export default async function RequestDetailPage({
     <div className="max-w-5xl">
       <Link
         href="/admin/requests"
-        className="mb-3 inline-flex items-center gap-1 text-xs font-medium text-navy/50 hover:text-navy"
+        className="mb-3 inline-flex items-center gap-1 text-xs font-medium text-navy/65 hover:text-navy"
       >
         <ArrowRightIcon className="h-3.5 w-3.5 rotate-180" />
         Заявки
       </Link>
       <div className="flex flex-wrap items-start justify-between gap-4">
-        <div className="flex items-center gap-4">
-          <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-navy/[0.06] font-heading text-lg font-bold text-navy/60">
+        <div className="flex min-w-0 max-w-full items-start gap-3 sm:gap-4">
+          <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-navy/[0.06] font-heading text-lg font-bold text-navy/65">
             {request.customerName.charAt(0).toUpperCase()}
           </span>
-          <div>
-            <div className="flex items-center gap-2.5">
-              <h1 className="font-heading text-2xl font-bold text-navy">
-                {request.customerName}
-              </h1>
+          <div className="min-w-0">
+            <h1 className="font-heading text-xl font-bold leading-tight text-navy sm:text-2xl">
+              {request.customerName}
+            </h1>
+            <div className="mt-2 flex flex-wrap items-center gap-2">
               <StatusBadge status={request.status} />
               {request.orderNumber && (
-                <span className="rounded-full bg-navy/5 px-2.5 py-1 text-xs font-semibold text-navy/60">
+                <span className="rounded-full bg-navy/5 px-2.5 py-1 text-xs font-semibold text-navy/65">
                   {request.orderNumber}
                 </span>
               )}
             </div>
             <a
               href={`tel:${request.customerPhone}`}
-              className="mt-0.5 block text-sm text-navy/50 hover:text-navy hover:underline"
+              className="mt-2 inline-block text-base font-semibold text-navy underline-offset-4 hover:underline"
             >
               {request.customerPhone}
             </a>
@@ -141,20 +141,20 @@ export default async function RequestDetailPage({
             {items.length === 0 ? (
               <div className="flex flex-col items-center gap-2 py-6 text-center">
                 <InboxIcon className="h-6 w-6 text-navy/20" />
-                <p className="text-sm text-navy/40">Без товаров.</p>
+                <p className="text-sm text-navy/65">Без товаров.</p>
               </div>
             ) : (
               <ul className="flex flex-col gap-2.5">
                 {items.map((item) => (
                   <li
                     key={item.id}
-                    className="flex items-center justify-between gap-4 rounded-lg border border-navy/10 bg-navy/[0.015] px-3.5 py-2.5 text-sm"
+                    className="flex flex-col gap-2 rounded-xl border border-navy/10 px-4 py-3 text-sm sm:flex-row sm:items-center sm:justify-between sm:gap-4"
                   >
                     <div>
                       <p className="font-medium text-navy">
                         {item.productName}
                       </p>
-                      <p className="mt-0.5 text-xs text-navy/50">
+                      <p className="mt-0.5 text-xs text-navy/65">
                         {[
                           item.hardwareLabel,
                           item.colourLabel,
@@ -167,7 +167,7 @@ export default async function RequestDetailPage({
                       </p>
                     </div>
                     {item.estimate && (
-                      <p className="shrink-0 text-sm font-semibold text-navy">
+                      <p className="shrink-0 whitespace-nowrap text-sm font-semibold text-navy">
                         ≈ {formatSum(item.estimate)}
                       </p>
                     )}
@@ -204,10 +204,10 @@ export default async function RequestDetailPage({
           </form>
         </div>
 
-        <div className="rounded-[1.5rem] border border-navy/[0.07] bg-white p-6 lg:col-span-1">
+        <div className="rounded-panel border border-navy/[0.07] bg-white p-6 lg:col-span-1">
           <h2 className="text-sm font-semibold text-navy">История статусов</h2>
           {request.statusHistory.length === 0 ? (
-            <p className="mt-3 text-sm text-navy/40">Пока нет изменений.</p>
+            <p className="mt-3 text-sm text-navy/65">Пока нет изменений.</p>
           ) : (
             <ol className="mt-4 flex flex-col">
               {[...request.statusHistory].reverse().map((entry, i, arr) => (
@@ -222,11 +222,9 @@ export default async function RequestDetailPage({
                   />
                   <div>
                     <p className="text-sm font-medium text-navy">
-                      {REQUEST_STATUS_LABELS[
-                        entry.status as keyof typeof REQUEST_STATUS_LABELS
-                      ] ?? entry.status}
+                      {entry.status in REQUEST_STATUS_LABELS ? statusText(entry.status as RequestStatus) : entry.status}
                       {entry.note && (
-                        <span className="ml-1.5 text-xs font-normal text-navy/50">
+                        <span className="ml-1.5 text-xs font-normal text-navy/65">
                           {entry.note}
                         </span>
                       )}
@@ -236,8 +234,8 @@ export default async function RequestDetailPage({
                         {formatSum(entry.amount)}
                       </p>
                     )}
-                    <p className="text-xs text-navy/40">
-                      {new Date(entry.changedAt).toLocaleString("ru-RU")}
+                    <p className="text-xs text-navy/65">
+                      {new Date(entry.changedAt).toLocaleString("ru-RU", { timeZone: "Asia/Tashkent", dateStyle: "medium", timeStyle: "short" })}
                       {entry.employeeName && ` · ${entry.employeeName}`}
                     </p>
                   </div>
@@ -254,7 +252,7 @@ export default async function RequestDetailPage({
 function InfoRow({ label, value }: { label: string; value: string }) {
   return (
     <div>
-      <p className="text-xs font-medium uppercase tracking-wide text-navy/40">
+      <p className="text-xs font-medium uppercase tracking-wide text-navy/65">
         {label}
       </p>
       <p className="mt-0.5 font-medium text-navy">{value}</p>

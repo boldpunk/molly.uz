@@ -35,16 +35,16 @@ export function NotFoundWardrobe() {
                 {/* Interior */}
                 <Link
                   href={door.href}
-                  className="absolute inset-0 flex flex-col items-center justify-end gap-1 rounded-sm bg-gradient-to-b from-[#d6c6b0] to-[#e9dccb] px-2 pb-6 text-center"
+                  className="absolute inset-0 flex flex-col items-center justify-end gap-1 rounded-sm bg-gradient-to-b from-[#d6c6b0] to-[#e9dccb] px-1 pb-6 text-center"
                   tabIndex={isOpen ? 0 : -1}
                 >
                   <span aria-hidden className="absolute inset-x-2 top-[22%] h-1 rounded bg-[#c4b098]" />
                   <span aria-hidden className="absolute inset-x-2 top-[48%] h-1 rounded bg-[#c4b098]" />
-                  <span className="font-heading text-sm font-bold text-navy sm:text-base">{door.label}</span>
-                  <span className="text-[11px] leading-tight text-navy/65">{door.note}</span>
+                  <span className="font-heading text-xs font-bold text-navy min-[420px]:text-sm sm:text-base">{door.label}</span>
+                  <span className="text-xs leading-tight text-navy/65">{door.note}</span>
                   <span className="mt-2 flex h-8 w-8 items-center justify-center rounded-full bg-navy text-white">
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden>
-                      <path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
+                      <path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" />
                     </svg>
                   </span>
                 </Link>
@@ -66,7 +66,7 @@ export function NotFoundWardrobe() {
                     aria-hidden
                     className={`absolute top-1/2 h-20 w-1 -translate-y-1/2 rounded-full bg-ink ${fromLeft ? "right-3" : "left-3"}`}
                   />
-                  <span className="absolute inset-x-0 bottom-3 text-[10px] font-semibold uppercase tracking-[0.18em] text-navy/25">
+                  <span className="absolute inset-x-1 bottom-3 text-xs font-medium text-navy/65 max-sm:hidden">
                     {door.label}
                   </span>
                 </button>

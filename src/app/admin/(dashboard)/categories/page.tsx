@@ -21,15 +21,15 @@ export default async function AdminCategoriesPage() {
         action={{ href: "/admin/categories/new", label: "Добавить категорию" }}
       />
 
-      <div className="mt-6 overflow-hidden rounded-[1.5rem] border border-navy/[0.07] bg-white">
+      <div className="mt-6 overflow-hidden rounded-panel border border-navy/[0.07] bg-white">
         {categories.length === 0 ? (
           <div className="flex flex-col items-center gap-2 py-16 text-center">
             <CategoriesIcon className="h-8 w-8 text-navy/20" />
-            <p className="text-sm text-navy/40">Категорий пока нет.</p>
+            <p className="text-sm text-navy/65">Категорий пока нет.</p>
           </div>
         ) : (
           <table className="w-full text-sm">
-            <thead className="border-b border-navy/10 bg-navy/[0.02] text-left text-xs uppercase tracking-wide text-navy/50">
+            <thead className="border-b border-navy/10 bg-navy/[0.02] text-left text-xs uppercase tracking-wide text-navy/65">
               <tr>
                 <th className="px-5 py-3 font-medium">Название</th>
                 <th className="px-5 py-3 font-medium">Slug</th>
@@ -49,7 +49,7 @@ export default async function AdminCategoriesPage() {
                 >
                   <td className="px-5 py-3.5">
                     <div className="flex items-center gap-3">
-                      <span className="relative flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-cream-light text-navy/50">
+                      <span className="relative flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-cream-light text-navy/65">
                         {cover ? (
                           <Image src={cover} alt="" fill sizes="96px" className="object-cover" />
                         ) : (
@@ -59,17 +59,17 @@ export default async function AdminCategoriesPage() {
                       <span className="font-medium text-navy">{c.name}</span>
                     </div>
                   </td>
-                  <td className="px-5 py-3.5 font-mono text-xs text-navy/50">
+                  <td className="px-5 py-3.5 font-mono text-xs text-navy/65">
                     {c.slug}
                   </td>
-                  <td className="px-5 py-3.5 text-navy/60">{c.sortOrder}</td>
+                  <td className="px-5 py-3.5 text-navy/65">{c.sortOrder}</td>
                   <td className="px-5 py-3.5">
                     {c.isPlaceholder ? (
                       <span className="rounded-full bg-accent/15 px-2.5 py-1 text-xs font-medium text-accent-dark">
                         наполняется
                       </span>
                     ) : (
-                      <span className="rounded-full bg-navy/[0.06] px-2.5 py-1 text-xs font-medium text-navy/50">
+                      <span className="rounded-full bg-navy/[0.06] px-2.5 py-1 text-xs font-medium text-navy/65">
                         активна
                       </span>
                     )}
@@ -77,7 +77,7 @@ export default async function AdminCategoriesPage() {
                   <td className="px-5 py-3.5 text-right">
                     <Link
                       href={`/admin/categories/${c.id}`}
-                      className="inline-flex items-center gap-1 text-xs font-medium text-navy/50 transition hover:text-navy"
+                      className="inline-flex items-center gap-1 text-xs font-medium text-navy/65 transition hover:text-navy"
                     >
                       Редактировать
                       <ArrowRightIcon className="h-3 w-3" />

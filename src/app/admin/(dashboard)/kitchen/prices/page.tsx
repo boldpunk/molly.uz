@@ -59,9 +59,9 @@ export default async function KcPricesPage({ searchParams }: { searchParams: Pro
       <KcAdminNav active="/admin/kitchen/prices" />
       <KcFormStatus searchParams={sp} />
 
-      <div className="mt-6 max-w-4xl overflow-hidden rounded-2xl border border-navy/10 bg-white">
-        <table className="w-full text-sm">
-          <thead className="bg-navy/[0.03] text-left text-xs text-navy/50">
+      <div className="mt-6 max-w-4xl overflow-x-auto rounded-2xl border border-navy/10 bg-white">
+        <table className="w-full min-w-[34rem] text-sm">
+          <thead className="bg-navy/[0.03] text-left text-xs text-navy/65">
             <tr><th className="px-4 py-2">Версия</th><th className="px-4 py-2">Статус</th><th className="px-4 py-2">Опубликована</th></tr>
           </thead>
           <tbody>
@@ -69,7 +69,7 @@ export default async function KcPricesPage({ searchParams }: { searchParams: Pro
               <tr key={v.id} className="border-t border-navy/5">
                 <td className="px-4 py-2 font-medium text-navy">{v.label}</td>
                 <td className="px-4 py-2">{STATUS[v.status]}</td>
-                <td className="px-4 py-2 text-navy/60">{v.publishedAt ? `${v.publishedAt.toLocaleDateString("ru-RU")} · ${v.publishedBy ?? ""}` : "—"}</td>
+                <td className="px-4 py-2 text-navy/65">{v.publishedAt ? `${v.publishedAt.toLocaleDateString("ru-RU")} · ${v.publishedBy ?? ""}` : "—"}</td>
               </tr>
             ))}
           </tbody>
@@ -103,7 +103,7 @@ export default async function KcPricesPage({ searchParams }: { searchParams: Pro
                   approved: byKey.get(key)?.approved ?? false,
                 }))}
               />
-              <p className="text-xs text-navy/50">
+              <p className="text-xs text-navy/65">
                 Варианты: округление — {OPTIONS.rounding.slice(1).map((o) => `${o.value} (${o.label})`).join(", ")}; да/нет — yes / no; фартук — set, metre, sqm.
               </p>
             </FormSection>

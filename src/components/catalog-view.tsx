@@ -162,7 +162,7 @@ export function CatalogView({
       </div>
 
       {category?.isPlaceholder ? (
-        <div className="mt-8 rounded-3xl border border-dashed border-navy/20 bg-navy/[0.02] px-6 py-16 text-center">
+        <div className="mt-8 rounded-panel border border-dashed border-navy/20 bg-navy/[0.02] px-6 py-16 text-center">
           <p className="font-heading text-lg font-semibold text-navy">
             Каталог пока наполняется
           </p>
@@ -186,12 +186,12 @@ export function CatalogView({
               <summary className="flex cursor-pointer list-none items-center justify-between gap-3 px-4 py-3 text-sm font-semibold text-navy [&::-webkit-details-marker]:hidden">
                 <span className="inline-flex items-center gap-2">
                   <svg viewBox="0 0 24 24" fill="none" aria-hidden className="h-4 w-4 text-clay">
-                    <path d="M4 6h16M7 12h10M10 18h4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+                    <path d="M4 6h16M7 12h10M10 18h4" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" />
                   </svg>
                   Фильтры
                 </span>
                 <svg viewBox="0 0 24 24" fill="none" aria-hidden className="h-4 w-4 text-navy/40 transition-transform group-open:rotate-180">
-                  <path d="m6 9 6 6 6-6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                  <path d="m6 9 6 6 6-6" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" />
                 </svg>
               </summary>
               <div className="flex flex-col gap-6 border-t border-navy/10 px-4 pb-4 pt-4">
@@ -243,7 +243,7 @@ export function CatalogView({
                 Ничего не найдено по этим фильтрам.
               </p>
             ) : (
-              <div className="mt-6 grid grid-cols-2 gap-x-4 gap-y-8 md:grid-cols-3">
+              <div className="mt-6 grid grid-cols-2 gap-x-4 gap-y-8 lg:grid-cols-3">
                 {filtered.map((p, i) => (
                   // Keyed by the active filters so a change replays the
                   // entrance and the grid visibly responds.
@@ -290,15 +290,10 @@ function FilterOption({
 }
 
 function BrandBadge({ id, label }: { id: string; label: string }) {
-  const { letter, bg, fg } = getHardwareBrandBadge(id, label);
-  return (
-    <span
-      className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-[8px] font-bold"
-      style={{ backgroundColor: bg, color: fg }}
-    >
-      {letter}
-    </span>
-  );
+  const { bg } = getHardwareBrandBadge(id, label);
+  // Just the brand colour — two letters don't fit a 20px mark legibly, and
+  // the name is right beside it.
+  return <span aria-hidden className="h-3 w-3 shrink-0 rounded-full" style={{ backgroundColor: bg }} />;
 }
 
 function ColourSwatch({ swatch }: { swatch: string }) {

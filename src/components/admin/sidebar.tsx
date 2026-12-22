@@ -16,6 +16,7 @@ import {
   PageIcon,
   UsersIcon,
   ConfiguratorIcon,
+  KitchenIcon,
   EmployeesIcon,
   ProposalsIcon,
   BrandIcon,
@@ -51,8 +52,8 @@ const NAV_GROUPS: { title: string; items: NavItem[] }[] = [
     items: [
       { href: "/admin/products", label: "Товары", icon: ProductsIcon, roles: CATALOG },
       { href: "/admin/categories", label: "Категории", icon: CategoriesIcon, roles: CATALOG },
-      { href: "/admin/configurator", label: "Конфигуратор", icon: ConfiguratorIcon, roles: CATALOG },
-      { href: "/admin/kitchen", label: "Конструктор кухни", icon: ConfiguratorIcon, roles: [...new Set([...CATALOG, ...SALES])] },
+      { href: "/admin/configurator", label: "Конфигуратор шкафа", icon: ConfiguratorIcon, roles: CATALOG },
+      { href: "/admin/kitchen", label: "Конструктор кухни", icon: KitchenIcon, roles: [...new Set([...CATALOG, ...SALES])] },
     ],
   },
   {
@@ -82,13 +83,13 @@ function NavLinks({
 }) {
   const pathname = usePathname();
   return (
-    <nav className="flex flex-1 flex-col gap-5 overflow-y-auto px-3 pb-4">
+    <nav className="flex flex-1 flex-col gap-4 overflow-y-auto px-3 pb-4">
       {NAV_GROUPS.map((group) => {
         const items = group.items.filter((item) => item.roles.includes(role));
         if (items.length === 0) return null;
         return (
           <div key={group.title}>
-            <p className="px-3 pb-1.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-cream/35">
+            <p className="px-3 pb-1 text-xs font-medium text-cream/65">
               {group.title}
             </p>
             <div className="flex flex-col gap-0.5">
@@ -103,19 +104,18 @@ function NavLinks({
                     key={item.href}
                     href={item.href}
                     onClick={onNavigate}
-                    className={`group relative flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition ${
-                      active ? "bg-white/10 text-white" : "text-cream/65 hover:bg-white/[0.06] hover:text-white"
+                    className={`group relative flex items-center gap-3 rounded-xl px-3 py-2 text-sm font-medium transition ${
+                      active ? "bg-cream text-navy" : "text-cream/75 hover:bg-white/[0.06] hover:text-white"
                     }`}
                   >
-                    {active && <span className="absolute -left-3 top-2 bottom-2 w-1 rounded-r-full bg-clay" />}
                     <Icon
                       className={`h-[18px] w-[18px] shrink-0 transition ${
-                        active ? "text-clay" : "text-cream/40 group-hover:text-cream/80"
+                        active ? "text-navy" : "text-cream/65 group-hover:text-cream/80"
                       }`}
                     />
                     <span className="flex-1">{item.label}</span>
                     {count > 0 && (
-                      <span className="rounded-full bg-clay px-2 py-0.5 text-[11px] font-bold text-white">{count}</span>
+                      <span className="rounded-full bg-clay px-2 py-0.5 text-xs font-bold text-white">{count}</span>
                     )}
                   </Link>
                 );
@@ -138,15 +138,15 @@ function AccountFooter({ admin }: { admin: CurrentAdmin }) {
           {initial}
         </span>
         <div className="min-w-0 flex-1">
-          <p className="truncate text-sm font-semibold text-white">{admin.name}</p>
-          <p className="truncate text-[11px] text-cream/50">{roleLabel}</p>
+          <p className="text-sm font-semibold leading-snug text-white">{admin.name}</p>
+          <p className="text-xs text-cream/65">{roleLabel}</p>
         </div>
         <form action={logout}>
           <button
             type="submit"
             title="Выйти"
             aria-label="Выйти"
-            className="rounded-lg p-2 text-cream/50 transition hover:bg-white/10 hover:text-white"
+            className="rounded-lg p-2 text-cream/65 transition hover:bg-white/10 hover:text-white"
           >
             <LogoutIcon className="h-[18px] w-[18px]" />
           </button>
@@ -155,7 +155,7 @@ function AccountFooter({ admin }: { admin: CurrentAdmin }) {
       <Link
         href="/"
         target="_blank"
-        className="mt-2 flex items-center justify-between rounded-xl px-3 py-2 text-sm text-cream/55 transition hover:bg-white/[0.06] hover:text-white"
+        className="mt-2 flex items-center justify-between rounded-xl px-3 py-2 text-sm text-cream/65 transition hover:bg-white/[0.06] hover:text-white"
       >
         Открыть сайт
         <ExternalIcon className="h-4 w-4" />
@@ -180,23 +180,26 @@ export function AdminSidebar({
   const logo = (
     <Link href="/admin" className="flex flex-col gap-1.5" onClick={() => setOpen(false)}>
       <Logo width={150} tone="cream" src={logoSrc} scale={logoScale} />
-      <span className="text-[10px] font-semibold uppercase tracking-[0.2em] text-cream/40">Панель управления</span>
+      <span className="text-xs font-semibold uppercase tracking-[0.08em] text-cream/65">Панель управления</span>
     </Link>
   );
 
   return (
     <>
       {/* Mobile top bar */}
-      <div className="sticky top-0 z-40 flex items-center justify-between bg-navy px-4 py-3 md:hidden">
-        {logo}
+      <div className="sticky top-0 z-40 flex items-center justify-between bg-navy px-4 py-2 md:hidden">
+        {/* The full lockup takes a third of a phone screen's height; the bar only needs the mark. */}
+        <Link href="/admin" aria-label="Панель управления">
+          <Logo width={84} tone="cream" src={logoSrc} scale={logoScale} />
+        </Link>
         <button
           type="button"
           onClick={() => setOpen(true)}
-          className="relative rounded-lg p-2 text-cream hover:bg-white/10"
+          className="relative -mr-2 flex h-11 w-11 items-center justify-center rounded-lg text-cream hover:bg-white/10"
           aria-label="Открыть меню"
         >
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
-            <path d="M4 7h16M4 12h16M4 17h10" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+            <path d="M4 7h16M4 12h16M4 17h10" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" />
           </svg>
           {newRequests > 0 && <span className="absolute right-1 top-1 h-2.5 w-2.5 rounded-full bg-clay" />}
         </button>
@@ -221,7 +224,7 @@ export function AdminSidebar({
                 aria-label="Закрыть"
               >
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
-                  <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+                  <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" />
                 </svg>
               </button>
             </div>

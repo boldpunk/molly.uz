@@ -9,7 +9,7 @@ function ChevronIcon({ direction }: { direction: "left" | "right" }) {
       <path
         d={direction === "left" ? "M15 5l-7 7 7 7" : "M9 5l7 7-7 7"}
         stroke="currentColor"
-        strokeWidth="2"
+        strokeWidth="1.75"
         strokeLinecap="round"
         strokeLinejoin="round"
       />
@@ -55,7 +55,7 @@ export function PhotoSlider({ items }: { items: SlidePhoto[] }) {
         {items.map((item, i) => (
           <div
             key={i}
-            className="group relative aspect-[4/3] w-[78%] shrink-0 snap-start overflow-hidden rounded-3xl sm:w-[320px]"
+            className="group relative aspect-[4/3] w-[78%] shrink-0 snap-start overflow-hidden rounded-panel sm:w-[320px]"
           >
             <Image
               src={item.src}

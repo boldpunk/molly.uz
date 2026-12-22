@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { ArrowRight, Check } from "@/components/icons/ui";
 import { useEffect, useMemo, useState } from "react";
 import { submitRequest } from "@/lib/actions";
 import { reachGoal } from "@/components/yandex-metrika";
@@ -477,7 +478,7 @@ function Choice({
       type="button"
       onClick={onClick}
       aria-pressed={active}
-      className={`rounded-2xl border px-4 py-3 text-left text-sm transition duration-300 ${
+      className={`rounded-2xl border ${/\bpx-/.test(className) ? "" : "px-4"} py-3 text-left text-sm transition duration-300 ${
         active
           ? "border-navy bg-navy text-white shadow-lg shadow-navy/20"
           : "border-navy/15 text-navy hover:border-navy/40 hover:bg-navy/[0.03]"
@@ -666,7 +667,7 @@ export function WardrobeConfigurator({
       <div className="mx-auto max-w-xl px-5 sm:px-6 py-20 text-center">
         <span className="mx-auto flex h-20 w-20 animate-fade-up items-center justify-center rounded-full bg-sage-light text-sage">
           <svg viewBox="0 0 24 24" fill="none" className="h-10 w-10" aria-hidden>
-            <path d="M5 12.5l4.5 4.5L19 7.5" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
+            <path d="M5 12.5l4.5 4.5L19 7.5" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" />
           </svg>
         </span>
         <h1 className="mt-6 font-heading text-3xl font-bold tracking-tight text-navy">Заявка отправлена</h1>
@@ -704,7 +705,7 @@ export function WardrobeConfigurator({
 
       {/* Title */}
       <section className="mx-auto max-w-7xl px-5 pt-6 sm:px-6 print:hidden">
-        <div className="relative isolate overflow-hidden rounded-[2rem] bg-navy px-6 py-10 text-white sm:px-12">
+        <div className="relative isolate overflow-hidden rounded-panel bg-navy px-6 py-10 text-white sm:px-12">
           <div aria-hidden className="absolute -right-20 -top-24 -z-10 h-72 w-72 rounded-full bg-clay/30 blur-3xl" />
           <div aria-hidden className="absolute -bottom-32 left-1/3 -z-10 h-72 w-72 rounded-full bg-sage/25 blur-3xl" />
           <nav className="flex items-center gap-1.5 text-xs text-white/60">
@@ -716,8 +717,7 @@ export function WardrobeConfigurator({
           </nav>
           <div className="mt-5 flex flex-wrap items-end justify-between gap-6">
             <div className="max-w-2xl">
-              <span className="eyebrow text-cream">Онлайн-конфигуратор</span>
-              <h1 className="mt-3 font-heading text-3xl font-bold tracking-tight sm:text-5xl">Соберите свой шкаф</h1>
+              <h1 className="font-heading text-3xl font-bold tracking-tight sm:text-5xl">Соберите свой шкаф</h1>
               <p className="mt-3 text-white/70">
                 Модули по {MODULE_WIDTH_MM} мм, наполнение каждой секции, цвет, зеркало и фурнитура —
                 схема меняется сразу. Готовую конфигурацию отправьте нам, и мы посчитаем точную цену.
@@ -742,7 +742,7 @@ export function WardrobeConfigurator({
       <div className="mx-auto mt-8 grid max-w-7xl gap-8 px-5 sm:px-6 lg:grid-cols-[1.35fr_1fr]">
         {/* Stage */}
         <div className="lg:sticky lg:top-24 lg:self-start">
-          <div className="rounded-[2rem] bg-cream-light p-4 sm:p-6">
+          <div className="rounded-panel bg-cream-light p-4 sm:p-6">
             <div className="flex flex-wrap items-center justify-between gap-3 print:hidden">
               <div className="inline-flex rounded-full bg-white p-1 shadow-sm">
                 {(
@@ -779,7 +779,7 @@ export function WardrobeConfigurator({
               )}
             </div>
 
-            <div className="mt-4 rounded-3xl bg-white/70 p-3 sm:p-5">
+            <div className="mt-4 rounded-panel bg-white/70 p-3 sm:p-5">
               <WardrobeDrawing
                 view={view}
                 layout={layout}
@@ -795,7 +795,7 @@ export function WardrobeConfigurator({
             </div>
 
             {view === "interior" && selectedKind && selected !== null ? (
-              <div key={selected} className="mt-4 animate-fade-up rounded-3xl bg-white p-4 shadow-lg shadow-navy/5">
+              <div key={selected} className="mt-4 animate-fade-up rounded-panel bg-white p-4 shadow-lg shadow-navy/5">
                 <p className="text-sm font-semibold text-navy">
                   Секция {selected + 1} <span className="font-normal text-navy/65">· {SECTIONS[selectedKind].hint}</span>
                 </p>
@@ -819,8 +819,8 @@ export function WardrobeConfigurator({
           </div>
 
           {/* Spec table */}
-          <div className="mt-6 overflow-hidden rounded-[2rem] border border-navy/10 bg-white">
-            <div className="flex items-center justify-between border-b border-navy/10 px-6 py-4">
+          <div className="mt-6 overflow-hidden rounded-panel border border-navy/10 bg-white">
+            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-navy/10 px-6 py-4">
               <h2 className="font-heading text-lg font-bold text-navy">Основные размеры</h2>
               <div className="flex items-center gap-2 print:hidden">
                 <button
@@ -828,7 +828,7 @@ export function WardrobeConfigurator({
                   onClick={shareProject}
                   className="rounded-full px-3.5 py-1.5 text-xs font-semibold text-navy ring-1 ring-navy/15 transition hover:bg-navy hover:text-white hover:ring-navy"
                 >
-                  {copied ? "Ссылка скопирована ✓" : "Ссылка на проект"}
+                  {copied ? <><Check /> Ссылка скопирована</> : "Ссылка на проект"}
                 </button>
                 <button
                   type="button"
@@ -852,7 +852,7 @@ export function WardrobeConfigurator({
 
         {/* Controls */}
         <div className="flex flex-col gap-6 print:hidden">
-          <div className="rounded-[2rem] border border-navy/10 bg-white p-6 shadow-xl shadow-navy/[0.04]">
+          <div className="rounded-panel border border-navy/10 bg-white p-6 shadow-xl shadow-navy/[0.04]">
             <Step
               n={1}
               title="Ширина"
@@ -931,9 +931,9 @@ export function WardrobeConfigurator({
             </Step>
 
             <Step n={2} title="Наполнение">
-              <div className="grid grid-cols-3 gap-2">
+              <div className="grid gap-2 min-[440px]:grid-cols-3">
                 {PRESETS.map((p) => (
-                  <Choice key={p.id} active={preset === p.id} onClick={() => applyPreset(p.id)} className="px-3 text-center text-xs font-semibold">
+                  <Choice key={p.id} active={preset === p.id} onClick={() => applyPreset(p.id)} className="px-2 text-center text-xs font-semibold">
                     {p.label}
                   </Choice>
                 ))}
@@ -946,7 +946,7 @@ export function WardrobeConfigurator({
                 }}
                 className="mt-3 text-sm font-medium text-clay-deep underline-offset-4 hover:underline"
               >
-                Настроить каждую секцию на схеме →
+                Настроить каждую секцию на схеме <ArrowRight />
               </button>
             </Step>
 
@@ -971,16 +971,16 @@ export function WardrobeConfigurator({
                       }`}
                       style={{ backgroundColor: f.hex }}
                     />
-                    <span className={`text-[11px] ${finish === f.id ? "font-semibold text-navy" : "text-navy/65"}`}>{f.label}</span>
+                    <span className={`text-xs ${finish === f.id ? "font-semibold text-navy" : "text-navy/65"}`}>{f.label}</span>
                   </button>
                 ))}
               </div>
             </Step>
 
             <Step n={4} title="Зеркало">
-              <div className="grid grid-cols-3 gap-2">
+              <div className="grid gap-2 min-[440px]:grid-cols-3">
                 {MIRRORS.map((m) => (
-                  <Choice key={m.id} active={mirror === m.id} onClick={() => setMirror(m.id)} className="px-3 text-center text-xs font-semibold">
+                  <Choice key={m.id} active={mirror === m.id} onClick={() => setMirror(m.id)} className="px-2 text-center text-xs font-semibold">
                     {m.label}
                   </Choice>
                 ))}
@@ -1006,11 +1006,11 @@ export function WardrobeConfigurator({
             </Step>
 
             <Step n={6} title="Ручки">
-              <div className="grid grid-cols-3 gap-2">
+              <div className="grid gap-2 min-[440px]:grid-cols-3">
                 {HANDLES.map((h) => (
                   <Choice key={h.id} active={handle === h.id} onClick={() => setHandle(h.id)} className="px-3">
                     <span className="block text-xs font-semibold">{h.label}</span>
-                    <span className={`mt-0.5 block text-[11px] ${handle === h.id ? "text-white/65" : "text-navy/65"}`}>{h.note}</span>
+                    <span className={`mt-0.5 block text-xs ${handle === h.id ? "text-white/65" : "text-navy/65"}`}>{h.note}</span>
                   </Choice>
                 ))}
               </div>
@@ -1023,7 +1023,7 @@ export function WardrobeConfigurator({
                   return (
                     <Choice key={h.id} active={hinge === h.id} onClick={() => setHinge(h.id)} className="flex items-center gap-3">
                       <span
-                        className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-[10px] font-bold"
+                        className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-xs font-bold"
                         style={{ backgroundColor: badge.bg, color: badge.fg }}
                       >
                         {badge.letter}
@@ -1036,7 +1036,7 @@ export function WardrobeConfigurator({
             </Step>
           </div>
 
-          <form onSubmit={handleSubmit} className="flex flex-col gap-4 rounded-[2rem] bg-navy p-6 text-white sm:p-7">
+          <form onSubmit={handleSubmit} className="flex flex-col gap-4 rounded-panel bg-navy p-6 text-white sm:p-7">
             <div>
               <h3 className="font-heading text-xl font-bold">Отправить конфигурацию</h3>
               <p className="mt-1 text-sm text-white/60">
@@ -1077,10 +1077,9 @@ export function WardrobeConfigurator({
 
       {/* Technical details from the production drawings */}
       <section className="mx-auto mt-16 max-w-7xl px-5 sm:px-6 print:hidden">
-        <span className="eyebrow">Как устроен шкаф</span>
-        <h2 className="mt-3 font-heading text-3xl font-bold tracking-tight text-navy">Технические узлы</h2>
+        <h2 className="font-heading text-3xl font-bold tracking-tight text-navy">Технические узлы</h2>
         <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          <div className="rounded-3xl border border-navy/10 bg-white p-6">
+          <div className="rounded-panel border border-navy/10 bg-white p-6">
             <svg viewBox="0 0 120 240" className="mx-auto h-40" aria-hidden>
               <rect x={30} y={10} width={60} height={220} rx={4} fill="#eadfce" stroke="#c4b098" strokeWidth={2} />
               {[20, 83, 147, 210].map((y) => (
@@ -1098,7 +1097,7 @@ export function WardrobeConfigurator({
               100 мм от края и шаг 700 мм — фасад высотой 2,2 м не проседает. Blum или Higold на выбор.
             </p>
           </div>
-          <div className="rounded-3xl border border-navy/10 bg-white p-6">
+          <div className="rounded-panel border border-navy/10 bg-white p-6">
             <div className="flex h-40 items-center justify-center gap-1">
               {[0, 1, 2].map((k) => (
                 <div key={k} className="h-32 w-14 rounded-md bg-cream shadow-inner ring-1 ring-navy/10" />
@@ -1109,8 +1108,8 @@ export function WardrobeConfigurator({
               Ровные технологические зазоры между фасадами и цоколь 100 мм снизу.
             </p>
           </div>
-          <div className="rounded-3xl border border-navy/10 bg-white p-6">
-            <div className="flex h-40 flex-col justify-center gap-2 px-4">
+          <div className="rounded-panel border border-navy/10 bg-white p-6">
+            <div className="flex min-h-40 flex-col justify-center gap-2 lg:max-xl:px-0 px-4">
               {[
                 ["Корпус", "ЛДСП 16 мм"],
                 ["Фасады", "МДФ 18 мм, крашеные"],
@@ -1126,7 +1125,7 @@ export function WardrobeConfigurator({
             <h3 className="mt-4 font-heading text-base font-bold text-navy">Материалы</h3>
             <p className="mt-1 text-sm text-navy/70">Крашеный МДФ на фасадах и влагостойкий корпус.</p>
           </div>
-          <div className="rounded-3xl border border-navy/10 bg-white p-6">
+          <div className="rounded-panel border border-navy/10 bg-white p-6">
             <svg viewBox="0 0 160 160" className="mx-auto h-40" aria-hidden>
               <rect x={20} y={30} width={120} height={8} rx={4} fill="url(#chrome-mini)" />
               <defs>

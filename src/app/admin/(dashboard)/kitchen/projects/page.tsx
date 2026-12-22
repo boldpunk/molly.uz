@@ -37,16 +37,16 @@ export default async function KcProjectsPage({ searchParams }: { searchParams: P
       <PageHeader title="Проекты кухонь" description={`${projects.length} ${active ? `· ${PROJECT_STATUS_LABELS[active]}` : "отправленных"}`} />
       <KcAdminNav active="/admin/kitchen/projects" />
       <div className="mt-4 flex flex-wrap gap-2 text-sm">
-        <Link href="/admin/kitchen/projects" className={`rounded-full px-3 py-1 ${!active ? "bg-navy/10 font-semibold text-navy" : "text-navy/60 hover:text-navy"}`}>Все отправленные</Link>
+        <Link href="/admin/kitchen/projects" className={`rounded-full px-3 py-1 ${!active ? "bg-navy/10 font-semibold text-navy" : "text-navy/65 hover:text-navy"}`}>Все отправленные</Link>
         {(Object.keys(PROJECT_STATUS_LABELS) as Status[]).map((s) => (
-          <Link key={s} href={`/admin/kitchen/projects?status=${s}`} className={`rounded-full px-3 py-1 ${active === s ? "bg-navy/10 font-semibold text-navy" : "text-navy/60 hover:text-navy"}`}>
+          <Link key={s} href={`/admin/kitchen/projects?status=${s}`} className={`rounded-full px-3 py-1 ${active === s ? "bg-navy/10 font-semibold text-navy" : "text-navy/65 hover:text-navy"}`}>
             {PROJECT_STATUS_LABELS[s]}
           </Link>
         ))}
       </div>
       <div className="mt-4 overflow-x-auto rounded-2xl bg-white ring-1 ring-navy/10">
         <table className="w-full text-sm">
-          <thead className="text-left text-xs text-navy/50">
+          <thead className="text-left text-xs text-navy/65">
             <tr>
               <th className="px-4 py-3">Номер</th>
               <th className="px-4 py-3">Клиент</th>
@@ -58,7 +58,7 @@ export default async function KcProjectsPage({ searchParams }: { searchParams: P
           <tbody>
             {projects.length === 0 && (
               <tr>
-                <td colSpan={5} className="px-4 py-6 text-center text-navy/40">Проектов пока нет.</td>
+                <td colSpan={5} className="px-4 py-6 text-center text-navy/65">Проектов пока нет.</td>
               </tr>
             )}
             {projects.map((p) => {
@@ -74,7 +74,7 @@ export default async function KcProjectsPage({ searchParams }: { searchParams: P
                     <span className={`rounded-full px-2 py-0.5 text-xs ${p.status === "constructor_review" ? "bg-amber-100 text-amber-900" : p.status === "new" ? "bg-sky-100 text-sky-900" : "bg-navy/5 text-navy/70"}`}>{PROJECT_STATUS_LABELS[p.status]}</span>
                   </td>
                   <td className="px-4 py-3 text-right text-navy/80">{est ? `${formatSum(Number(est.total))}${est.complete ? "" : " +"}` : "—"}</td>
-                  <td className="px-4 py-3 text-navy/50">{p.updatedAt.toLocaleString("ru-RU", { timeZone: "Asia/Tashkent" })}</td>
+                  <td className="px-4 py-3 text-navy/65">{p.updatedAt.toLocaleString("ru-RU", { timeZone: "Asia/Tashkent" })}</td>
                 </tr>
               );
             })}

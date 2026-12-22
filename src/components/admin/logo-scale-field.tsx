@@ -46,7 +46,7 @@ export function LogoScaleField({
           {scale}%
         </span>
       </div>
-      <p className="mb-4 text-xs text-navy/50">
+      <p className="mb-4 text-xs text-navy/65">
         Применяется ко всем местам сразу: шапка и подвал сайта, мобильное меню,
         панель управления, КП.
       </p>
@@ -82,13 +82,13 @@ export function LogoScaleField({
             className={`rounded-full border px-3 py-1.5 text-xs font-medium transition ${
               scale === preset
                 ? "border-navy bg-navy/5 text-navy"
-                : "border-navy/10 text-navy/55 hover:bg-navy/5"
+                : "border-navy/10 text-navy/65 hover:bg-navy/5"
             }`}
           >
             {preset}%
           </button>
         ))}
-        <span className="text-xs text-navy/40">
+        <span className="text-xs text-navy/65">
           В шапке: {headerWidth} px
         </span>
         {saved && !pending && (

@@ -46,7 +46,6 @@ export default async function AboutPage() {
   return (
     <>
       <PageHero
-        eyebrow="Molly Home"
         title={page?.title ?? "О бренде"}
         text={intro?.type === "paragraph" ? intro.text : undefined}
         image={imageBlock?.type === "image" && imageBlock.url ? imageBlock.url : "/images/about.jpg"}

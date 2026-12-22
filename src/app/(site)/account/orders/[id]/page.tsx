@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ArrowLeft } from "@/components/icons/ui";
 import { notFound, redirect } from "next/navigation";
 import { getCurrentCustomer, getCustomerRequestDetail } from "@/lib/customers";
 import { StatusBadge } from "@/components/admin/status-badge";
@@ -23,7 +24,7 @@ export default async function CustomerOrderPage({
   return (
     <div className="mx-auto max-w-2xl px-5 sm:px-6 py-14">
       <Link href="/account" className="text-sm font-medium text-navy/65 hover:underline">
-        ← Мои заявки
+        <ArrowLeft /> Мои заявки
       </Link>
 
       <div className="mt-3 flex flex-wrap items-center justify-between gap-3">

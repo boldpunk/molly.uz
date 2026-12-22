@@ -54,11 +54,11 @@ export default async function KcOverviewPage() {
         <FormSection title="Что ещё не утверждено" description="Раздел 16 ТЗ. Эти значения клиент видит как предварительные или «уточнит менеджер».">
           <ul className="flex flex-col gap-1 text-sm text-navy/80">
             {pendingRules.map(([key, m]) => (
-              <li key={key}>Цены: {m.label} {m.ref && <span className="text-navy/40">({m.ref})</span>}</li>
+              <li key={key}>Цены: {m.label} {m.ref && <span className="text-navy/65">({m.ref})</span>}</li>
             ))}
             {!rules && <li>Нет ни одной версии прайса.</li>}
             {pendingSettings.map(([key, m]) => (
-              <li key={key}>Нормы: {m.label} {m.ref && <span className="text-navy/40">({m.ref})</span>}</li>
+              <li key={key}>Нормы: {m.label} {m.ref && <span className="text-navy/65">({m.ref})</span>}</li>
             ))}
             {draftModules.length > 0 && <li>Каталог: {draftModules.length} модулей без отметки «утверждено» (§16 в.12)</li>}
             {catalog.appliances.length === 0 && <li>Техника: нет ни одной модели для проверки ниш (§16 в.13)</li>}
@@ -67,12 +67,12 @@ export default async function KcOverviewPage() {
 
         <FormSection title="Журнал изменений">
           {log.length === 0 ? (
-            <p className="text-sm text-navy/50">Пока пусто.</p>
+            <p className="text-sm text-navy/65">Пока пусто.</p>
           ) : (
             <ul className="flex flex-col gap-1 text-sm">
               {log.map((e) => (
                 <li key={e.id} className="text-navy/70">
-                  <span className="text-navy/40">{e.createdAt.toLocaleString("ru-RU")}</span> · {e.actor} · {e.entity} {e.entityId !== "*" ? e.entityId.slice(0, 8) : ""} · {e.action}
+                  <span className="text-navy/65">{e.createdAt.toLocaleString("ru-RU")}</span> · {e.actor} · {e.entity} {e.entityId !== "*" ? e.entityId.slice(0, 8) : ""} · {e.action}
                 </li>
               ))}
             </ul>

@@ -4,14 +4,17 @@ import { db } from "@/db";
 import { requests, requestItems, products, categories, customers } from "@/db/schema";
 import { formatSum } from "@/lib/format";
 import { REQUEST_STATUSES, type RequestStatus } from "@/lib/types";
+import { plural } from "@/lib/plural";
 import { getCurrentAdmin } from "@/lib/admin-users";
 import { StatusBadge, statusText } from "@/components/admin/status-badge";
 import {
-  RequestsIcon,
   ProductsIcon,
   ProposalsIcon,
   ArrowRightIcon,
   InboxIcon,
+  TalksIcon,
+  FactoryIcon,
+  MoneyIcon,
   PlusIcon,
   ExternalIcon,
 } from "@/components/admin/icons";
@@ -122,18 +125,18 @@ export default async function AdminDashboardPage() {
   return (
     <div className="flex flex-col gap-6">
       {/* Greeting */}
-      <section className="relative overflow-hidden rounded-[1.75rem] bg-navy px-6 py-7 text-white sm:px-8">
+      <section className="relative overflow-hidden rounded-panel bg-navy px-6 py-7 text-white sm:px-8">
         <div aria-hidden className="absolute -right-16 -top-20 h-64 w-64 rounded-full bg-clay/25 blur-3xl" />
         <div aria-hidden className="absolute -bottom-24 left-1/3 h-56 w-56 rounded-full bg-sage/20 blur-3xl" />
         <div className="relative flex flex-wrap items-end justify-between gap-6">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-cream/55 first-letter:uppercase">{today}</p>
+            <p className="text-xs font-semibold uppercase tracking-[0.08em] text-cream/65 first-letter:uppercase">{today}</p>
             <h1 className="mt-2 font-heading text-2xl font-bold tracking-tight sm:text-3xl">
               {greeting()}, {admin?.name.split(" ")[0] ?? "коллега"}
             </h1>
             <p className="mt-1.5 text-sm text-white/65">
               {newCount > 0
-                ? `${newCount} ${newCount === 1 ? "новая заявка ждёт" : "новых заявок ждут"} ответа.`
+                ? `${newCount} ${plural(newCount, "новая заявка ждёт", "новые заявки ждут", "новых заявок ждут")} ответа.`
                 : "Новых заявок без ответа нет."}
             </p>
           </div>
@@ -165,15 +168,17 @@ export default async function AdminDashboardPage() {
       </section>
 
       {/* KPIs */}
-      <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-        <Kpi label="Новые заявки" value={String(newCount)} hint="ждут первого звонка" tone="clay" href="/admin/requests?status=new_order" />
-        <Kpi label="В работе" value={String(inTalks)} hint="звонок, встреча, покупка" tone="info" href="/admin/requests" />
-        <Kpi label="В производстве" value={String(inProduction)} hint="включая готовые к отгрузке" tone="navy" href="/admin/requests?status=in_production" />
+      <div className="grid grid-cols-2 gap-3 xl:grid-cols-4">
+        <Kpi icon={InboxIcon} label="Новые заявки" value={String(newCount)} hint="ждут первого звонка" href="/admin/requests?status=new_order" />
+        <Kpi icon={TalksIcon} label="В работе" value={String(inTalks)} hint="звонок, встреча, покупка" href="/admin/requests" />
+        <Kpi icon={FactoryIcon} label="В производстве" value={String(inProduction)} hint="включая готовые к отгрузке" href="/admin/requests?status=in_production" />
         <Kpi
+          icon={MoneyIcon}
           label={received > 0 ? "Получено оплат" : "Сумма оценок"}
-          value={received > 0 ? formatSum(received) : estimate > 0 ? formatSum(estimate) : "—"}
+          value={received > 0 ? shortSum(received) : estimate > 0 ? shortSum(estimate) : "—"}
+          title={formatSum(received > 0 ? received : estimate)}
           hint={received > 0 ? "залоги и полные оплаты" : "по калькулятору на сайте"}
-          tone="sage"
+         
         />
       </div>
 
@@ -185,11 +190,11 @@ export default async function AdminDashboardPage() {
             <div className="flex gap-4 text-right">
               <div>
                 <p className="font-heading text-xl font-bold text-navy">{last7}</p>
-                <p className="text-[11px] text-navy/45">за неделю</p>
+                <p className="whitespace-nowrap text-xs text-navy/65">за неделю</p>
               </div>
               <div>
                 <p className="font-heading text-xl font-bold text-navy">{last30}</p>
-                <p className="text-[11px] text-navy/45">за месяц</p>
+                <p className="whitespace-nowrap text-xs text-navy/65">за месяц</p>
               </div>
             </div>
           }
@@ -207,13 +212,13 @@ export default async function AdminDashboardPage() {
                       }`}
                       style={{ height: d.total > 0 ? `${Math.max(6, (d.total / maxDay) * 100)}%` : "4px" }}
                     />
-                    <span className="pointer-events-none absolute -top-8 left-1/2 z-10 hidden -translate-x-1/2 whitespace-nowrap rounded-lg bg-navy px-2 py-1 text-[11px] font-semibold text-white group-hover:block">
+                    <span className="pointer-events-none absolute -top-8 left-1/2 z-10 hidden -translate-x-1/2 whitespace-nowrap rounded-lg bg-navy px-2 py-1 text-xs font-semibold text-white group-hover:block">
                       {d.date.toLocaleDateString("ru-RU", { day: "numeric", month: "short", timeZone: TZ })}: {d.total}
                     </span>
                   </div>
                 ))}
               </div>
-              <div className="mt-2 flex justify-between text-[11px] text-navy/40">
+              <div className="mt-2 flex justify-between text-xs text-navy/65">
                 {[0, 10, 20, DAYS - 1].map((i) => (
                   <span key={i}>
                     {days[i].date.toLocaleDateString("ru-RU", { day: "numeric", month: "short", timeZone: TZ })}
@@ -251,7 +256,7 @@ export default async function AdminDashboardPage() {
 
       <div className="grid gap-6 lg:grid-cols-2">
         {/* Funnel */}
-        <Card title="Воронка по статусам" aside={<span className="text-xs text-navy/45">{totalRequests} всего</span>}>
+        <Card title="Воронка по статусам" aside={<span className="text-xs text-navy/65">{totalRequests} всего</span>}>
           <ul className="flex flex-col gap-1">
             {REQUEST_STATUSES.map((s) => {
               const n = statusMap.get(s) ?? 0;
@@ -259,9 +264,9 @@ export default async function AdminDashboardPage() {
                 <li key={s}>
                   <Link
                     href={`/admin/requests?status=${s}`}
-                    className="group grid grid-cols-[10.5rem_1fr_2rem] items-center gap-3 rounded-xl px-2 py-1.5 text-sm transition hover:bg-navy/[0.03]"
+                    className="group grid grid-cols-[minmax(0,9.5rem)_1fr_2rem] items-center gap-3 rounded-xl px-2 py-1.5 text-sm transition hover:bg-navy/[0.03]"
                   >
-                    <span className="truncate text-navy/75 group-hover:text-navy">{statusText(s)}</span>
+                    <span className="leading-snug text-navy/75 group-hover:text-navy">{statusText(s)}</span>
                     <span className="h-2 overflow-hidden rounded-full bg-navy/[0.05]">
                       <span className="block h-full rounded-full bg-navy/80 transition group-hover:bg-clay" style={{ width: `${(n / maxStatus) * 100}%` }} />
                     </span>
@@ -277,7 +282,7 @@ export default async function AdminDashboardPage() {
         <Card
           title="Последние заявки"
           aside={
-            <Link href="/admin/requests" className="inline-flex items-center gap-1 text-xs font-semibold text-navy/55 hover:text-navy">
+            <Link href="/admin/requests" className="inline-flex items-center gap-1 text-xs font-semibold text-navy/65 hover:text-navy">
               Все <ArrowRightIcon className="h-3 w-3" />
             </Link>
           }
@@ -288,10 +293,10 @@ export default async function AdminDashboardPage() {
             <ul className="flex flex-col divide-y divide-navy/5">
               {recentRequests.map((r) => (
                 <li key={r.id}>
-                  <Link href={`/admin/requests/${r.id}`} className="flex items-center justify-between gap-3 rounded-xl px-2 py-2.5 transition hover:bg-navy/[0.03]">
-                    <span className="min-w-0">
-                      <span className="block truncate text-sm font-semibold text-navy">{r.customerName}</span>
-                      <span className="block text-xs text-navy/45">
+                  <Link href={`/admin/requests/${r.id}`} className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2 rounded-xl px-2 py-3 transition hover:bg-navy/[0.03]">
+                    <span className="min-w-0 flex-1 basis-40">
+                      <span className="block text-sm font-semibold text-navy">{r.customerName}</span>
+                      <span className="block text-xs text-navy/65">
                         {r.orderNumber ?? "без номера"} ·{" "}
                         {r.createdAt.toLocaleString("ru-RU", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", timeZone: TZ })}
                       </span>
@@ -313,17 +318,17 @@ export default async function AdminDashboardPage() {
             <ol className="flex flex-col gap-1">
               {topProducts.map((p, i) => (
                 <li key={p.productName} className="flex items-center gap-3 rounded-xl px-2 py-2 text-sm">
-                  <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-cream text-[11px] font-bold text-accent-dark">
+                  <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-cream text-xs font-bold text-accent-dark">
                     {i + 1}
                   </span>
-                  <span className="flex-1 truncate text-navy/75">{p.productName}</span>
+                  <span className="min-w-0 flex-1 text-navy/75">{p.productName}</span>
                   <span className="font-semibold text-navy">{p.total}</span>
                 </li>
               ))}
             </ol>
           )}
         </Card>
-        <Card title="Каталог" aside={<span className="text-xs text-navy/45">{totalProducts} товаров</span>}>
+        <Card title="Каталог" aside={<span className="text-xs text-navy/65">{totalProducts} {plural(totalProducts, "товар", "товара", "товаров")}</span>}>
           <ul className="flex flex-col gap-1">
             {categoryCounts.map((c) => (
               <li key={c.categoryName} className="flex items-center justify-between rounded-xl px-2 py-2 text-sm">
@@ -335,7 +340,7 @@ export default async function AdminDashboardPage() {
         </Card>
         <Card title="Клиенты">
           <p className="font-heading text-4xl font-bold text-navy">{customerTotal[0]?.total ?? 0}</p>
-          <p className="mt-1 text-sm text-navy/55">зарегистрировано на сайте</p>
+          <p className="mt-1 text-sm text-navy/65">зарегистрировано на сайте</p>
           <Link
             href="/admin/customers"
             className="mt-5 inline-flex items-center gap-1.5 rounded-full bg-navy/5 px-4 py-2 text-sm font-semibold text-navy transition hover:bg-navy hover:text-white"
@@ -348,40 +353,43 @@ export default async function AdminDashboardPage() {
   );
 }
 
-const KPI_TONES = {
-  clay: "bg-clay-light text-clay",
-  info: "bg-[#e3eef3] text-info",
-  navy: "bg-navy/10 text-navy",
-  sage: "bg-sage-light text-sage",
-} as const;
+/** 514 млн сум — a nine-digit sum doesn't fit a phone tile; the exact one is in its tooltip. */
+function shortSum(n: number): string {
+  if (n < 1_000_000) return formatSum(n);
+  const [div, unit] = n >= 1_000_000_000 ? [1_000_000_000, "млрд"] : [1_000_000, "млн"];
+  return `${(n / div).toLocaleString("ru-RU", { maximumFractionDigits: 1 })} ${unit} сум`;
+}
 
 function Kpi({
+  icon: Icon,
   label,
   value,
   hint,
-  tone,
   href,
+  title,
 }: {
+  icon: React.ComponentType<{ className?: string }>;
   label: string;
   value: string;
   hint: string;
-  tone: keyof typeof KPI_TONES;
   href?: string;
+  title?: string;
 }) {
   const body = (
     <>
-      <span className={`inline-flex h-9 w-9 items-center justify-center rounded-xl ${KPI_TONES[tone]}`}>
-        <RequestsIcon className="h-[18px] w-[18px]" />
+      <span className="flex items-start justify-between gap-2 text-sm font-semibold leading-snug text-navy">
+        {label}
+        <Icon className="h-5 w-5 shrink-0 text-clay-deep max-[400px]:hidden" />
       </span>
-      <p className="mt-4 truncate font-heading text-2xl font-bold tracking-tight text-navy sm:text-[28px]">{value}</p>
-      <p className="mt-0.5 text-sm font-semibold text-navy/80">{label}</p>
-      <p className="text-xs text-navy/45">{hint}</p>
+      <span title={title} className="mt-3 block whitespace-nowrap font-heading text-lg font-bold leading-tight min-[400px]:text-2xl tracking-tight tabular-nums text-navy xl:text-[1.75rem]">
+        {value}
+      </span>
+      <span className="mt-1 block text-xs text-navy/65">{hint}</span>
     </>
   );
-  const cls =
-    "block rounded-[1.5rem] border border-navy/[0.07] bg-white p-5 transition duration-300 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-navy/[0.07]";
+  const cls = "block rounded-2xl border border-navy/10 bg-white p-4 sm:p-5";
   return href ? (
-    <Link href={href} className={cls}>
+    <Link href={href} className={`${cls} transition hover:border-navy/30`}>
       {body}
     </Link>
   ) : (
@@ -391,7 +399,7 @@ function Kpi({
 
 function Card({ title, aside, children }: { title: string; aside?: React.ReactNode; children: React.ReactNode }) {
   return (
-    <section className="rounded-[1.5rem] border border-navy/[0.07] bg-white p-5 sm:p-6">
+    <section className="rounded-panel border border-navy/[0.07] bg-white p-5 sm:p-6">
       <div className="mb-4 flex items-start justify-between gap-3">
         <h2 className="font-heading text-base font-bold text-navy">{title}</h2>
         {aside}
@@ -405,7 +413,7 @@ function Empty({ text }: { text: string }) {
   return (
     <div className="flex flex-col items-center gap-2 py-8 text-center">
       <InboxIcon className="h-7 w-7 text-navy/20" />
-      <p className="max-w-xs text-sm text-navy/45">{text}</p>
+      <p className="max-w-xs text-sm text-navy/65">{text}</p>
     </div>
   );
 }

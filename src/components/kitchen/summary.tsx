@@ -27,7 +27,7 @@ export function IssuesList({ issues, onPick }: { issues: Issue[]; onPick?: (id: 
       {[...grouped.values()].sort((a, b) => order[a.severity] - order[b.severity]).map((i, n) => (
         <li key={`${i.code}-${n}`}>
           <button type="button" onClick={() => i.refs?.[0] && onPick?.(i.refs[0])} className={`w-full rounded-xl border p-3 text-left text-sm ${SEVERITY[i.severity].cls}`}>
-            <span className="block text-[11px] font-semibold uppercase tracking-wide opacity-70">
+            <span className="block text-xs font-semibold uppercase tracking-wide opacity-70">
               {SEVERITY[i.severity].label}
               {i.wall ? ` · стена ${i.wall}` : ""}
             </span>
@@ -45,7 +45,7 @@ function Line({ l }: { l: EstimateLine }) {
     <div className="flex items-start justify-between gap-3 py-2 text-sm">
       <span className="text-navy/80">
         {l.label}
-        {!l.approved && l.total != null && <span className="ml-1 text-[11px] text-amber-700">предварительно</span>}
+        {!l.approved && l.total != null && <span className="ml-1 text-xs text-amber-700">предварительно</span>}
         {l.total == null && l.note && <span className="block text-xs text-amber-700">{l.note}</span>}
       </span>
       <span className="shrink-0 font-semibold text-navy">{l.total != null ? formatSum(l.total) : "—"}</span>
@@ -109,13 +109,13 @@ export function ModulesList({ cfg, catalog, selected, onPick }: { cfg: KitchenCo
           <div key={w.id}>
             <p className="text-xs font-semibold text-navy/70">Стена {w.id} · {w.length} мм</p>
             {ms.length === 0 ? (
-              <p className="text-xs text-navy/40">пусто</p>
+              <p className="text-xs text-navy/65">пусто</p>
             ) : (
               <ul className="mt-1 text-sm">
                 {ms.map((m) => (
                   <li key={m.id}>
                     <button type="button" onClick={() => onPick?.(m.id)} className={`flex w-full justify-between gap-2 rounded-lg px-2 py-1 text-left ${selected === m.id ? "bg-[#D4A017]/15" : "hover:bg-navy/5"}`}>
-                      <span className="text-navy/80">{catalog.modules.find((t) => t.code === m.code)?.name ?? m.code} <span className="text-navy/40">· {layers[m.layer]}</span></span>
+                      <span className="text-navy/80">{catalog.modules.find((t) => t.code === m.code)?.name ?? m.code} <span className="text-navy/65">· {layers[m.layer]}</span></span>
                       <span className="shrink-0 text-navy/70">{m.width}</span>
                     </button>
                   </li>

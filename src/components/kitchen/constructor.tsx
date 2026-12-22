@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import { ArrowLeft } from "@/components/icons/ui";
 import { reachGoal } from "@/components/yandex-metrika";
 import { analyze } from "@/lib/kitchen";
 import { formatSum } from "@/lib/kitchen/labels";
@@ -31,7 +32,7 @@ const DRAFT_KEY = "kc-draft-v1";
 
 /** The 13 steps of §4, grouped into four stages so the client sees where they are. */
 const STAGES = [
-  { title: "Помещение", steps: [0, 1, 2] },
+  { title: "Комната", steps: [0, 1, 2] },
   { title: "Модули", steps: [3, 4, 5, 6] },
   { title: "Отделка", steps: [7, 8, 9, 11] },
   { title: "Техника и заявка", steps: [10, 12] },
@@ -237,7 +238,7 @@ export function KitchenConstructor({
   const nav = (
     <div className="flex items-center justify-between gap-2 border-t border-navy/10 pt-4">
       <button type="button" disabled={pos <= 0} onClick={() => go(order[pos - 1])} className="min-h-11 rounded-full px-4 text-sm font-semibold text-navy/70 hover:bg-navy/5 disabled:opacity-30">
-        ← Назад
+        <ArrowLeft /> Назад
       </button>
       {pos < order.length - 1 && (
         <button type="button" onClick={() => go(order[pos + 1])} className="min-h-11 rounded-full bg-navy px-6 text-sm font-semibold text-white hover:bg-navy/90">
@@ -256,7 +257,7 @@ export function KitchenConstructor({
             <li key={g.title}>
               <button type="button" onClick={() => go(g.steps[0])} className="flex w-full flex-col gap-1.5 text-left">
                 <span className={`h-1.5 rounded-full ${i <= stage ? "bg-navy" : "bg-navy/10"}`} />
-                <span className={`text-[11px] font-semibold leading-tight sm:text-xs ${i === stage ? "text-navy" : done ? "text-navy/70" : "text-navy/40"}`}>{g.title}</span>
+                <span className={`text-xs font-semibold leading-tight ${i === stage ? "text-navy" : done ? "text-navy/70" : "text-navy/65"}`}>{g.title}</span>
               </button>
             </li>
           );
@@ -296,7 +297,7 @@ export function KitchenConstructor({
           <PlanView cfg={cfg} scene={scene} selected={selected} onSelect={pick} />
         )}
       </div>
-      <p className="text-[11px] text-navy/40">Схема условная. Красным отмечены конфликты. Нажмите на модуль, чтобы изменить его.</p>
+      <p className="text-xs text-navy/65">Схема условная. Красным отмечены конфликты. Нажмите на модуль, чтобы изменить его.</p>
     </div>
   );
 
@@ -327,7 +328,7 @@ export function KitchenConstructor({
         <button type="button" disabled={link.busy} onClick={downloadPdf} className="text-navy/70 underline underline-offset-2 hover:text-navy disabled:opacity-50">
           Скачать PDF
         </button>
-        <button type="button" onClick={reset} className="text-navy/40 underline underline-offset-2 hover:text-navy/70">
+        <button type="button" onClick={reset} className="text-navy/65 underline underline-offset-2 hover:text-navy/70">
           Начать заново
         </button>
       </div>
@@ -346,7 +347,7 @@ export function KitchenConstructor({
       <div className="border-t border-navy/10 pt-3">
         <p className="mb-2 text-sm font-semibold text-navy">
           Проверка проекта
-          {counts.conflicts > 0 && <span className="ml-2 rounded-full bg-red-600 px-2 py-0.5 text-[11px] text-white">{counts.conflicts}</span>}
+          {counts.conflicts > 0 && <span className="ml-2 rounded-full bg-red-600 px-2 py-0.5 text-xs text-white">{counts.conflicts}</span>}
         </p>
         <ProjectCheck issues={analysis.issues} onPick={pick} onStep={go} />
       </div>
@@ -387,7 +388,7 @@ export function KitchenConstructor({
       {/* Mobile: one bar with the price and the three views */}
       <div className="fixed inset-x-0 bottom-0 z-30 border-t border-navy/10 bg-white/95 px-4 pb-[max(env(safe-area-inset-bottom),0.5rem)] pt-2 backdrop-blur lg:hidden">
         <div className="mb-2 flex items-baseline justify-between gap-3">
-          <span className="text-[11px] text-navy/65">Предварительно</span>
+          <span className="text-xs text-navy/65">Предварительно</span>
           <span className="font-heading text-lg font-bold text-navy">{formatSum(analysis.estimate.total)}</span>
         </div>
         <div className="grid grid-cols-3 gap-1 rounded-full bg-navy/[0.05] p-1">

@@ -34,10 +34,10 @@ export default async function AdminCustomerPage({ params }: { params: Promise<{ 
       </PageHeader>
 
       <div className="mt-6 grid gap-6 lg:grid-cols-[1fr_22rem]">
-        <section className="rounded-[1.5rem] border border-navy/[0.07] bg-white p-5 sm:p-6">
+        <section className="rounded-panel border border-navy/[0.07] bg-white p-5 sm:p-6">
           <h2 className="font-heading text-base font-bold text-navy">Заявки и заказы</h2>
           {customer.requests.length === 0 ? (
-            <p className="mt-4 text-sm text-navy/50">Клиент зарегистрировался, но заявок ещё не оставлял.</p>
+            <p className="mt-4 text-sm text-navy/65">Клиент зарегистрировался, но заявок ещё не оставлял.</p>
           ) : (
             <ul className="mt-4 flex flex-col gap-3">
               {customer.requests.map((r) => (
@@ -49,7 +49,7 @@ export default async function AdminCustomerPage({ params }: { params: Promise<{ 
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <span className="font-semibold text-navy group-hover:text-clay">
                         {r.orderNumber ?? "Заявка"}{" "}
-                        <span className="font-normal text-navy/45">
+                        <span className="font-normal text-navy/65">
                           · {r.createdAt.toLocaleDateString("ru-RU", { timeZone: "Asia/Tashkent" })} · {r.source}
                         </span>
                       </span>
@@ -58,7 +58,7 @@ export default async function AdminCustomerPage({ params }: { params: Promise<{ 
                     {r.items.length > 0 && (
                       <p className="mt-2 text-sm text-navy/65">{r.items.map((i) => i.productName).join(", ")}</p>
                     )}
-                    {r.notes && <p className="mt-1 line-clamp-2 text-xs text-navy/45">{r.notes}</p>}
+                    {r.notes && <p className="mt-1 line-clamp-2 text-xs text-navy/65">{r.notes}</p>}
                   </Link>
                 </li>
               ))}
@@ -67,18 +67,18 @@ export default async function AdminCustomerPage({ params }: { params: Promise<{ 
         </section>
 
         <aside className="flex flex-col gap-4">
-          <div className="rounded-[1.5rem] bg-navy p-5 text-white">
+          <div className="rounded-panel bg-navy p-5 text-white">
             <dl className="grid grid-cols-2 gap-4">
               <div>
-                <dt className="text-xs text-cream/55">Заявок</dt>
+                <dt className="text-xs text-cream/65">Заявок</dt>
                 <dd className="font-heading text-2xl font-bold">{customer.requests.length}</dd>
               </div>
               <div>
-                <dt className="text-xs text-cream/55">Оплачено</dt>
+                <dt className="text-xs text-cream/65">Оплачено</dt>
                 <dd className="font-heading text-lg font-bold">{received ? formatSum(received) : "—"}</dd>
               </div>
               <div className="col-span-2">
-                <dt className="text-xs text-cream/55">Аккаунт на сайте</dt>
+                <dt className="text-xs text-cream/65">Аккаунт на сайте</dt>
                 <dd className="text-sm font-semibold">
                   {customer.account
                     ? `с ${customer.account.createdAt.toLocaleDateString("ru-RU", { timeZone: "Asia/Tashkent" })}${
@@ -90,12 +90,12 @@ export default async function AdminCustomerPage({ params }: { params: Promise<{ 
             </dl>
           </div>
 
-          <form action={saveCustomerNotes} className="rounded-[1.5rem] border border-navy/[0.07] bg-white p-5">
+          <form action={saveCustomerNotes} className="rounded-panel border border-navy/[0.07] bg-white p-5">
             <input type="hidden" name="digits" value={customer.digits} />
             <label htmlFor="notes" className="font-heading text-base font-bold text-navy">
               Заметки о клиенте
             </label>
-            <p className="mt-0.5 text-xs text-navy/45">Видят все менеджеры. Например: предпочтения, договорённости.</p>
+            <p className="mt-0.5 text-xs text-navy/65">Видят все менеджеры. Например: предпочтения, договорённости.</p>
             <textarea
               id="notes"
               name="notes"
@@ -105,7 +105,7 @@ export default async function AdminCustomerPage({ params }: { params: Promise<{ 
               placeholder="Удобно звонить после 18:00, интересуется кухней 3,2 м…"
             />
             <div className="mt-3 flex items-center justify-between gap-2">
-              <span className="text-[11px] text-navy/40">
+              <span className="text-xs text-navy/65">
                 {customer.notesUpdatedAt
                   ? `Изменено ${customer.notesUpdatedAt.toLocaleString("ru-RU", { timeZone: "Asia/Tashkent" })}`
                   : ""}
@@ -116,7 +116,7 @@ export default async function AdminCustomerPage({ params }: { params: Promise<{ 
             </div>
           </form>
 
-          <Link href="/admin/requests/new" className="inline-flex items-center justify-between rounded-[1.5rem] border border-navy/[0.07] bg-white p-5 text-sm font-semibold text-navy hover:border-navy/20">
+          <Link href="/admin/requests/new" className="inline-flex items-center justify-between rounded-panel border border-navy/[0.07] bg-white p-5 text-sm font-semibold text-navy hover:border-navy/20">
             Создать новый заказ
             <ArrowRightIcon className="h-4 w-4" />
           </Link>

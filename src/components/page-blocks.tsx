@@ -1,3 +1,4 @@
+import { SpecList } from "./spec-list";
 import Image from "next/image";
 import { FounderSection } from "./founder-section";
 import Link from "next/link";
@@ -42,7 +43,7 @@ function PageBlockView({ block }: { block: PageBlock }) {
         );
       }
       return (
-        <div className="relative mt-8 aspect-[16/9] w-full overflow-hidden rounded-[1.75rem] first:mt-0">
+        <div className="relative mt-8 aspect-[16/9] w-full overflow-hidden rounded-panel first:mt-0">
           <Image
             src={block.url}
             alt={block.alt}
@@ -54,6 +55,9 @@ function PageBlockView({ block }: { block: PageBlock }) {
         </div>
       );
     case "stat_list": {
+      if (!block.items.some((item) => isBrandLogoIcon(item.icon))) {
+        return <SpecList items={block.items} className="mt-8 first:mt-0" />;
+      }
       const colsClass =
         block.items.length >= 5
           ? "grid-cols-2 sm:grid-cols-3 lg:grid-cols-5"

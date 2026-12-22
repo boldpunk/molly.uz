@@ -28,14 +28,14 @@ export function CompanyDetailsField({
       className="rounded-xl border border-navy/10 bg-white p-5"
     >
       <h3 className="text-sm font-semibold text-navy">Название и слоган</h3>
-      <p className="mb-4 mt-1 text-xs text-navy/50">
+      <p className="mb-4 mt-1 text-xs text-navy/65">
         Подставляются в шапку и подвал коммерческого предложения и в данные для
         поисковиков.
       </p>
 
       <div className="flex flex-col gap-4">
         <div>
-          <label className="mb-1.5 block text-xs font-medium text-navy/60">
+          <label className="mb-1.5 block text-xs font-medium text-navy/65">
             Название компании
           </label>
           <input
@@ -46,7 +46,7 @@ export function CompanyDetailsField({
           />
         </div>
         <div>
-          <label className="mb-1.5 block text-xs font-medium text-navy/60">
+          <label className="mb-1.5 block text-xs font-medium text-navy/65">
             Слоган
           </label>
           <input
@@ -71,7 +71,7 @@ export function CompanyDetailsField({
             Сохранено
           </span>
         )}
-        <span className="text-xs text-navy/40">
+        <span className="text-xs text-navy/65">
           Пустое поле вернёт значение по умолчанию
         </span>
       </div>

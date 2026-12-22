@@ -39,10 +39,10 @@ export function RecentlyViewed({
             href={`/catalog/${p.categorySlug}/${p.slug}`}
             className="group w-44 shrink-0 snap-start sm:w-52"
           >
-            <span className="relative block aspect-[4/3] overflow-hidden rounded-2xl bg-cream-light ring-1 ring-navy/5">
+            <span className="relative block aspect-[5/4] overflow-hidden rounded-2xl bg-cream-light ring-1 ring-navy/5">
               {p.imageUrl && (
                 <Image
-                  src={p.imageUrl}
+                  src={`${p.imageUrl}#fit-1.25`}
                   alt={p.name}
                   fill
                   sizes="208px"

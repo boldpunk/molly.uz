@@ -21,7 +21,7 @@ export function KitchenHotspots({ imageUrl, href }: { imageUrl: string; href: st
   return (
     <section className="mx-auto max-w-7xl px-5 pb-14 sm:pb-20 sm:px-6">
       <div className="grid items-center gap-10 lg:grid-cols-[1.45fr_1fr]">
-        <div className="relative overflow-hidden rounded-[2rem] bg-cream-light shadow-2xl shadow-navy/10">
+        <div className="relative overflow-hidden rounded-panel bg-cream-light shadow-2xl shadow-navy/10">
           <div className="relative aspect-[3/2]">
             <Image src={imageUrl} alt="Кухня FIONA" fill sizes="(min-width: 1024px) 60vw, 100vw" className="object-cover" />
             {SPOTS.map((s, i) => (
@@ -66,8 +66,7 @@ export function KitchenHotspots({ imageUrl, href }: { imageUrl: string; href: st
         </div>
 
         <div>
-          <span className="eyebrow">Под лупой</span>
-          <h2 className="mt-3 font-heading text-3xl font-bold tracking-tight text-navy sm:text-4xl">
+          <h2 className="font-heading text-3xl font-bold tracking-tight text-navy sm:text-4xl">
             Из чего собрана кухня FIONA
           </h2>
           <p className="mt-3 text-navy/70">
@@ -85,7 +84,7 @@ export function KitchenHotspots({ imageUrl, href }: { imageUrl: string; href: st
                   }`}
                 >
                   <span
-                    className={`mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-[11px] font-bold ${
+                    className={`mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-xs font-bold ${
                       active === i ? "bg-clay text-white" : "bg-cream text-navy"
                     }`}
                   >

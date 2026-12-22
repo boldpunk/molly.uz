@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { Grip } from "@/components/icons/ui";
 import { useRef, useState } from "react";
 import { PlusIcon, TrashIcon } from "./icons";
 import { uploadPageImage } from "@/lib/upload-actions";
@@ -100,7 +101,7 @@ export function PageBlocksEditor({
       <input type="hidden" name={name} value={JSON.stringify(blocks)} />
 
       {blocks.length === 0 ? (
-        <p className="rounded-lg border border-dashed border-navy/15 px-3 py-6 text-center text-xs text-navy/40">
+        <p className="rounded-lg border border-dashed border-navy/15 px-3 py-6 text-center text-xs text-navy/65">
           На странице пока нет блоков.
         </p>
       ) : (
@@ -178,7 +179,7 @@ function IconButton({
       onClick={onClick}
       disabled={disabled}
       aria-label={label}
-      className="flex h-7 w-7 items-center justify-center rounded-md text-navy/40 transition hover:bg-navy/5 hover:text-navy disabled:pointer-events-none disabled:opacity-25"
+      className="flex h-7 w-7 items-center justify-center rounded-md text-navy/65 transition hover:bg-navy/5 hover:text-navy disabled:pointer-events-none disabled:opacity-25"
     >
       {children}
     </button>
@@ -201,8 +202,8 @@ function BlockCard({
   return (
     <div className="rounded-lg border border-navy/10 bg-white p-3">
       <div className="flex items-center justify-between border-b border-navy/5 pb-2">
-        <span className="flex cursor-grab items-center gap-2 text-[11px] font-semibold uppercase tracking-wide text-navy/40 active:cursor-grabbing" title="Перетащите, чтобы переставить">
-          <span aria-hidden className="text-sm leading-none text-navy/30">⠿</span>
+        <span className="flex cursor-grab items-center gap-2 text-xs font-semibold uppercase tracking-wide text-navy/65 active:cursor-grabbing" title="Перетащите, чтобы переставить">
+          <Grip className="h-5 w-5 text-navy/65" />
           {BLOCK_LABELS[block.type]}
         </span>
         <div className="flex items-center gap-0.5">
@@ -378,7 +379,7 @@ export function BlockImageField({
               className="object-cover"
             />
           ) : (
-            <span className="text-center text-[10px] text-navy/30">Нет фото</span>
+            <span className="text-center text-xs text-navy/65">Нет фото</span>
           )}
         </div>
         <label className="inline-flex w-fit cursor-pointer items-center gap-2 rounded-full border border-navy/15 px-3.5 py-1.5 text-xs font-medium text-navy transition hover:bg-navy/5">
@@ -463,7 +464,7 @@ export function StatListFields({
       <button
         type="button"
         onClick={addItem}
-        className="inline-flex w-fit items-center gap-1 rounded-full bg-navy/5 px-2.5 py-1 text-xs font-medium text-navy/60 transition hover:bg-navy/10"
+        className="inline-flex w-fit items-center gap-1 rounded-full bg-navy/5 px-2.5 py-1 text-xs font-medium text-navy/65 transition hover:bg-navy/10"
       >
         <PlusIcon className="h-3 w-3" />
         Добавить пункт
@@ -512,7 +513,7 @@ function BrandLogoField({
           className="object-contain p-1"
         />
       ) : (
-        <span className="text-center text-[9px] leading-tight text-navy/30">
+        <span className="text-center text-xs leading-tight text-navy/65">
           {status === "uploading" ? "…" : "Лого"}
         </span>
       )}
@@ -567,7 +568,7 @@ export function BrandListFields({
       <button
         type="button"
         onClick={addItem}
-        className="inline-flex w-fit items-center gap-1 rounded-full bg-navy/5 px-2.5 py-1 text-xs font-medium text-navy/60 transition hover:bg-navy/10"
+        className="inline-flex w-fit items-center gap-1 rounded-full bg-navy/5 px-2.5 py-1 text-xs font-medium text-navy/65 transition hover:bg-navy/10"
       >
         <PlusIcon className="h-3 w-3" />
         Добавить бренд
@@ -649,7 +650,7 @@ export function ReviewsFields({
       <button
         type="button"
         onClick={addItem}
-        className="inline-flex w-fit items-center gap-1 rounded-full bg-navy/5 px-2.5 py-1 text-xs font-medium text-navy/60 transition hover:bg-navy/10"
+        className="inline-flex w-fit items-center gap-1 rounded-full bg-navy/5 px-2.5 py-1 text-xs font-medium text-navy/65 transition hover:bg-navy/10"
       >
         <PlusIcon className="h-3 w-3" />
         Добавить отзыв
@@ -698,7 +699,7 @@ function FaqFields({
       <button
         type="button"
         onClick={() => onChange({ ...block, items: [...block.items, { question: "", answer: "" }] })}
-        className="inline-flex w-fit items-center gap-1 rounded-full bg-navy/5 px-2.5 py-1 text-xs font-medium text-navy/60 transition hover:bg-navy/10"
+        className="inline-flex w-fit items-center gap-1 rounded-full bg-navy/5 px-2.5 py-1 text-xs font-medium text-navy/65 transition hover:bg-navy/10"
       >
         <PlusIcon className="h-3 w-3" />
         Добавить вопрос

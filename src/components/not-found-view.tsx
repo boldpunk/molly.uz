@@ -11,8 +11,7 @@ export async function NotFoundView() {
       <section className="relative isolate mx-auto grid max-w-7xl items-center gap-12 px-5 sm:px-6 py-14 sm:py-20 lg:grid-cols-[1fr_1.05fr]">
         <div aria-hidden className="absolute -left-24 top-10 -z-10 h-72 w-72 rounded-full bg-cream blur-3xl" />
         <div className="animate-fade-up">
-          <span className="eyebrow">Ошибка 404</span>
-          <h1 className="mt-4 font-heading text-4xl font-bold leading-[1.05] tracking-tight text-navy sm:text-6xl">
+          <h1 className="font-heading text-4xl font-bold leading-[1.05] tracking-tight text-navy sm:text-6xl">
             Эту страницу
             <br />
             ещё не собрали
@@ -24,7 +23,7 @@ export async function NotFoundView() {
 
           <form action="/search" className="mt-8 flex max-w-md items-center gap-2 rounded-full bg-white py-1.5 pl-5 pr-1.5 shadow-lg shadow-navy/5 ring-1 ring-navy/10 focus-within:ring-navy/30">
             <svg viewBox="0 0 24 24" fill="none" className="h-4 w-4 shrink-0 text-navy/40" aria-hidden>
-              <path d="M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14Zm10 3-4-4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+              <path d="M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14Zm10 3-4-4" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" />
             </svg>
             <input
               type="search"

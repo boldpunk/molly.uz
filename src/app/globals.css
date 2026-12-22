@@ -45,6 +45,13 @@
   --color-sage-light: var(--color-sage-light);
   --color-accent: var(--color-accent);
   --color-accent-dark: var(--color-accent-dark);
+
+  /* One corner scale, crisp like joinery: controls 12px, cards 14px, panels
+     18px. Pills stay for buttons and chips only. */
+  --radius-2xl: 0.875rem;
+  --radius-3xl: 1.125rem;
+  --radius-panel: 1.125rem;
+
   --font-sans: var(--font-montserrat);
   --font-heading: var(--font-montserrat);
 
@@ -108,6 +115,25 @@ html {
 
 body {
   font-family: var(--font-sans), system-ui, sans-serif;
+  /* A long name, link or order note wraps inside its box instead of
+     pushing the box — and the page — wider than the screen. */
+  overflow-wrap: break-word;
+}
+
+@layer base {
+  /* Grid items default to min-width: auto, so one unbreakable price or name
+     widens the whole column past the viewport. Never wanted here. */
+  .grid > * {
+    min-width: 0;
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
 }
 
 /* Keyboard focus gets a soft clay ring; a mouse click shows nothing. Kept in
@@ -186,14 +212,6 @@ h4,
   }
   .btn-row > .btn {
     @apply w-full sm:w-auto;
-  }
-
-  .eyebrow {
-    @apply inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-clay-deep;
-  }
-  .eyebrow::before {
-    content: "";
-    @apply h-px w-6 bg-current;
   }
 
   .no-scrollbar {

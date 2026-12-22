@@ -66,23 +66,23 @@ export function KcRowsEditor({
       <input type="hidden" name={name} value={JSON.stringify(rows.map(({ __new, ...r }) => ({ ...r, isNew: !!__new })))} />
       {rows.map((row, i) => (
         <details key={i} open={!!row.__new} className="group rounded-xl border border-navy/10 bg-white">
-          <summary className="flex cursor-pointer list-none items-center gap-3 px-4 py-3 text-sm">
+          <summary className="flex cursor-pointer list-none flex-wrap items-center gap-x-3 gap-y-1.5 px-4 py-3 text-sm">
             {"hex" in row && typeof row.hex === "string" && (
               <span className="h-5 w-5 shrink-0 rounded-full border border-navy/15" style={{ background: row.hex }} />
             )}
-            <span className="font-medium text-navy">{String(row[titleKey ?? "name"] || "Новая позиция")}</span>
-            {"code" in row && <span className="font-mono text-xs text-navy/40">{String(row.code ?? "")}</span>}
-            {row.approved === false && <span className="rounded-full bg-amber-50 px-2 py-0.5 text-[11px] font-medium text-amber-700">не утверждено</span>}
-            {row.active === false && <span className="rounded-full bg-navy/5 px-2 py-0.5 text-[11px] text-navy/50">скрыто</span>}
-            <span className="ml-auto text-xs text-navy/40 group-open:hidden">Изменить</span>
+            <span className="min-w-0 font-medium leading-snug text-navy">{String(row[titleKey ?? "name"] || "Новая позиция")}</span>
+            {"code" in row && <span className="font-mono text-xs text-navy/65">{String(row.code ?? "")}</span>}
+            {row.approved === false && <span className="rounded-full bg-amber-50 px-2 py-0.5 text-xs font-medium text-amber-700">не утверждено</span>}
+            {row.active === false && <span className="rounded-full bg-navy/5 px-2 py-0.5 text-xs text-navy/65">скрыто</span>}
+            <span className="ml-auto text-xs font-semibold text-navy/65 group-open:hidden">Изменить</span>
           </summary>
-          <div className="grid grid-cols-1 gap-3 border-t border-navy/5 p-4 sm:grid-cols-6">
+          <div className="grid grid-cols-1 gap-3 border-t border-navy/5 p-4 sm:grid-cols-2 lg:grid-cols-6">
             {columns.map((c) => {
               const disabled = c.createOnly && !row.__new;
               const v = row[c.key];
-              const span = { 1: "sm:col-span-1", 2: "sm:col-span-2", 3: "sm:col-span-3", 6: "sm:col-span-6" }[c.span ?? 2];
+              const span = { 1: "", 2: "lg:col-span-2", 3: "lg:col-span-3", 6: "sm:col-span-2 lg:col-span-6" }[c.span ?? 2];
               return (
-                <label key={c.key} className={`flex flex-col gap-1 text-xs text-navy/60 ${span}`}>
+                <label key={c.key} className={`flex flex-col gap-1 text-xs text-navy/65 ${span}`}>
                   <span>{c.label}</span>
                   {c.type === "checkbox" ? (
                     <input type="checkbox" checked={!!v} onChange={(e) => update(i, c.key, e.target.checked)} className="h-5 w-5" />
@@ -105,7 +105,7 @@ export function KcRowsEditor({
                         // eslint-disable-next-line @next/next/no-img-element
                         <img src={String(v)} alt="" className="h-14 w-14 rounded-lg border border-navy/10 object-cover" />
                       ) : (
-                        <span className="flex h-14 w-14 items-center justify-center rounded-lg border border-dashed border-navy/15 text-[10px] text-navy/30">схема</span>
+                        <span className="flex h-14 w-14 items-center justify-center rounded-lg border border-dashed border-navy/15 text-xs text-navy/65">схема</span>
                       )}
                       <span className="flex flex-col gap-1">
                         <span className="w-fit cursor-pointer rounded-full border border-navy/15 px-3 py-1 text-navy hover:bg-navy/5">
@@ -113,7 +113,7 @@ export function KcRowsEditor({
                           <input type="file" accept="image/jpeg,image/png,image/webp,image/avif" className="hidden" onChange={(e) => e.target.files?.[0] && upload(i, c.key, e.target.files[0])} />
                         </span>
                         {v ? (
-                          <button type="button" onClick={() => update(i, c.key, null)} className="w-fit text-navy/40 hover:text-red-600">Убрать</button>
+                          <button type="button" onClick={() => update(i, c.key, null)} className="w-fit text-navy/65 hover:text-red-600">Убрать</button>
                         ) : null}
                       </span>
                     </span>
@@ -124,10 +124,10 @@ export function KcRowsEditor({
                       disabled={disabled}
                       placeholder={c.placeholder}
                       onChange={(e) => update(i, c.key, c.type === "number" ? (e.target.value === "" ? null : Number(e.target.value)) : e.target.value)}
-                      className={`input ${disabled ? "bg-navy/[0.03] text-navy/50" : ""}`}
+                      className={`input ${disabled ? "bg-navy/[0.03] text-navy/65" : ""}`}
                     />
                   )}
-                  {c.hint && <span className="text-[11px] text-navy/40">{c.hint}</span>}
+                  {c.hint && <span className="text-xs text-navy/65">{c.hint}</span>}
                 </label>
               );
             })}
