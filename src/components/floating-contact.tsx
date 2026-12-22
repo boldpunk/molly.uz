@@ -48,7 +48,7 @@ export function FloatingContact({
       external: false,
       bg: "bg-clay",
       icon: (
-        <path d="M4 20h16M6 16V8m4 8V4m4 12V8m4 8v-5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" fill="none" />
+        <path d="M4 20h16M6 16V8m4 8V4m4 12V8m4 8v-5" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" fill="none" />
       ),
     },
   ];
@@ -110,9 +110,9 @@ export function FloatingContact({
           className={`relative transition duration-300 ${open ? "rotate-90" : ""}`}
         >
           {open ? (
-            <path d="M6 6l12 12M18 6 6 18" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+            <path d="M6 6l12 12M18 6 6 18" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" />
           ) : (
-            <path d="M4 5h16v11H8l-4 4V5Z" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" />
+            <path d="M4 5h16v11H8l-4 4V5Z" stroke="currentColor" strokeWidth="1.75" strokeLinejoin="round" />
           )}
         </svg>
       </button>

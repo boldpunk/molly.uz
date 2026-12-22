@@ -72,7 +72,7 @@ function ReelTile({
       type="button"
       onClick={onToggleSound}
       aria-label={soundOn ? "Выключить звук" : "Включить звук"}
-      className="group relative block aspect-[9/16] w-[62vw] max-w-64 shrink-0 snap-start overflow-hidden rounded-[1.75rem] bg-navy/90 text-left shadow-lg shadow-navy/10 sm:w-56 lg:max-w-none"
+      className="group relative block aspect-[9/16] w-[62vw] max-w-64 shrink-0 snap-start overflow-hidden rounded-panel bg-navy/90 text-left shadow-lg shadow-navy/10 sm:w-56 lg:max-w-none"
     >
       <video
         ref={videoRef}
@@ -99,9 +99,9 @@ function ReelTile({
         <svg viewBox="0 0 24 24" fill="none" className="h-[18px] w-[18px]" aria-hidden>
           <path d="M4 9v6h4l5 4V5L8 9H4Z" fill="currentColor" />
           {soundOn ? (
-            <path d="M16 9a4 4 0 0 1 0 6m2.5-8.5a7.5 7.5 0 0 1 0 11" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+            <path d="M16 9a4 4 0 0 1 0 6m2.5-8.5a7.5 7.5 0 0 1 0 11" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" />
           ) : (
-            <path d="m16 9.5 5 5m0-5-5 5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+            <path d="m16 9.5 5 5m0-5-5 5" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" />
           )}
         </svg>
       </span>
@@ -138,7 +138,7 @@ export function ReelsStrip({ reels }: { reels: Reel[] }) {
     // Up to five fill one row on desktop; more become a scrolling strip with
     // the next clip peeking in, as they always are on phones.
     <div
-      className={`no-scrollbar -mx-6 flex snap-x gap-3 overflow-x-auto px-6 pb-2 ${
+      className={`no-scrollbar -mx-5 flex snap-x gap-3 overflow-x-auto px-5 pb-2 sm:-mx-6 sm:px-6 ${
         reels.length <= 5 ? "lg:mx-0 lg:grid lg:grid-cols-5 lg:overflow-visible lg:px-0 lg:[&>*]:w-auto" : "lg:[&>*]:w-[calc((100%-3rem)/4.6)]"
       }`}
     >

@@ -2,7 +2,7 @@
 // stands in during navigation instead of the page appearing to freeze.
 export default function SiteLoading() {
   return (
-    <div className="mx-auto max-w-7xl px-6 py-16" aria-busy="true">
+    <div className="mx-auto max-w-7xl px-5 sm:px-6 py-16" aria-busy="true">
       <span className="sr-only">Загружаем…</span>
       <div className="h-7 w-2/5 animate-pulse rounded-md bg-navy/[0.07]" />
       <div className="mt-3 h-4 w-3/5 animate-pulse rounded-md bg-navy/[0.05]" />

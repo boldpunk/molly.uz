@@ -69,14 +69,14 @@ export function DynamicListField({
       </div>
       <input type="hidden" name={name} value={serialized} />
       {rows.length === 0 ? (
-        <p className="mt-2 rounded-lg border border-dashed border-navy/15 px-3 py-3 text-center text-xs text-navy/40">
+        <p className="mt-2 rounded-lg border border-dashed border-navy/15 px-3 py-3 text-center text-xs text-navy/65">
           Пока пусто.
         </p>
       ) : (
         <div className="mt-2 overflow-hidden rounded-lg border border-navy/10">
           {fields.length > 1 && (
             <div
-              className="hidden gap-2 bg-navy/[0.03] px-3 py-1.5 text-[11px] font-medium uppercase tracking-wide text-navy/40 sm:grid"
+              className="hidden gap-2 bg-navy/[0.03] px-3 py-1.5 text-xs font-medium uppercase tracking-wide text-navy/65 sm:grid"
               style={{ gridTemplateColumns: `repeat(${fields.length}, 1fr) 28px` }}
             >
               {fields.map((f) => (
@@ -107,7 +107,7 @@ export function DynamicListField({
                 <button
                   type="button"
                   onClick={() => removeRow(i)}
-                  className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md text-navy/30 transition hover:bg-red-50 hover:text-red-500"
+                  className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md text-navy/65 transition hover:bg-red-50 hover:text-red-500"
                   aria-label="Удалить"
                 >
                   <TrashIcon className="h-3.5 w-3.5" />

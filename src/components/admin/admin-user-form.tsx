@@ -20,7 +20,7 @@ export function AdminUserForm({
   return (
     <form
       action={action}
-      className="max-w-2xl rounded-[1.5rem] border border-navy/[0.07] bg-white p-6"
+      className="max-w-2xl rounded-panel border border-navy/[0.07] bg-white p-6"
     >
       {error && ERROR_MESSAGES[error] && (
         <p className="mb-4 rounded-lg bg-red-50 px-3 py-2.5 text-sm text-red-700">

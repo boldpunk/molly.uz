@@ -14,6 +14,7 @@ import { ProductCard } from "@/components/product-card";
 import { PlaceholderImage } from "@/components/placeholder-image";
 import { getCategoryIcon } from "@/components/icons/categories";
 import { UspIcon } from "@/components/usp-icons";
+import { SpecList } from "@/components/spec-list";
 import { Reveal } from "@/components/reveal";
 import { PhotoSlider } from "@/components/photo-slider";
 import { BrandSlider } from "@/components/brand-slider";
@@ -112,28 +113,25 @@ function pick<T extends PageBlock["type"]>(
 }
 
 function SectionHeading({
-  eyebrow,
   title,
   text,
   light = false,
 }: {
-  eyebrow: string;
   title: string;
   text?: string;
   light?: boolean;
 }) {
   return (
     <div className="max-w-2xl">
-      <span className={`eyebrow ${light ? "text-cream" : ""}`}>{eyebrow}</span>
       <h2
-        className={`mt-3 font-heading text-3xl font-bold tracking-tight sm:text-4xl ${
+        className={`font-heading text-3xl font-bold tracking-tight sm:text-4xl ${
           light ? "text-white" : "text-navy"
         }`}
       >
         {title}
       </h2>
       {text && (
-        <p className={`mt-3 text-sm sm:text-base ${light ? "text-white/65" : "text-navy/60"}`}>
+        <p className={`mt-3 text-sm sm:text-base ${light ? "text-white/65" : "text-navy/70"}`}>
           {text}
         </p>
       )}
@@ -144,7 +142,7 @@ function SectionHeading({
 function ArrowIcon({ className = "" }: { className?: string }) {
   return (
     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden className={className}>
-      <path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   );
 }
@@ -243,10 +241,9 @@ export default async function HomePage() {
       <HeroSlider slides={slides} />
 
       {/* Categories — bento grid */}
-      <section className="mx-auto max-w-7xl px-6 py-20">
+      <section className="mx-auto max-w-7xl px-5 sm:px-6 py-14 sm:py-20">
         <Reveal className="flex flex-wrap items-end justify-between gap-4">
           <SectionHeading
-            eyebrow="Каталог"
             title="Мебель для каждой комнаты"
             text="От кухни по размерам вашей комнаты до спальных гарнитуров и гардеробов."
           />
@@ -275,7 +272,7 @@ export default async function HomePage() {
               >
                 <Link
                   href={`/catalog/${cat.slug}`}
-                  className="group relative flex h-full overflow-hidden rounded-3xl bg-cream-light"
+                  className="group relative flex h-full overflow-hidden rounded-panel bg-cream-light"
                 >
                   {image && !cat.isPlaceholder ? (
                     <Image
@@ -290,12 +287,9 @@ export default async function HomePage() {
                       <Icon className="h-14 w-14 text-navy/15" />
                     </div>
                   )}
-                  <div className="absolute inset-0 bg-gradient-to-t from-ink/75 via-ink/10 to-transparent transition duration-500 group-hover:from-ink/85" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-ink/75 via-ink/15 to-transparent transition duration-500 group-hover:from-ink/85" />
                   <div className="relative mt-auto flex w-full items-end justify-between gap-3 p-4 sm:p-6">
                     <div>
-                      <span className="mb-2 flex h-9 w-9 items-center justify-center rounded-full bg-white/15 text-white backdrop-blur">
-                        <Icon className="h-[18px] w-[18px]" />
-                      </span>
                       <h3
                         className={`font-heading font-bold text-white ${
                           big ? "text-2xl sm:text-3xl" : "text-base sm:text-lg"
@@ -322,11 +316,10 @@ export default async function HomePage() {
 
       {/* Featured products */}
       {featured.length > 0 && (
-        <section className="bg-cream-light/70 py-20">
-          <div className="mx-auto max-w-7xl px-6">
+        <section className="bg-cream-light/70 py-14 sm:py-20">
+          <div className="mx-auto max-w-7xl px-5 sm:px-6">
             <Reveal className="flex flex-wrap items-end justify-between gap-4">
               <SectionHeading
-                eyebrow="Популярное"
                 title="Модели, которые выбирают"
                 text="Выберите раздел, чтобы сузить подборку."
               />
@@ -339,9 +332,9 @@ export default async function HomePage() {
       )}
 
       {/* Why us */}
-      <section className="mx-auto grid max-w-7xl items-center gap-12 px-6 py-20 lg:grid-cols-2">
+      <section className="mx-auto grid max-w-7xl items-center gap-12 px-5 sm:px-6 py-14 sm:py-20 lg:grid-cols-2">
         <Reveal className="relative">
-          <div className="relative aspect-[4/5] w-full overflow-hidden rounded-[2rem] sm:aspect-[5/4]">
+          <div className="relative aspect-[4/3] w-full overflow-hidden rounded-panel sm:aspect-[5/4]">
             {brandImage?.url ? (
               <Image
                 src={brandImage.url}
@@ -360,38 +353,21 @@ export default async function HomePage() {
               />
             )}
           </div>
-          <div className="absolute -bottom-6 right-4 flex animate-float items-center gap-3 rounded-2xl bg-white px-5 py-4 shadow-xl shadow-navy/10 sm:-right-6">
+          <div className="absolute bottom-4 left-4 right-4 flex items-center gap-3 rounded-2xl bg-white px-4 py-3 shadow-lg shadow-navy/10 sm:right-auto sm:px-5">
             <span className="flex h-11 w-11 items-center justify-center rounded-full bg-sage-light text-sage">
               <UspIcon icon="shield" className="h-5 w-5" />
             </span>
             <div>
               <p className="text-sm font-bold text-navy">Собственное производство</p>
-              <p className="text-xs text-navy/50">Ташкент, Узбекистан</p>
+              <p className="text-xs text-navy/65">Ташкент, Узбекистан</p>
             </div>
           </div>
           <div aria-hidden className="absolute -left-6 -top-6 -z-10 h-40 w-40 rounded-full bg-clay-light blur-2xl" />
         </Reveal>
 
         <Reveal delay={120}>
-          <SectionHeading eyebrow="Почему Molly Home" title={brandHeading} text={brandParagraph} />
-          <div className="mt-8 grid grid-cols-2 gap-3">
-            {uspStats.map((item, i) => (
-              <div
-                key={item.label}
-                className="group rounded-2xl border border-navy/10 bg-white p-4 transition duration-300 hover:-translate-y-1 hover:border-transparent hover:shadow-xl hover:shadow-navy/10"
-              >
-                <span
-                  className={`flex h-10 w-10 items-center justify-center rounded-xl transition duration-300 group-hover:scale-110 ${
-                    ["bg-clay-light text-clay", "bg-sage-light text-sage", "bg-cream text-accent-dark", "bg-navy/5 text-navy"][i % 4]
-                  }`}
-                >
-                  <UspIcon icon={item.icon} className="h-5 w-5" />
-                </span>
-                <p className="mt-3 text-sm font-bold text-navy">{item.value}</p>
-                <p className="mt-0.5 text-xs text-navy/55">{item.label}</p>
-              </div>
-            ))}
-          </div>
+          <SectionHeading title={brandHeading} text={brandParagraph} />
+          <SpecList items={uspStats} className="mt-8" />
           <Link href="/about" className="btn btn-primary mt-8">
             Узнать о бренде <ArrowIcon />
           </Link>
@@ -403,14 +379,13 @@ export default async function HomePage() {
       )}
 
       {/* Process */}
-      <section className="relative overflow-hidden bg-ink py-20 text-white">
+      <section className="relative overflow-hidden bg-ink py-14 sm:py-20 text-white">
         <div aria-hidden className="absolute -right-24 -top-24 h-96 w-96 rounded-full bg-clay/20 blur-3xl" />
         <div aria-hidden className="absolute -bottom-32 -left-24 h-96 w-96 rounded-full bg-sage/20 blur-3xl" />
-        <div className="relative mx-auto max-w-7xl px-6">
+        <div className="relative mx-auto max-w-7xl px-5 sm:px-6">
           <Reveal>
             <SectionHeading
               light
-              eyebrow="Как мы работаем"
               title="Четыре шага до новой мебели"
               text="Без лишних звонков и поездок — от заявки до сборки у вас дома."
             />
@@ -419,7 +394,7 @@ export default async function HomePage() {
             <span aria-hidden className="absolute left-0 right-0 top-7 hidden h-px bg-gradient-to-r from-cream/0 via-cream/30 to-cream/0 lg:block" />
             {PROCESS_STEPS.map((step, i) => (
               <Reveal key={step.title} delay={i * 120}>
-                <div className="group relative flex h-full flex-col gap-4 rounded-3xl border border-white/10 bg-white/[0.04] p-6 backdrop-blur transition duration-500 hover:-translate-y-1 hover:border-cream/30 hover:bg-white/[0.08]">
+                <div className="group relative flex h-full flex-col gap-4 rounded-panel border border-white/10 bg-white/[0.04] p-6 backdrop-blur transition duration-500 hover:-translate-y-1 hover:border-cream/30 hover:bg-white/[0.08]">
                   <div className="flex items-center justify-between">
                     <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-cream text-navy transition duration-500 group-hover:rotate-6 group-hover:bg-clay group-hover:text-white">
                       <UspIcon icon={step.icon} className="h-6 w-6" />
@@ -434,7 +409,7 @@ export default async function HomePage() {
               </Reveal>
             ))}
           </div>
-          <Reveal delay={200} className="mt-12 flex flex-wrap gap-3">
+          <Reveal delay={200} className="btn-row mt-10 sm:mt-12">
             <Link href="/request" className="btn btn-light">
               Оставить заявку <ArrowIcon />
             </Link>
@@ -446,8 +421,8 @@ export default async function HomePage() {
       </section>
 
       {/* Configurator teaser */}
-      <section className="mx-auto max-w-7xl px-6 py-20">
-        <div className="grid overflow-hidden rounded-[2rem] bg-cream md:grid-cols-2">
+      <section className="mx-auto max-w-7xl px-5 sm:px-6 py-14 sm:py-20">
+        <div className="grid overflow-hidden rounded-panel bg-cream md:grid-cols-2">
           <Reveal className="relative min-h-72 md:order-2">
             <Image
               src="/images/categories/garderoby.jpg"
@@ -467,8 +442,7 @@ export default async function HomePage() {
             </div>
           </Reveal>
           <Reveal delay={120} className="p-8 sm:p-12">
-            <span className="eyebrow">Онлайн-конфигуратор</span>
-            <h2 className="mt-3 font-heading text-3xl font-bold tracking-tight text-navy sm:text-4xl">
+            <h2 className="font-heading text-3xl font-bold tracking-tight text-navy sm:text-4xl">
               Соберите свой шкаф онлайн
             </h2>
             <p className="mt-4 max-w-lg text-sm text-navy/70 sm:text-base">
@@ -498,10 +472,9 @@ export default async function HomePage() {
       </section>
 
       {/* Gallery slider */}
-      <section className="mx-auto max-w-7xl px-6 pb-20">
+      <section className="mx-auto max-w-7xl px-5 sm:px-6 pb-14 sm:pb-20">
         <Reveal>
           <SectionHeading
-            eyebrow="Вдохновение"
             title="Мебель Molly Home в интерьере"
             text="Подборка интерьеров — идеи для тех, кто выбирает мебель под свой дом."
           />
@@ -513,10 +486,10 @@ export default async function HomePage() {
 
       {/* Reviews */}
       {reviews.length > 0 && (
-        <section className="bg-sage-light/60 py-20">
-          <div className="mx-auto max-w-7xl px-6">
+        <section className="bg-sage-light/60 py-14 sm:py-20">
+          <div className="mx-auto max-w-7xl px-5 sm:px-6">
             <Reveal>
-              <SectionHeading eyebrow="Отзывы" title="Что говорят клиенты" />
+              <SectionHeading title="Что говорят клиенты" />
             </Reveal>
             <Reveal delay={100} className="mt-8">
               <ReviewsGrid items={reviews} />
@@ -525,10 +498,13 @@ export default async function HomePage() {
         </section>
       )}
 
-      {/* Instagram */}
-      <section className="mx-auto max-w-7xl px-6 py-20">
+      {/* Instagram — without the tinted reviews band above it, the gallery's
+          bottom padding already separates the two white sections. */}
+      <section
+        className={`mx-auto max-w-7xl px-5 sm:px-6 ${reviews.length > 0 ? "py-14 sm:py-20" : "pb-14 sm:pb-20"}`}
+      >
         <Reveal className="flex flex-wrap items-end justify-between gap-4">
-          <SectionHeading eyebrow="Instagram" title="Следите за новинками" />
+          <SectionHeading title="Следите за новинками" />
           <a
             href="https://www.instagram.com/molly_home.uz"
             target="_blank"
@@ -562,8 +538,8 @@ export default async function HomePage() {
                     />
                     <span className="absolute inset-0 flex items-center justify-center bg-navy/0 text-white opacity-0 transition duration-300 group-hover:bg-navy/40 group-hover:opacity-100">
                       <svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden>
-                        <rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor" strokeWidth="1.8" />
-                        <circle cx="12" cy="12" r="4" stroke="currentColor" strokeWidth="1.8" />
+                        <rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor" strokeWidth="1.75" />
+                        <circle cx="12" cy="12" r="4" stroke="currentColor" strokeWidth="1.75" />
                         <circle cx="17.5" cy="6.5" r="1" fill="currentColor" />
                       </svg>
                     </span>
@@ -580,8 +556,8 @@ export default async function HomePage() {
       {/* Partner brands */}
       {partnerBrands.length > 0 && (
         <section className="border-t border-navy/10">
-          <Reveal className="mx-auto max-w-7xl px-6 py-12">
-            <p className="text-center text-xs font-semibold uppercase tracking-[0.18em] text-navy/40">
+          <Reveal className="mx-auto max-w-7xl px-5 sm:px-6 py-12">
+            <p className="text-center text-xs font-semibold uppercase tracking-[0.08em] text-navy/70">
               Работаем на фурнитуре мировых брендов
             </p>
             <div className="mt-4">
@@ -594,8 +570,8 @@ export default async function HomePage() {
       <RecentlyViewed title="Продолжить просмотр" className="pb-16" />
 
       {/* Closing CTA */}
-      <section className="px-4 pb-4 sm:px-6">
-        <Reveal className="relative mx-auto max-w-7xl overflow-hidden rounded-[2rem] bg-clay px-8 py-14 text-white sm:px-14">
+      <section className="px-5 pb-14 sm:px-6 sm:pb-20">
+        <Reveal className="relative mx-auto max-w-7xl overflow-hidden rounded-panel bg-clay-deep px-6 py-12 text-white sm:px-14 sm:py-14">
           <div aria-hidden className="absolute -right-20 -top-20 h-72 w-72 rounded-full bg-white/10" />
           <div aria-hidden className="absolute -bottom-28 right-40 h-56 w-56 rounded-full bg-navy/15" />
           <div className="relative flex flex-col items-start justify-between gap-8 md:flex-row md:items-center">
@@ -608,7 +584,7 @@ export default async function HomePage() {
                 помещению. Точный расчёт стоимости — после замера.
               </p>
             </div>
-            <div className="flex flex-wrap gap-3">
+            <div className="btn-row w-full md:w-auto">
               <Link href="/request" className="btn btn-light">
                 Записаться на замер <ArrowIcon />
               </Link>

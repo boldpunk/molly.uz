@@ -6,6 +6,11 @@ import type { NextConfig } from "next";
 // set the VERCEL env var.
 const nextConfig: NextConfig = {
   output: process.env.VERCEL ? undefined : "standalone",
+  // The kitchen PDF reads its Cyrillic font from disk at runtime.
+  outputFileTracingIncludes: {
+    "/kitchen-constructor/pdf": ["./src/lib/kitchen/fonts/*.ttf"],
+    "/admin/kitchen/projects/[id]/pdf": ["./src/lib/kitchen/fonts/*.ttf"],
+  },
   experimental: {
     serverActions: {
       // Admin photo uploads go through server actions and allow up to 8 MB

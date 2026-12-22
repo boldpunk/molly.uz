@@ -26,7 +26,7 @@ const PAGES = [
 function Icon({ d, className = "h-5 w-5" }: { d: string; className?: string }) {
   return (
     <svg viewBox="0 0 24 24" fill="none" aria-hidden className={className}>
-      <path d={d} stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+      <path d={d} stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   );
 }
@@ -123,7 +123,7 @@ export function Header({
         }`}
       >
         <div
-          className={`mx-auto flex max-w-7xl items-center gap-3 px-4 transition-[height] duration-300 md:px-6 ${
+          className={`mx-auto flex max-w-7xl items-center gap-3 px-5 transition-[height] duration-300 md:px-6 ${
             scrolled ? "h-16" : "h-20"
           }`}
         >
@@ -154,7 +154,7 @@ export function Header({
               </Link>
               {menuOpen && (
                 <div className="absolute left-0 top-full z-50 pt-3">
-                  <div className="w-[min(58rem,calc(100vw-3rem))] animate-fade-up rounded-3xl border border-navy/10 bg-white p-5 shadow-2xl shadow-navy/15 [animation-duration:0.35s]">
+                  <div className="w-[min(58rem,calc(100vw-3rem))] animate-fade-up rounded-panel border border-navy/10 bg-white p-5 shadow-2xl shadow-navy/15 [animation-duration:0.35s]">
                     <div className="grid grid-cols-[repeat(5,minmax(0,1fr))_14rem] gap-4">
                       {categories.map((cat) => {
                         const CatIcon = getCategoryIcon(cat.slug);
@@ -185,7 +185,7 @@ export function Header({
                         className="group col-start-6 row-start-1 flex flex-col justify-between rounded-2xl bg-navy p-5 text-white"
                       >
                         <span>
-                          <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-cream/70">
+                          <span className="text-xs font-semibold uppercase tracking-[0.08em] text-cream/70">
                             Онлайн
                           </span>
                           <span className="mt-2 block font-heading text-lg font-bold leading-tight">
@@ -199,7 +199,7 @@ export function Header({
                       </Link>
                     </div>
                     <div className="mt-4 flex items-center justify-between border-t border-navy/10 pt-4 text-sm">
-                      <span className="text-navy/55">Изготавливаем мебель по вашим размерам</span>
+                      <span className="text-navy/65">Изготавливаем мебель по вашим размерам</span>
                       <Link href="/catalog" className="inline-flex items-center gap-1.5 font-semibold text-navy hover:text-clay">
                         Все товары <Icon d={ICONS.arrow} className="h-4 w-4" />
                       </Link>
@@ -257,7 +257,7 @@ export function Header({
             >
               <Icon d={ICONS.bag} />
               {items.length > 0 && (
-                <span className="absolute right-0.5 top-0.5 flex h-4 min-w-4 animate-fade-in items-center justify-center rounded-full bg-clay px-1 text-[10px] font-bold text-white">
+                <span className="absolute right-0.5 top-0.5 flex h-4 min-w-4 animate-fade-in items-center justify-center rounded-full bg-clay px-1 text-xs font-bold text-white">
                   {items.length}
                 </span>
               )}
@@ -287,7 +287,7 @@ export function Header({
               aria-label="Закрыть меню"
               onClick={() => setDrawerOpen(false)}
             />
-            <div className="absolute left-0 top-0 flex h-full w-80 max-w-[88%] animate-drawer flex-col overflow-y-auto rounded-r-3xl bg-white p-6 shadow-xl">
+            <div className="absolute left-0 top-0 flex h-full w-80 max-w-[88%] animate-drawer flex-col overflow-y-auto rounded-r-panel bg-white p-6 shadow-xl">
               <div className="mb-6 flex items-center justify-between">
                 <Logo width={150} src={logoSrc} scale={logoScale} />
                 <button
@@ -300,7 +300,7 @@ export function Header({
                 </button>
               </div>
 
-              <p className="px-1 text-[11px] font-semibold uppercase tracking-[0.16em] text-clay">Каталог</p>
+              <p className="px-1 text-xs font-semibold uppercase tracking-[0.08em] text-clay-deep">Каталог</p>
               <nav className="mt-3 grid grid-cols-2 gap-2.5">
                 {categories.map((cat) => {
                   const image = categoryImage(cat);

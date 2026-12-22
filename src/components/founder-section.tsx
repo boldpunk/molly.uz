@@ -15,8 +15,8 @@ function initials(name: string): string {
 /** The person behind the brand — a portrait beside their story. */
 export function FounderSection({ founder }: { founder: Founder }) {
   return (
-    <section className="mx-auto max-w-7xl px-4 sm:px-6">
-      <div className="relative isolate grid overflow-hidden rounded-[2rem] bg-navy text-white lg:grid-cols-[0.85fr_1.15fr]">
+    <section className="mx-auto max-w-7xl px-5 sm:px-6">
+      <div className="relative isolate grid overflow-hidden rounded-panel bg-navy text-white lg:grid-cols-[0.85fr_1.15fr]">
         <div aria-hidden className="absolute -right-24 -top-24 -z-10 h-80 w-80 rounded-full bg-clay/25 blur-3xl" />
 
         {/* A portrait gets a tall frame; the initials alone get a short band on phones. */}
@@ -44,8 +44,7 @@ export function FounderSection({ founder }: { founder: Founder }) {
         </div>
 
         <div className="flex flex-col justify-center p-7 sm:p-10 lg:p-14">
-          <span className="eyebrow text-cream">{founder.role || "Основатель"}</span>
-          <h2 className="mt-4 font-heading text-3xl font-bold tracking-tight sm:text-5xl">{founder.name}</h2>
+          <h2 className="font-heading text-3xl font-bold tracking-tight sm:text-5xl">{founder.name}</h2>
           <div className="mt-6 h-px w-16 bg-clay" />
           <p className="mt-6 max-w-xl whitespace-pre-line text-base leading-relaxed text-white/75 sm:text-lg">
             {founder.text}

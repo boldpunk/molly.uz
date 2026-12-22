@@ -38,15 +38,15 @@ export default async function AdminUsersPage({
         </p>
       )}
 
-      <div className="mt-6 overflow-hidden rounded-[1.5rem] border border-navy/[0.07] bg-white">
+      <div className="mt-6 overflow-hidden rounded-panel border border-navy/[0.07] bg-white">
         {users.length === 0 ? (
           <div className="flex flex-col items-center gap-2 py-16 text-center">
             <UsersIcon className="h-8 w-8 text-navy/20" />
-            <p className="text-sm text-navy/40">Пользователей пока нет.</p>
+            <p className="text-sm text-navy/65">Пользователей пока нет.</p>
           </div>
         ) : (
           <table className="w-full text-sm">
-            <thead className="border-b border-navy/10 bg-navy/[0.02] text-left text-xs uppercase tracking-wide text-navy/50">
+            <thead className="border-b border-navy/10 bg-navy/[0.02] text-left text-xs uppercase tracking-wide text-navy/65">
               <tr>
                 <th className="px-5 py-3 font-medium">Имя</th>
                 <th className="px-5 py-3 font-medium">Email</th>
@@ -64,22 +64,22 @@ export default async function AdminUsersPage({
                     <div className="flex items-center gap-2">
                       <span className="font-medium text-navy">{u.name}</span>
                       {current?.id === u.id && (
-                        <span className="rounded-full bg-accent/15 px-2 py-0.5 text-[11px] font-medium text-accent-dark">
+                        <span className="rounded-full bg-accent/15 px-2 py-0.5 text-xs font-medium text-accent-dark">
                           это вы
                         </span>
                       )}
                     </div>
                   </td>
-                  <td className="px-5 py-3.5 font-mono text-xs text-navy/50">
+                  <td className="px-5 py-3.5 font-mono text-xs text-navy/65">
                     {u.email}
                   </td>
-                  <td className="px-5 py-3.5 text-navy/60">
+                  <td className="px-5 py-3.5 text-navy/65">
                     {ADMIN_ROLE_LABELS[u.role] ?? u.role}
                   </td>
                   <td className="px-5 py-3.5 text-right">
                     <Link
                       href={`/admin/users/${u.id}`}
-                      className="inline-flex items-center gap-1 text-xs font-medium text-navy/50 transition hover:text-navy"
+                      className="inline-flex items-center gap-1 text-xs font-medium text-navy/65 transition hover:text-navy"
                     >
                       Редактировать
                       <ArrowRightIcon className="h-3 w-3" />

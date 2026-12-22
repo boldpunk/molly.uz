@@ -25,10 +25,10 @@ export default async function SearchPage({
     <>
     <PageHero title="Поиск" text="Найдите модель по названию, коллекции или типу мебели.">
       <form action="/search" method="GET" className="max-w-xl">
-        <label className="flex items-center gap-3 rounded-full border border-navy/15 bg-white py-2 pl-5 pr-2 shadow-lg shadow-navy/5 transition focus-within:border-navy/40">
+        <label className="flex items-center gap-3 rounded-full border border-navy/15 bg-white py-2 pl-5 pr-2 shadow-lg shadow-navy/5 transition focus-within:border-navy/40 focus-within:ring-2 focus-within:ring-clay/30">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" className="shrink-0 text-navy/40">
-            <circle cx="11" cy="11" r="7" stroke="currentColor" strokeWidth="2" />
-            <path d="M21 21l-4-4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+            <circle cx="11" cy="11" r="7" stroke="currentColor" strokeWidth="1.75" />
+            <path d="M21 21l-4-4" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" />
           </svg>
           <input
             type="search"
@@ -36,7 +36,7 @@ export default async function SearchPage({
             defaultValue={query}
             autoFocus
             placeholder="Название модели, коллекция, тип мебели…"
-            className="w-full bg-transparent py-2 text-base text-navy outline-none placeholder:text-navy/40"
+            className="w-full bg-transparent py-2 text-base text-navy outline-none placeholder:text-navy/60"
           />
           <button type="submit" className="btn btn-primary shrink-0 px-5 py-2.5">
             Найти
@@ -44,10 +44,10 @@ export default async function SearchPage({
         </label>
       </form>
     </PageHero>
-    <div className="mx-auto max-w-7xl px-6 pb-16 pt-8">
+    <div className="mx-auto max-w-7xl px-5 sm:px-6 pb-16 pt-8">
 
       {query && (
-        <p className="text-sm text-navy/50">
+        <p className="text-sm text-navy/65">
           {results.length === 0
             ? `Ничего не найдено по запросу «${query}»`
             : `${results.length} ${resultsWord(results.length)} по запросу «${query}»`}
@@ -66,7 +66,7 @@ export default async function SearchPage({
 
       {results.length === 0 && (
         <div className="mt-4">
-          <p className="text-sm text-navy/55">
+          <p className="text-sm text-navy/65">
             {query ? "Попробуйте другой запрос или загляните в разделы каталога:" : "Или выберите раздел каталога:"}
           </p>
           <div className="mt-4 flex flex-wrap gap-2">

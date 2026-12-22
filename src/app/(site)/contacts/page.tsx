@@ -92,8 +92,8 @@ export default async function ContactsPage() {
 
   return (
     <>
-      <PageHero eyebrow="На связи" title={heading} text={subtitle}>
-        <div className="flex flex-wrap gap-3">
+      <PageHero title={heading} text={subtitle}>
+        <div className="btn-row">
           <a href={telHref} className="btn btn-primary">
             Позвонить
           </a>
@@ -103,7 +103,7 @@ export default async function ContactsPage() {
         </div>
       </PageHero>
 
-      <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6">
+      <section className="mx-auto max-w-7xl px-5 py-12 sm:px-6">
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {cards.map((c) => (
             <a
@@ -111,26 +111,26 @@ export default async function ContactsPage() {
               href={c.href}
               target={c.external ? "_blank" : undefined}
               rel={c.external ? "noreferrer" : undefined}
-              className="group flex flex-col gap-4 rounded-3xl border border-navy/10 bg-white p-6 transition duration-300 hover:-translate-y-1 hover:border-transparent hover:shadow-2xl hover:shadow-navy/10"
+              className="group flex flex-col gap-4 rounded-panel border border-navy/10 bg-white p-6 transition duration-300 hover:-translate-y-1 hover:border-transparent hover:shadow-2xl hover:shadow-navy/10"
             >
               <span className={`flex h-12 w-12 items-center justify-center rounded-2xl transition duration-300 group-hover:scale-110 ${c.tone}`}>
                 <svg viewBox="0 0 24 24" fill="none" className="h-5 w-5" aria-hidden>
-                  <path d={c.icon} stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+                  <path d={c.icon} stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" />
                 </svg>
               </span>
               <span>
-                <span className="block text-xs font-semibold uppercase tracking-[0.14em] text-navy/40">{c.label}</span>
+                <span className="block text-xs font-semibold uppercase tracking-[0.08em] text-navy/70">{c.label}</span>
                 <span className="mt-1 block break-words font-heading text-lg font-bold text-navy">{c.value}</span>
-                {c.note && <span className="mt-1 block text-xs text-navy/55">{c.note}</span>}
+                {c.note && <span className="mt-1 block text-xs text-navy/65">{c.note}</span>}
               </span>
             </a>
           ))}
         </div>
 
         <div className="mt-6 grid gap-4 lg:grid-cols-[1fr_2fr]">
-          <div className="flex flex-col justify-between gap-6 rounded-3xl bg-navy p-7 text-white">
+          <div className="flex flex-col justify-between gap-6 rounded-panel bg-navy p-7 text-white">
             <div>
-              <span className="text-xs font-semibold uppercase tracking-[0.16em] text-cream/60">Адрес</span>
+              <span className="text-xs font-semibold uppercase tracking-[0.08em] text-cream/60">Адрес</span>
               <p className="mt-3 font-heading text-xl font-bold leading-snug">{contact.address}</p>
               {contact.addressNote && <p className="mt-2 text-sm text-white/60">{contact.addressNote}</p>}
             </div>
@@ -143,7 +143,7 @@ export default async function ContactsPage() {
               Построить маршрут
             </a>
           </div>
-          <div className="overflow-hidden rounded-3xl border border-navy/10">
+          <div className="overflow-hidden rounded-panel border border-navy/10">
             <MapEmbed title="Molly Home на карте" src={mapSrc(contact.mapLat, contact.mapLng)} />
           </div>
         </div>

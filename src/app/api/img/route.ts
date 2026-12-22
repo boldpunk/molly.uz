@@ -3,6 +3,7 @@ import { createHash } from "node:crypto";
 import { mkdir, readFile, stat, writeFile } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
+import { FRAME_RATIOS, fitStudioShot } from "@/lib/studio-fit";
 import sharp from "sharp";
 
 // Resizes storefront photos to the width the browser asked for and serves
@@ -74,6 +75,11 @@ export async function GET(req: NextRequest) {
     return new NextResponse("Bad image request", { status: 400 });
   }
 
+  const fit = req.nextUrl.searchParams.get("fit");
+  if (fit !== null && !FRAME_RATIOS.has(fit)) {
+    return new NextResponse("Bad image request", { status: 400 });
+  }
+
   // Uploaded and blob files carry a content hash in their name, so they never
   // change; bundled /images files can be replaced by a deploy.
   const immutable = src.startsWith("/uploads/") || !src.startsWith("/");
@@ -85,7 +91,7 @@ export async function GET(req: NextRequest) {
   };
 
   const version = await sourceVersion(src);
-  const key = createHash("sha1").update(`${src}|${version}|${width}|${quality}`).digest("hex");
+  const key = createHash("sha1").update(`${src}|${version}|${width}|${quality}${fit ? `|fit${fit}` : ""}`).digest("hex");
   const cacheFile = path.join(CACHE_DIR, `${key}.webp`);
   const hit = await readFile(cacheFile).catch(() => null);
   if (hit) return new NextResponse(new Uint8Array(hit), { headers });
@@ -95,11 +101,10 @@ export async function GET(req: NextRequest) {
 
   let output: Buffer;
   try {
-    output = await sharp(source)
-      .rotate()
-      .resize({ width, withoutEnlargement: true })
-      .webp({ quality })
-      .toBuffer();
+    const image =
+      (fit && (await fitStudioShot(source, width, Number(fit)))) ||
+      sharp(source).rotate().resize({ width, withoutEnlargement: true });
+    output = await image.webp({ quality }).toBuffer();
   } catch {
     return new NextResponse("Unsupported image", { status: 415 });
   }

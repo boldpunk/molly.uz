@@ -46,7 +46,6 @@ export default async function AboutPage() {
   return (
     <>
       <PageHero
-        eyebrow="Molly Home"
         title={page?.title ?? "О бренде"}
         text={intro?.type === "paragraph" ? intro.text : undefined}
         image={imageBlock?.type === "image" && imageBlock.url ? imageBlock.url : "/images/about.jpg"}
@@ -55,7 +54,7 @@ export default async function AboutPage() {
       <div className="mt-10">
         <FounderSection founder={founder} />
       </div>
-      <article className="mx-auto max-w-4xl px-6 py-16">
+      <article className="mx-auto max-w-4xl px-5 sm:px-6 py-16">
         <PageBlocks blocks={rest} />
       </article>
     </>

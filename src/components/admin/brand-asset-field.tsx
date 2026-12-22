@@ -66,16 +66,16 @@ export function BrandAssetField({
       <div className="mb-1 flex flex-wrap items-baseline justify-between gap-2">
         <h3 className="text-sm font-semibold text-navy">{label}</h3>
         {usingFallback ? (
-          <span className="text-[11px] font-medium text-navy/35">
+          <span className="text-xs font-medium text-navy/65">
             Логотип из брендбука
           </span>
         ) : (
-          <span className="text-[11px] font-medium text-emerald-600">
+          <span className="text-xs font-medium text-emerald-600">
             Свой файл
           </span>
         )}
       </div>
-      <p className="mb-4 text-xs text-navy/50">{hint}</p>
+      <p className="mb-4 text-xs text-navy/65">{hint}</p>
 
       <div
         className={`mb-4 flex min-h-[110px] items-center justify-center rounded-lg p-5 ${
@@ -106,7 +106,7 @@ export function BrandAssetField({
               persist("");
             }}
             disabled={pending}
-            className="text-xs font-medium text-navy/45 transition hover:text-red-600 disabled:opacity-50"
+            className="text-xs font-medium text-navy/65 transition hover:text-red-600 disabled:opacity-50"
           >
             Вернуть логотип из брендбука
           </button>

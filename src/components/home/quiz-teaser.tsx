@@ -1,12 +1,13 @@
 import Link from "next/link";
+import { ArrowRight } from "@/components/icons/ui";
 import { ROOMS } from "@/lib/quiz";
 import { getCategoryIcon } from "@/components/icons/categories";
 import { Reveal } from "@/components/reveal";
 
 export function QuizTeaser() {
   return (
-    <section className="mx-auto max-w-7xl px-4 pb-20 sm:px-6">
-      <Reveal className="relative isolate overflow-hidden rounded-[2rem] bg-navy px-6 py-10 text-white sm:px-12 sm:py-12">
+    <section className="mx-auto max-w-7xl px-5 pb-14 sm:pb-20 sm:px-6">
+      <Reveal className="relative isolate overflow-hidden rounded-panel bg-navy px-6 py-10 text-white sm:px-12 sm:py-12">
         {/* A strip of measuring tape along the top edge */}
         <div
           aria-hidden
@@ -20,15 +21,14 @@ export function QuizTeaser() {
         <div aria-hidden className="absolute -right-16 -top-20 -z-10 h-72 w-72 rounded-full bg-clay/30 blur-3xl" />
         <div className="grid items-center gap-8 lg:grid-cols-[0.9fr_1.1fr]">
           <div>
-            <span className="eyebrow text-cream">Подбор за минуту</span>
-            <h2 className="mt-3 font-heading text-3xl font-bold tracking-tight sm:text-4xl">
+            <h2 className="font-heading text-3xl font-bold tracking-tight sm:text-4xl">
               Не знаете, с чего начать?
             </h2>
             <p className="mt-3 max-w-md text-white/65">
               Четыре вопроса — и у вас подборка моделей под ваш интерьер. Начните с комнаты:
             </p>
           </div>
-          <div className="grid grid-cols-2 gap-3">
+          <div className="grid gap-3 sm:grid-cols-2">
             {ROOMS.map((r) => {
               const Icon = getCategoryIcon(r.categories[0]);
               return (
@@ -41,10 +41,10 @@ export function QuizTeaser() {
                     <Icon className="h-6 w-6" />
                   </span>
                   <span className="min-w-0 flex-1">
-                    <span className="block truncate font-semibold">{r.label}</span>
-                    <span className="block truncate text-xs text-white/50 transition group-hover:text-navy/55">{r.note}</span>
+                    <span className="block font-semibold leading-tight">{r.label}</span>
+                    <span className="mt-0.5 block text-xs leading-snug text-white/65 transition group-hover:text-navy/65">{r.note}</span>
                   </span>
-                  <span aria-hidden className="transition group-hover:translate-x-1">→</span>
+                  <ArrowRight className="h-5 w-5 transition group-hover:translate-x-1" />
                 </Link>
               );
             })}

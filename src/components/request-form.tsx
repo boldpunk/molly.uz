@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { Check } from "@/components/icons/ui";
 import { useState } from "react";
 import { formatSum } from "@/lib/format";
 import { useRequestList } from "@/lib/request-list-context";
@@ -67,17 +68,17 @@ export function RequestForm({
 
   if (status === "submitted") {
     return (
-      <div className="mx-auto max-w-xl px-6 py-20 text-center">
+      <div className="mx-auto max-w-xl px-5 sm:px-6 py-20 text-center">
         <span className="mx-auto flex h-20 w-20 animate-fade-up items-center justify-center rounded-full bg-sage-light text-sage">
           <svg viewBox="0 0 24 24" fill="none" className="h-10 w-10" aria-hidden>
-            <path d="M5 12.5l4.5 4.5L19 7.5" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
+            <path d="M5 12.5l4.5 4.5L19 7.5" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" />
           </svg>
         </span>
         <h1 className="mt-6 font-heading text-3xl font-bold tracking-tight text-navy">
           Заявка отправлена
         </h1>
         {orderNumber && (
-          <p className="mt-2 text-sm font-medium text-navy/50">
+          <p className="mt-2 text-sm font-medium text-navy/65">
             Номер заявки: <span className="text-navy">{orderNumber}</span>
           </p>
         )}
@@ -108,18 +109,17 @@ export function RequestForm({
   return (
     <>
     <PageHero
-      eyebrow="Замер"
       title="Заявка на замер"
       text="Оставьте контакты — менеджер перезвонит, согласует удобное время замера и рассчитает точную цену. Модели из каталога можно добавить к заявке, но это не обязательно."
     />
-    <div className="mx-auto grid max-w-7xl gap-8 px-4 py-12 sm:px-6 lg:grid-cols-[1.5fr_1fr]">
+    <div className="mx-auto grid max-w-7xl gap-8 px-5 py-12 sm:px-6 lg:grid-cols-[1.5fr_1fr]">
     <div>
 
       <form onSubmit={handleSubmit} className="flex flex-col gap-6">
           {items.length === 0 ? (
-            <div className="rounded-3xl border border-navy/10 bg-cream-light/60 p-6">
+            <div className="rounded-panel border border-navy/10 bg-cream-light/60 p-6">
               <h2 className="font-heading text-lg font-bold text-navy">Что нужно замерить?</h2>
-              <p className="mt-1 text-sm text-navy/55">Можно выбрать несколько — или пропустить и рассказать менеджеру по телефону.</p>
+              <p className="mt-1 text-sm text-navy/65">Можно выбрать несколько — или пропустить и рассказать менеджеру по телефону.</p>
               <div className="mt-4 flex flex-wrap gap-2">
                 {ROOM_CHOICES.map((room) => {
                   const on = rooms.includes(room);
@@ -133,13 +133,13 @@ export function RequestForm({
                         on ? "bg-navy text-white shadow-md shadow-navy/20" : "bg-white text-navy ring-1 ring-navy/15 hover:ring-navy/40"
                       }`}
                     >
-                      {on ? "✓ " : ""}
+                      {on && <Check className="mr-1 h-[1.1em] w-[1.1em]" />}
                       {room}
                     </button>
                   );
                 })}
               </div>
-              <p className="mt-4 text-xs text-navy/50">
+              <p className="mt-4 text-xs text-navy/65">
                 Уже присмотрели модель?{" "}
                 <Link href="/catalog" className="font-semibold text-navy underline-offset-4 hover:underline">
                   Добавьте её из каталога
@@ -165,7 +165,7 @@ export function RequestForm({
                   >
                     {item.productName}
                   </Link>
-                  <p className="mt-1 text-xs text-navy/60">
+                  <p className="mt-1 text-xs text-navy/70">
                     {[
                       item.hardwareLabel,
                       item.colourLabel,
@@ -183,7 +183,7 @@ export function RequestForm({
                 <button
                   type="button"
                   onClick={() => removeItem(i)}
-                  className="text-xs font-medium text-navy/50 hover:text-navy"
+                  className="text-xs font-medium text-navy/65 hover:text-navy"
                 >
                   Удалить
                 </button>
@@ -192,7 +192,7 @@ export function RequestForm({
           </ul>
           )}
 
-          <div className="flex flex-col gap-5 rounded-3xl border border-navy/10 bg-white p-6 shadow-xl shadow-navy/[0.04]">
+          <div className="flex flex-col gap-5 rounded-panel border border-navy/10 bg-white p-6 shadow-xl shadow-navy/[0.04]">
             <h2 className="font-heading text-lg font-bold text-navy">Ваши контакты</h2>
             <div>
               <label className="text-sm font-medium text-navy">Имя</label>
@@ -268,7 +268,7 @@ export function RequestForm({
           >
             {status === "submitting" ? "Отправляем…" : "Отправить заявку"}
           </button>
-          <p className="-mt-4 text-xs text-navy/40">
+          <p className="-mt-4 text-xs text-navy/70">
             Отправляя заявку, вы соглашаетесь с{" "}
             <Link href="/privacy" className="underline hover:text-navy">
               политикой конфиденциальности
@@ -279,7 +279,7 @@ export function RequestForm({
     </div>
 
     <aside className="flex flex-col gap-4 lg:sticky lg:top-24 lg:self-start">
-      <div className="rounded-3xl bg-navy p-7 text-white">
+      <div className="rounded-panel bg-navy p-7 text-white">
         <h2 className="font-heading text-lg font-bold">Что будет дальше</h2>
         <ol className="mt-5 flex flex-col gap-5">
           {[
@@ -303,11 +303,11 @@ export function RequestForm({
         href="https://t.me/mollyhomeuzbot"
         target="_blank"
         rel="noreferrer"
-        className="group flex items-center justify-between gap-4 rounded-3xl border border-navy/10 bg-white p-6 transition hover:shadow-xl hover:shadow-navy/10"
+        className="group flex items-center justify-between gap-4 rounded-panel border border-navy/10 bg-white p-6 transition hover:shadow-xl hover:shadow-navy/10"
       >
         <span>
           <span className="block text-sm font-semibold text-navy">Есть вопрос?</span>
-          <span className="mt-0.5 block text-sm text-navy/60">Напишите менеджеру в Telegram</span>
+          <span className="mt-0.5 block text-sm text-navy/70">Напишите менеджеру в Telegram</span>
         </span>
         <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#2aabee] text-white transition group-hover:scale-110">
           <svg viewBox="0 0 24 24" className="h-5 w-5" aria-hidden>

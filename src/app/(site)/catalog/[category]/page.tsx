@@ -4,6 +4,8 @@ import { CatalogView } from "@/components/catalog-view";
 import { productMetadata } from "@/lib/seo";
 import { categoryImage } from "@/lib/category-images";
 import { SITE_URL } from "@/lib/site";
+import { KitchenConstructorEntry } from "@/components/kitchen/entry";
+import { isKcEnabled } from "@/lib/kitchen/repo";
 
 export async function generateMetadata({
   params,
@@ -33,7 +35,10 @@ export default async function CatalogPage({
   ]);
   if (!category) notFound();
 
-  const products = await getProductsByCategory(category.id, category.slug);
+  const [products, kcEnabled] = await Promise.all([
+    getProductsByCategory(category.id, category.slug),
+    category.slug === "kuhonnaya-mebel" ? isKcEnabled() : false,
+  ]);
 
   const breadcrumbJsonLd = {
     "@context": "https://schema.org",
@@ -56,7 +61,7 @@ export default async function CatalogPage({
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
       />
-      <CatalogView category={category} categories={categories} products={products} />
+      <CatalogView category={category} categories={categories} products={products} promo={kcEnabled ? <KitchenConstructorEntry /> : undefined} />
     </>
   );
 }

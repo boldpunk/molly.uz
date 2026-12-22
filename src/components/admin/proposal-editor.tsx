@@ -52,7 +52,7 @@ interface DraftItem {
 
 const inputClass =
   "w-full rounded-lg border border-navy/10 bg-white px-3 py-2 text-sm text-navy outline-none transition placeholder:text-navy/30 focus:border-navy/30";
-const labelClass = "mb-1.5 block text-xs font-medium text-navy/60";
+const labelClass = "mb-1.5 block text-xs font-medium text-navy/65";
 
 function Field({
   label,
@@ -183,7 +183,7 @@ export function ProposalEditor({
             <input
               value={proposal.number}
               readOnly
-              className={`${inputClass} bg-navy/[0.03] font-mono text-navy/60`}
+              className={`${inputClass} bg-navy/[0.03] font-mono text-navy/65`}
             />
           </Field>
           <Field label="Дата">
@@ -285,7 +285,7 @@ export function ProposalEditor({
                 className={`flex items-center gap-2 rounded-full border px-3 py-1.5 text-xs font-medium transition ${
                   active
                     ? "border-navy bg-navy/5 text-navy"
-                    : "border-navy/10 text-navy/60 hover:bg-navy/5"
+                    : "border-navy/10 text-navy/65 hover:bg-navy/5"
                 }`}
               >
                 <span
@@ -296,7 +296,7 @@ export function ProposalEditor({
               </button>
             );
           })}
-          <label className="flex items-center gap-2 rounded-full border border-navy/10 px-3 py-1.5 text-xs font-medium text-navy/60">
+          <label className="flex items-center gap-2 rounded-full border border-navy/10 px-3 py-1.5 text-xs font-medium text-navy/65">
             Свой цвет
             <input
               type="color"
@@ -304,7 +304,7 @@ export function ProposalEditor({
               onChange={(e) => setThemeColor(e.target.value.toUpperCase())}
               className="h-5 w-8 cursor-pointer rounded border-0 bg-transparent p-0"
             />
-            <span className="font-mono text-[11px] text-navy/40">
+            <span className="font-mono text-xs text-navy/65">
               {normalizeHex(themeColor)}
             </span>
           </label>
@@ -395,7 +395,7 @@ export function ProposalEditor({
         description="Бренды берутся из справочника на странице «О нас» и главной"
       >
         {brandDirectory.length === 0 ? (
-          <p className="text-xs text-navy/40">
+          <p className="text-xs text-navy/65">
             Справочник брендов пуст — добавьте блок «Бренды» в разделе
             «Страницы».
           </p>
@@ -411,7 +411,7 @@ export function ProposalEditor({
                   className={`flex items-center gap-2 rounded-lg border px-3 py-2 text-xs font-medium transition ${
                     active
                       ? "border-navy bg-navy/5 text-navy"
-                      : "border-navy/10 text-navy/50 hover:bg-navy/5"
+                      : "border-navy/10 text-navy/65 hover:bg-navy/5"
                   }`}
                 >
                   {brand.logoUrl ? (
@@ -440,7 +440,7 @@ export function ProposalEditor({
               className="rounded-xl border border-navy/10 bg-navy/[0.015] p-4"
             >
               <div className="mb-3 flex items-center justify-between gap-2">
-                <span className="text-xs font-semibold text-navy/40">
+                <span className="text-xs font-semibold text-navy/65">
                   Позиция {index + 1}
                 </span>
                 <div className="flex items-center gap-1">
@@ -449,7 +449,7 @@ export function ProposalEditor({
                     onClick={() => moveItem(index, -1)}
                     disabled={index === 0}
                     aria-label="Выше"
-                    className="rounded-md px-2 py-1 text-navy/40 transition hover:bg-navy/5 hover:text-navy disabled:opacity-25"
+                    className="rounded-md px-2 py-1 text-navy/65 transition hover:bg-navy/5 hover:text-navy disabled:opacity-25"
                   >
                     ↑
                   </button>
@@ -458,7 +458,7 @@ export function ProposalEditor({
                     onClick={() => moveItem(index, 1)}
                     disabled={index === items.length - 1}
                     aria-label="Ниже"
-                    className="rounded-md px-2 py-1 text-navy/40 transition hover:bg-navy/5 hover:text-navy disabled:opacity-25"
+                    className="rounded-md px-2 py-1 text-navy/65 transition hover:bg-navy/5 hover:text-navy disabled:opacity-25"
                   >
                     ↓
                   </button>
@@ -468,7 +468,7 @@ export function ProposalEditor({
                       setItems((prev) => prev.filter((_, i) => i !== index))
                     }
                     aria-label="Удалить позицию"
-                    className="rounded-md p-1.5 text-navy/40 transition hover:bg-red-50 hover:text-red-600"
+                    className="rounded-md p-1.5 text-navy/65 transition hover:bg-red-50 hover:text-red-600"
                   >
                     <TrashIcon className="h-4 w-4" />
                   </button>
@@ -555,7 +555,7 @@ export function ProposalEditor({
                     </Field>
                   </div>
                   <div className="flex items-center justify-end gap-2 border-t border-navy/10 pt-3">
-                    <span className="text-xs text-navy/40">Сумма позиции</span>
+                    <span className="text-xs text-navy/65">Сумма позиции</span>
                     <span className="text-sm font-semibold text-navy">
                       {formatMoney(lineTotals[index] ?? 0, currency)}
                     </span>
@@ -575,7 +575,7 @@ export function ProposalEditor({
             + Добавить изделие
           </button>
           <div className="flex items-baseline gap-3">
-            <span className="text-xs font-medium uppercase tracking-wide text-navy/40">
+            <span className="text-xs font-medium uppercase tracking-wide text-navy/65">
               Общая сумма
             </span>
             <span className="font-heading text-xl font-bold text-navy">
@@ -596,7 +596,7 @@ export function ProposalEditor({
                 key={template.id}
                 type="button"
                 onClick={() => setFinalText(template.text)}
-                className="rounded-full border border-navy/10 px-3 py-1.5 text-xs font-medium text-navy/60 transition hover:bg-navy/5 hover:text-navy"
+                className="rounded-full border border-navy/10 px-3 py-1.5 text-xs font-medium text-navy/65 transition hover:bg-navy/5 hover:text-navy"
               >
                 {template.name}
               </button>
@@ -613,11 +613,11 @@ export function ProposalEditor({
             className={`${inputClass} resize-y`}
           />
         </Field>
-        <p className="text-xs text-navy/40">
+        <p className="text-xs text-navy/65">
           Место для подписи добавляется в документ автоматически.{" "}
           <Link
             href="/admin/proposals/templates"
-            className="font-medium text-navy/60 underline hover:text-navy"
+            className="font-medium text-navy/65 underline hover:text-navy"
           >
             Управлять библиотекой текстов
           </Link>
@@ -625,7 +625,7 @@ export function ProposalEditor({
       </FormSection>
 
       <div className="sticky bottom-0 z-10 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-navy/10 bg-white/95 p-4 shadow-lg backdrop-blur">
-        <div className="text-sm text-navy/50">
+        <div className="text-sm text-navy/65">
           {saved && !pending ? (
             <span className="font-medium text-emerald-600">Сохранено</span>
           ) : (

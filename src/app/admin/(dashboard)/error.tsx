@@ -19,7 +19,7 @@ export default function AdminError({
       <h1 className="font-heading text-xl font-bold text-navy">
         Раздел не загрузился
       </h1>
-      <p className="mx-auto mt-3 max-w-md text-sm leading-relaxed text-navy/60">
+      <p className="mx-auto mt-3 max-w-md text-sm leading-relaxed text-navy/65">
         Не удалось получить данные. Обычно помогает повторная попытка — данные
         при этом не теряются.
       </p>
@@ -39,7 +39,7 @@ export default function AdminError({
         </Link>
       </div>
       {error.digest && (
-        <p className="mt-7 font-mono text-[11px] text-navy/30">
+        <p className="mt-7 font-mono text-xs text-navy/65">
           Код ошибки: {error.digest}
         </p>
       )}

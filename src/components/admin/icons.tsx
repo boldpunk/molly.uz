@@ -69,7 +69,7 @@ export function LogoutIcon({ className = base }: IconProps) {
 export function PlusIcon({ className = "h-4 w-4" }: IconProps) {
   return (
     <svg viewBox="0 0 24 24" fill="none" className={className}>
-      <path d="M12 5v14M5 12h14" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+      <path d="M12 5v14M5 12h14" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" />
     </svg>
   );
 }
@@ -117,7 +117,7 @@ export function InboxIcon({ className = "h-8 w-8" }: IconProps) {
       <path
         d="M4 12h4l2 3h4l2-3h4M4 12l1.5-6.5A2 2 0 0 1 7.44 4h9.12a2 2 0 0 1 1.94 1.5L20 12M4 12v6a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-6"
         stroke="currentColor"
-        strokeWidth="1.6"
+        strokeWidth="1.75"
         strokeLinecap="round"
         strokeLinejoin="round"
       />
@@ -167,7 +167,7 @@ export function EmployeesIcon({ className = base }: IconProps) {
       <path
         d="m9.3 8.2 1.9 1.9 3.5-3.6"
         stroke="currentColor"
-        strokeWidth="1.6"
+        strokeWidth="1.75"
         strokeLinecap="round"
         strokeLinejoin="round"
       />
@@ -192,10 +192,10 @@ export function SparkIcon({ className = "h-8 w-8" }: IconProps) {
       <path
         d="M12 3v4M12 17v4M4 12H2m20 0h-2M6.3 6.3 5 5m14 14-1.3-1.3M17.7 6.3 19 5M5 19l1.3-1.3"
         stroke="currentColor"
-        strokeWidth="1.6"
+        strokeWidth="1.75"
         strokeLinecap="round"
       />
-      <circle cx="12" cy="12" r="4" stroke="currentColor" strokeWidth="1.6" />
+      <circle cx="12" cy="12" r="4" stroke="currentColor" strokeWidth="1.75" />
     </svg>
   );
 }
@@ -212,13 +212,13 @@ export function ProposalsIcon({ className = base }: IconProps) {
       <path
         d="M14 3.6V8.5h4.9"
         stroke="currentColor"
-        strokeWidth="1.6"
+        strokeWidth="1.75"
         strokeLinejoin="round"
       />
       <path
         d="M9.2 12.6h6.1M9.2 16h3.8"
         stroke="currentColor"
-        strokeWidth="1.6"
+        strokeWidth="1.75"
         strokeLinecap="round"
       />
     </svg>
@@ -232,7 +232,7 @@ export function BrandIcon({ className = base }: IconProps) {
       <path
         d="M8.4 15.2V9.9l3.6 3.1 3.6-3.1v5.3"
         stroke="currentColor"
-        strokeWidth="1.7"
+        strokeWidth="1.75"
         strokeLinecap="round"
         strokeLinejoin="round"
       />
@@ -253,7 +253,28 @@ export function CustomersIcon({ className = base }: IconProps) {
 export function ExternalIcon({ className = "h-4 w-4" }: IconProps) {
   return (
     <svg viewBox="0 0 24 24" fill="none" className={className}>
-      <path d="M7 17 17 7M9 7h8v8" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M7 17 17 7M9 7h8v8" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   );
 }
+
+function Outline({ d, className = base }: IconProps & { d: string }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" className={className}>
+      <path d={d} stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
+export const TalksIcon = (p: IconProps) => (
+  <Outline d="M4 5h12v8H9l-3.5 3v-3H4V5Zm12 4h4v8h-1.5v3L15 17h-4v-1" {...p} />
+);
+export const FactoryIcon = (p: IconProps) => (
+  <Outline d="M3 20V10l6 4v-4l6 4V4h5v16H3Zm5-3h.01M12 17h.01M16 17h.01" {...p} />
+);
+export const MoneyIcon = (p: IconProps) => (
+  <Outline d="M3 6h18v12H3V6Zm9 9a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM6.5 9.5h.01M17.5 14.5h.01" {...p} />
+);
+export const KitchenIcon = (p: IconProps) => (
+  <Outline d="M3 4h18v5H3V4Zm9 0v5M3 13h18v7H3v-7Zm6 0v7m6-7v7M6 6.5h.01M18 6.5h.01" {...p} />
+);

@@ -38,7 +38,7 @@ export default async function AdminEmployeesPage() {
                 >
                   <div className="min-w-[10rem] flex-1">
                     <p className="text-sm font-medium text-navy">{a.name}</p>
-                    <p className="font-mono text-xs text-navy/50">
+                    <p className="font-mono text-xs text-navy/65">
                       Telegram ID: {a.telegramId}
                     </p>
                   </div>
@@ -53,7 +53,7 @@ export default async function AdminEmployeesPage() {
                   <form action={rejectEmployeeApplication.bind(null, a.id)}>
                     <button
                       type="submit"
-                      className="rounded-full border border-navy/15 px-4 py-1.5 text-xs font-medium text-navy/60 hover:bg-navy/5"
+                      className="rounded-full border border-navy/15 px-4 py-1.5 text-xs font-medium text-navy/65 hover:bg-navy/5"
                     >
                       Отклонить
                     </button>
@@ -70,7 +70,7 @@ export default async function AdminEmployeesPage() {
         >
           <div className="flex flex-col gap-2">
             {employees.length === 0 && (
-              <p className="text-sm text-navy/40">Пока никого нет.</p>
+              <p className="text-sm text-navy/65">Пока никого нет.</p>
             )}
             {employees.map((e) => (
               <div
@@ -79,14 +79,14 @@ export default async function AdminEmployeesPage() {
               >
                 <div className="min-w-[10rem] flex-1">
                   <p className="text-sm font-medium text-navy">{e.name}</p>
-                  <p className="font-mono text-xs text-navy/50">
+                  <p className="font-mono text-xs text-navy/65">
                     Telegram ID: {e.telegramId}
                   </p>
                 </div>
                 <form action={removeEmployee.bind(null, e.id)}>
                   <button
                     type="submit"
-                    className="flex h-8 w-8 items-center justify-center rounded-md text-navy/40 transition hover:bg-red-50 hover:text-red-600"
+                    className="flex h-8 w-8 items-center justify-center rounded-md text-navy/65 transition hover:bg-red-50 hover:text-red-600"
                     aria-label="Удалить сотрудника"
                   >
                     <TrashIcon />
@@ -106,7 +106,7 @@ export default async function AdminEmployeesPage() {
             className="flex flex-wrap items-end gap-3"
           >
             <div className="flex flex-col gap-1.5">
-              <label className="text-xs font-medium text-navy/60">Telegram ID</label>
+              <label className="text-xs font-medium text-navy/65">Telegram ID</label>
               <input
                 name="telegramId"
                 required
@@ -116,7 +116,7 @@ export default async function AdminEmployeesPage() {
               />
             </div>
             <div className="flex flex-col gap-1.5">
-              <label className="text-xs font-medium text-navy/60">Имя</label>
+              <label className="text-xs font-medium text-navy/65">Имя</label>
               <input name="name" required placeholder="Имя сотрудника" className="input w-48" />
             </div>
             <button

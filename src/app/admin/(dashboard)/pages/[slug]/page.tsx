@@ -113,20 +113,20 @@ export default async function EditPagePage({
             href={liveUrl}
             target="_blank"
             rel="noreferrer"
-            className="text-sm font-medium text-navy/50 hover:text-navy"
+            className="text-sm font-medium text-navy/65 hover:text-navy"
           >
             Открыть страницу на сайте →
           </a>
         </div>
       </form>
 
-      <section className="mt-10 max-w-2xl rounded-[1.5rem] border border-navy/[0.07] bg-white p-6">
+      <section className="mt-10 max-w-2xl rounded-panel border border-navy/[0.07] bg-white p-6">
         <h2 className="font-heading text-lg font-bold text-navy">История изменений</h2>
-        <p className="mt-1 text-sm text-navy/50">
+        <p className="mt-1 text-sm text-navy/65">
           Перед каждым сохранением прошлая версия страницы попадает сюда — её можно вернуть в один клик.
         </p>
         {revisions.length === 0 ? (
-          <p className="mt-5 text-sm text-navy/40">Сохранённых версий пока нет.</p>
+          <p className="mt-5 text-sm text-navy/65">Сохранённых версий пока нет.</p>
         ) : (
           <ul className="mt-5 divide-y divide-navy/5">
             {revisions.map((r) => (
@@ -141,7 +141,7 @@ export default async function EditPagePage({
                       minute: "2-digit",
                     })}
                   </span>
-                  <span className="block truncate text-xs text-navy/45">
+                  <span className="block text-xs text-navy/65">
                     {r.savedBy ? `${r.savedBy} · ` : ""}
                     {r.title} · блоков: {r.blocks.length}
                   </span>

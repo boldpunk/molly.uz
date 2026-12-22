@@ -490,3 +490,189 @@ export const requestItems = pgTable("request_items", {
 }, (table) => [
   index("request_items_request_idx").on(table.requestId),
 ]);
+
+// ---------------------------------------------------------------------------
+// Kitchen constructor (/kitchen-constructor). Everything lives in its own kc_
+// tables so the rest of the site is untouched. Lengths are integer mm, money
+// is integer so'm (bigint). Types for the JSON columns are in src/lib/kitchen.
+// ---------------------------------------------------------------------------
+
+export const kcMediaAssets = pgTable("kc_media_assets", {
+  id: uuid("id").primaryKey().defaultRandom(),
+  url: text("url").notNull(),
+  kind: text("kind", { enum: ["photo", "render", "scheme"] }).notNull(),
+  alt: text("alt").notNull().default(""),
+  // Only approved Molly Home images are shown to clients (§2).
+  approved: boolean("approved").notNull().default(false),
+  createdAt: timestamp("created_at").notNull().defaultNow(),
+});
+
+export const kcMaterials = pgTable("kc_materials", {
+  code: text("code").primaryKey(),
+  kind: text("kind", { enum: ["carcass", "facade", "countertop"] }).notNull(),
+  name: text("name").notNull(),
+  hex: text("hex").notNull(),
+  imageId: uuid("image_id").references(() => kcMediaAssets.id, { onDelete: "set null" }),
+  active: boolean("active").notNull().default(true),
+  sortOrder: integer("sort_order").notNull().default(0),
+  updatedAt: timestamp("updated_at").notNull().defaultNow(),
+});
+
+export const kcModuleTypes = pgTable("kc_module_types", {
+  code: text("code").primaryKey(),
+  group: text("module_group", { enum: ["base", "wall", "tall", "corner", "mezzanine"] }).notNull(),
+  role: text("role").notNull().default("plain"),
+  name: text("name").notNull(),
+  description: text("description").notNull().default(""),
+  imageId: uuid("image_id").references(() => kcMediaAssets.id, { onDelete: "set null" }),
+  // { mode: "list" | "catalog", widths } or { mode: "range", min, max, step }
+  widthRule: jsonb("width_rule").notNull(),
+  defaultWidth: integer("default_width"),
+  height: integer("height"),
+  depth: integer("depth").notNull(),
+  niche: jsonb("niche"),
+  compatibleHardware: jsonb("compatible_hardware").$type<string[]>().notNull().default([]),
+  approved: boolean("approved").notNull().default(false),
+  active: boolean("active").notNull().default(true),
+  sortOrder: integer("sort_order").notNull().default(0),
+  updatedAt: timestamp("updated_at").notNull().defaultNow(),
+});
+
+export const kcHardwareBrands = pgTable("kc_hardware_brands", {
+  code: text("code").primaryKey(),
+  name: text("name").notNull(),
+  logoId: uuid("logo_id").references(() => kcMediaAssets.id, { onDelete: "set null" }),
+  active: boolean("active").notNull().default(true),
+});
+
+export const kcHardwareItems = pgTable("kc_hardware_items", {
+  code: text("code").primaryKey(),
+  brand: text("brand").notNull().default(""),
+  name: text("name").notNull(),
+  customerSupplied: boolean("customer_supplied").notNull().default(false),
+  dimensions: jsonb("dimensions"),
+  active: boolean("active").notNull().default(true),
+});
+
+export const kcHandleTypes = pgTable("kc_handle_types", {
+  code: text("code").primaryKey(),
+  name: text("name").notNull(),
+  imageId: uuid("image_id").references(() => kcMediaAssets.id, { onDelete: "set null" }),
+  active: boolean("active").notNull().default(true),
+});
+
+export const kcApplianceModels = pgTable("kc_appliance_models", {
+  code: text("code").primaryKey(),
+  category: text("category", { enum: ["hob", "oven", "microwave", "hood", "dishwasher", "fridge", "other"] }).notNull(),
+  name: text("name").notNull(),
+  width: integer("width").notNull(),
+  height: integer("height").notNull(),
+  depth: integer("depth").notNull(),
+  active: boolean("active").notNull().default(true),
+});
+
+export const kcServices = pgTable("kc_services", {
+  code: text("code").primaryKey(),
+  name: text("name").notNull(),
+  unit: text("unit", { enum: ["piece", "metre", "set", "sqm"] }).notNull().default("set"),
+  active: boolean("active").notNull().default(true),
+});
+
+// Production standards (§5): { value, approved } per key, see ProductionSettings.
+export const kcSettings = pgTable("kc_settings", {
+  key: text("key").primaryKey(),
+  value: jsonb("value"),
+  approved: boolean("approved").notNull().default(false),
+  updatedBy: text("updated_by"),
+  updatedAt: timestamp("updated_at").notNull().defaultNow(),
+});
+
+// A published price version is never edited again: a change makes a new
+// draft, and every estimate keeps the version it was calculated with (§7).
+export const kcPriceVersions = pgTable("kc_price_versions", {
+  id: uuid("id").primaryKey().defaultRandom(),
+  label: text("label").notNull(),
+  status: text("status", { enum: ["draft", "published", "archived"] }).notNull().default("draft"),
+  publishedAt: timestamp("published_at"),
+  publishedBy: text("published_by"),
+  createdAt: timestamp("created_at").notNull().defaultNow(),
+});
+
+export const kcPricingRules = pgTable("kc_pricing_rules", {
+  versionId: uuid("version_id").notNull().references(() => kcPriceVersions.id, { onDelete: "cascade" }),
+  // e.g. "linear.basePricePerMetre", "countertop.pieceLength", "modules"
+  key: text("key").notNull(),
+  value: jsonb("value"),
+  approved: boolean("approved").notNull().default(false),
+}, (table) => [unique().on(table.versionId, table.key)]);
+
+export const kcProjects = pgTable("kc_projects", {
+  id: uuid("id").primaryKey().defaultRandom(),
+  // Assigned when the project is sent: KC-2026-0001.
+  number: text("number").unique(),
+  // Secret part of the client's link; the project id alone opens nothing.
+  accessToken: text("access_token").notNull().unique(),
+  customerId: uuid("customer_id").references(() => customers.id, { onDelete: "set null" }),
+  status: text("status", {
+    enum: ["draft", "new", "in_progress", "measurement", "constructor_review", "price_agreement", "contract", "closed"],
+  }).notNull().default("draft"),
+  // The client's own version is kept even after staff edit the project (§10).
+  clientRevisionId: uuid("client_revision_id"),
+  currentRevisionId: uuid("current_revision_id"),
+  requestId: uuid("request_id").references(() => requests.id, { onDelete: "set null" }),
+  createdAt: timestamp("created_at").notNull().defaultNow(),
+  updatedAt: timestamp("updated_at").notNull().defaultNow(),
+}, (table) => [index("kc_projects_status_idx").on(table.status, table.updatedAt)]);
+
+export const kcProjectRevisions = pgTable("kc_project_revisions", {
+  id: uuid("id").primaryKey().defaultRandom(),
+  projectId: uuid("project_id").notNull().references(() => kcProjects.id, { onDelete: "cascade" }),
+  number: integer("number").notNull(),
+  authorKind: text("author_kind", { enum: ["client", "staff"] }).notNull(),
+  authorId: uuid("author_id").references(() => adminUsers.id, { onDelete: "set null" }),
+  reason: text("reason").notNull().default(""),
+  // The whole KitchenConfig: room, openings, utilities, boiler zones, modules.
+  config: jsonb("config").notNull(),
+  // Issues found by the server-side check when this revision was saved.
+  issues: jsonb("issues").notNull().default([]),
+  createdAt: timestamp("created_at").notNull().defaultNow(),
+}, (table) => [unique().on(table.projectId, table.number)]);
+
+export const kcEstimates = pgTable("kc_estimates", {
+  id: uuid("id").primaryKey().defaultRandom(),
+  revisionId: uuid("revision_id").notNull().references(() => kcProjectRevisions.id, { onDelete: "cascade" }),
+  priceVersionId: uuid("price_version_id").notNull().references(() => kcPriceVersions.id),
+  mode: text("mode", { enum: ["quick", "exact"] }).notNull(),
+  total: bigint("total", { mode: "number" }).notNull(),
+  complete: boolean("complete").notNull(),
+  preliminary: boolean("preliminary").notNull(),
+  // The full Estimate (client-visible lines and self-purchases only) plus the
+  // price rules and settings it was computed with, so it never changes later.
+  snapshot: jsonb("snapshot").notNull(),
+  rulesSnapshot: jsonb("rules_snapshot").notNull(),
+  createdAt: timestamp("created_at").notNull().defaultNow(),
+}, (table) => [index("kc_estimates_revision_idx").on(table.revisionId)]);
+
+export const kcLeads = pgTable("kc_leads", {
+  id: uuid("id").primaryKey().defaultRandom(),
+  projectId: uuid("project_id").notNull().references(() => kcProjects.id, { onDelete: "cascade" }),
+  requestId: uuid("request_id").references(() => requests.id, { onDelete: "set null" }),
+  name: text("name").notNull(),
+  phone: text("phone").notNull(),
+  contactMethod: text("contact_method", { enum: ["call", "telegram", "whatsapp"] }).notNull(),
+  comment: text("comment").notNull().default(""),
+  consentAt: timestamp("consent_at").notNull(),
+  consentVersion: text("consent_version").notNull(),
+  cta: text("cta").notNull(),
+  createdAt: timestamp("created_at").notNull().defaultNow(),
+});
+
+export const kcAuditLog = pgTable("kc_audit_log", {
+  id: uuid("id").primaryKey().defaultRandom(),
+  entity: text("entity").notNull(),
+  entityId: text("entity_id").notNull(),
+  action: text("action").notNull(),
+  actor: text("actor"),
+  diff: jsonb("diff"),
+  createdAt: timestamp("created_at").notNull().defaultNow(),
+}, (table) => [index("kc_audit_log_entity_idx").on(table.entity, table.entityId, table.createdAt)]);

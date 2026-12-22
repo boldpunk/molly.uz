@@ -14,7 +14,7 @@ export function CategoryForm({
   return (
     <form
       action={action}
-      className="max-w-2xl rounded-[1.5rem] border border-navy/[0.07] bg-white p-6"
+      className="max-w-2xl rounded-panel border border-navy/[0.07] bg-white p-6"
     >
       <div className="grid gap-5 sm:grid-cols-2">
         <label className="flex flex-col gap-1.5 text-sm sm:col-span-2">
@@ -44,7 +44,7 @@ export function CategoryForm({
         <div className="flex flex-col gap-1.5 text-sm sm:col-span-2">
           <span className="font-medium text-navy">Обложка категории</span>
           <ImageUploadField name="imageUrl" initialUrl={category?.imageUrl} />
-          <span className="text-xs text-navy/50">
+          <span className="text-xs text-navy/65">
             Показывается в плитках каталога, меню и баннере раздела. Лучше квадратное или горизонтальное фото
             от 1200 px.
             {category && !category.imageUrl && CATEGORY_IMAGES[category.slug]
@@ -88,7 +88,7 @@ export function CategoryForm({
         />
         <span>
           <span className="font-medium">Каталог пока наполняется</span>
-          <span className="mt-0.5 block text-xs text-navy/50">
+          <span className="mt-0.5 block text-xs text-navy/65">
             Показывать честную заглушку в каталоге вместо товаров, пока
             модели ещё не добавлены.
           </span>

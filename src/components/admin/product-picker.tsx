@@ -45,7 +45,7 @@ export function ProductPicker({
       </div>
       <input type="hidden" name={name} value={serialized} />
       {rows.length === 0 ? (
-        <p className="mt-2 rounded-lg border border-dashed border-navy/15 px-3 py-3 text-center text-xs text-navy/40">
+        <p className="mt-2 rounded-lg border border-dashed border-navy/15 px-3 py-3 text-center text-xs text-navy/65">
           Без товаров
         </p>
       ) : (
@@ -66,7 +66,7 @@ export function ProductPicker({
               <button
                 type="button"
                 onClick={() => removeRow(i)}
-                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md text-navy/30 transition hover:bg-red-50 hover:text-red-500"
+                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md text-navy/65 transition hover:bg-red-50 hover:text-red-500"
                 aria-label="Удалить"
               >
                 <TrashIcon className="h-3.5 w-3.5" />

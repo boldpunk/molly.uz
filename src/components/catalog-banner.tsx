@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { ArrowRight } from "@/components/icons/ui";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 
@@ -39,7 +40,7 @@ export function CatalogBanner({
   const current = shots[index];
 
   return (
-    <div className="relative isolate overflow-hidden rounded-[2rem] bg-navy text-white">
+    <div className="relative isolate overflow-hidden rounded-panel bg-navy text-white">
       <div aria-hidden className="absolute -left-20 -top-24 -z-10 h-72 w-72 rounded-full bg-clay/25 blur-3xl" />
       <div className="grid items-center gap-6 p-6 sm:grid-cols-[1fr_1.05fr] sm:p-8 lg:p-10">
         <div className="py-2 sm:py-6">
@@ -68,7 +69,7 @@ export function CatalogBanner({
         </div>
 
         {current && (
-          <div className="relative aspect-[3/2] overflow-hidden rounded-[1.5rem] bg-cream-light">
+          <div className="relative aspect-[3/2] overflow-hidden rounded-panel bg-cream-light">
             {shots.map((s, i) => (
               <div
                 key={s.src}
@@ -78,15 +79,13 @@ export function CatalogBanner({
                 {(i === 0 || i === index || Math.abs(i - index) === 1) && (
                   <div key={i === index ? `on-${index}` : "off"} className={`absolute inset-0 bg-cream-light ${i === index ? "animate-drift" : ""}`}>
                     <Image
-                      src={s.src}
+                      src={`${s.src}#fit-1.5`}
                       alt={s.name}
                       fill
                       priority={i === 0}
                       quality={85}
                       sizes="(min-width: 1280px) 620px, (min-width: 640px) 52vw, 100vw"
-                      // contain: studio shots are often taller than the frame and
-                      // must not lose their top and bottom; 3:2 interiors fill it anyway.
-                      className="object-contain mix-blend-multiply"
+                      className="object-cover mix-blend-multiply"
                     />
                   </div>
                 )}
@@ -98,7 +97,7 @@ export function CatalogBanner({
                 href={current.href}
                 className="absolute bottom-3 left-3 animate-fade-up rounded-full bg-white/95 px-4 py-2 text-xs font-semibold text-navy shadow-lg backdrop-blur transition hover:bg-navy hover:text-white"
               >
-                {current.name} →
+                {current.name} <ArrowRight />
               </Link>
             ) : null}
           </div>

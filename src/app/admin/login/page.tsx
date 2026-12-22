@@ -16,7 +16,7 @@ export default async function AdminLoginPage({
       <div className="w-full max-w-sm">
         <div className="mb-6 flex flex-col items-center text-center">
           <Logo width={240} />
-          <p className="mt-3 text-sm text-navy/50">Панель управления</p>
+          <p className="mt-3 text-sm text-navy/65">Панель управления</p>
         </div>
 
         <div className="rounded-xl border border-navy/10 bg-white p-6 shadow-sm">
@@ -61,20 +61,20 @@ export default async function AdminLoginPage({
         <div className="mt-6 flex flex-col items-center gap-1 text-center">
           <Link
             href="/"
-            className="inline-flex items-center gap-1.5 text-sm font-medium text-navy/60 hover:text-navy"
+            className="inline-flex items-center gap-1.5 text-sm font-medium text-navy/65 hover:text-navy"
           >
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
               <path
                 d="M19 12H5m0 0 6-6m-6 6 6 6"
                 stroke="currentColor"
-                strokeWidth="2"
+                strokeWidth="1.75"
                 strokeLinecap="round"
                 strokeLinejoin="round"
               />
             </svg>
             Вернуться на сайт
           </Link>
-          <p className="mt-4 text-xs text-navy/30">
+          <p className="mt-4 text-xs text-navy/65">
             © {new Date().getFullYear()} Molly Home
           </p>
         </div>

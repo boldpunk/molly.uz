@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { Check } from "@/components/icons/ui";
 import { LOCATIONS, saveLocation, useLocation } from "@/lib/location";
 
 function PinIcon({ className = "h-3.5 w-3.5" }: { className?: string }) {
@@ -39,11 +40,11 @@ export function LocationPicker() {
       >
         <PinIcon className="h-4 w-4 shrink-0 text-clay" />
         <span className="min-w-0 flex-1">
-          <span className="block text-[11px] text-navy/50">Где нужен замер</span>
+          <span className="block text-xs text-navy/65">Где нужен замер</span>
           <span className="block truncate font-semibold">{location || "Выберите район"}</span>
         </span>
         <svg viewBox="0 0 24 24" fill="none" className={`h-4 w-4 shrink-0 text-navy/40 transition ${open ? "rotate-180" : ""}`} aria-hidden>
-          <path d="M6 15l6-6 6 6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+          <path d="M6 15l6-6 6 6" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" />
         </svg>
       </button>
       {open && (
@@ -61,7 +62,7 @@ export function LocationPicker() {
               }`}
             >
               {loc}
-              {loc === location && <span aria-hidden>✓</span>}
+              {loc === location && <Check className="h-4 w-4" />}
             </button>
           ))}
         </div>

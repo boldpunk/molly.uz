@@ -65,7 +65,7 @@ export function ImageUploadField({
               className="object-cover"
             />
           ) : (
-            <span className="text-center text-[10px] text-navy/30">
+            <span className="text-center text-xs text-navy/65">
               Нет фото
             </span>
           )}
@@ -86,13 +86,13 @@ export function ImageUploadField({
             <button
               type="button"
               onClick={handleRemove}
-              className="w-fit text-xs font-medium text-navy/50 hover:text-red-600"
+              className="w-fit text-xs font-medium text-navy/65 hover:text-red-600"
             >
               Удалить фото
             </button>
           )}
           {error && <p className="text-xs text-red-600">{error}</p>}
-          <p className="text-xs text-navy/40">JPEG, PNG, WebP или AVIF, до 8 МБ</p>
+          <p className="text-xs text-navy/65">JPEG, PNG, WebP или AVIF, до 8 МБ</p>
         </div>
       </div>
     </div>

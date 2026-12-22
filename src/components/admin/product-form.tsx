@@ -25,7 +25,7 @@ export function ProductForm({
       <FormSection title="Основное">
         <Field label="Фото товара">
           <ImageUploadField name="imageUrl" initialUrl={product?.imageUrl} />
-          <p className="mt-1.5 text-xs text-navy/50">
+          <p className="mt-1.5 text-xs text-navy/65">
             Лучше всего — горизонтальное фото 3:2 от 1500 px по ширине (JPG, PNG или WebP). Сжимать заранее не
             нужно: сайт сам уменьшит и оптимизирует его для каждого экрана.
           </p>
@@ -38,7 +38,7 @@ export function ProductForm({
           />
         </Field>
 
-        <div className="grid grid-cols-2 gap-4">
+        <div className="grid gap-4 sm:grid-cols-2">
           <Field label="Название">
             <input
               required
@@ -99,7 +99,7 @@ export function ProductForm({
         title="Цена и видимость"
         description="Как товар продаётся и где показывается в каталоге"
       >
-        <div className="grid grid-cols-2 gap-4">
+        <div className="grid gap-4 sm:grid-cols-2">
           <Field label="Ценообразование">
             <select
               name="pricingMode"
@@ -124,7 +124,7 @@ export function ProductForm({
           </Field>
         </div>
 
-        <div className="grid grid-cols-2 gap-4">
+        <div className="grid gap-4 sm:grid-cols-2">
           {pricingMode === "fixed" && (
             <Field label="Цена">
               <input

@@ -4,18 +4,11 @@ import { db } from "@/db";
 import { requests, requestItems } from "@/db/schema";
 import { StatusBadge, statusText } from "@/components/admin/status-badge";
 import { REQUEST_STATUSES, RequestStatus } from "@/lib/types";
+import { plural } from "@/lib/plural";
 import { PageHeader } from "@/components/admin/page-header";
 import { ArrowRightIcon, RequestsIcon } from "@/components/admin/icons";
 
 export const dynamic = "force-dynamic";
-
-function plural(n: number, one: string, few: string, many: string) {
-  const m10 = n % 10;
-  const m100 = n % 100;
-  if (m10 === 1 && m100 !== 11) return one;
-  if (m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14)) return few;
-  return many;
-}
 
 export default async function AdminRequestsPage({
   searchParams,
@@ -79,15 +72,15 @@ export default async function AdminRequestsPage({
 
       <form action="/admin/requests" className="mt-6 flex max-w-xl items-center gap-2 rounded-full bg-white py-1.5 pl-5 pr-1.5 ring-1 ring-navy/10 focus-within:ring-navy/30">
         {activeStatus && <input type="hidden" name="status" value={activeStatus} />}
-        <svg viewBox="0 0 24 24" fill="none" className="h-4 w-4 shrink-0 text-navy/40" aria-hidden>
-          <path d="M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14Zm10 3-4-4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+        <svg viewBox="0 0 24 24" fill="none" className="h-4 w-4 shrink-0 text-navy/65" aria-hidden>
+          <path d="M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14Zm10 3-4-4" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" />
         </svg>
         <input
           type="search"
           name="q"
           defaultValue={query}
           placeholder="Имя, телефон или номер заказа"
-          className="w-full bg-transparent py-1.5 text-sm text-navy outline-none placeholder:text-navy/40"
+          className="w-full bg-transparent py-1.5 text-sm text-navy outline-none placeholder:text-navy/60"
         />
         <button type="submit" className="rounded-full bg-navy px-4 py-2 text-xs font-semibold text-white hover:bg-navy-light">
           Найти
@@ -116,11 +109,11 @@ export default async function AdminRequestsPage({
         ))}
       </div>
 
-      <div className="mt-5 overflow-hidden rounded-[1.5rem] border border-navy/[0.07] bg-white">
+      <div className="mt-5 overflow-hidden rounded-panel border border-navy/[0.07] bg-white">
         {rows.length === 0 ? (
           <div className="flex flex-col items-center gap-2 py-16 text-center">
             <RequestsIcon className="h-8 w-8 text-navy/20" />
-            <p className="text-sm text-navy/45">
+            <p className="text-sm text-navy/65">
               {query || activeStatus ? "Ничего не найдено." : "Заявок пока нет — они появятся здесь, как только клиенты начнут оставлять их на сайте или в боте."}
             </p>
           </div>
@@ -128,7 +121,7 @@ export default async function AdminRequestsPage({
           <>
             {/* Desktop table */}
             <table className="hidden w-full text-sm md:table">
-              <thead className="border-b border-navy/[0.07] text-left text-[11px] uppercase tracking-[0.12em] text-navy/45">
+              <thead className="border-b border-navy/[0.07] text-left text-xs uppercase tracking-[0.08em] text-navy/65">
                 <tr>
                   <th className="px-5 py-3.5 font-semibold">Клиент</th>
                   <th className="px-5 py-3.5 font-semibold">Телефон</th>
@@ -149,7 +142,7 @@ export default async function AdminRequestsPage({
                         </span>
                         <span>
                           <span className="block font-semibold text-navy group-hover:text-clay">{r.customerName}</span>
-                          {r.orderNumber && <span className="block text-xs text-navy/45">{r.orderNumber}</span>}
+                          {r.orderNumber && <span className="block text-xs text-navy/65">{r.orderNumber}</span>}
                         </span>
                       </Link>
                     </td>
@@ -169,7 +162,7 @@ export default async function AdminRequestsPage({
                     <td className="px-5 py-3.5 text-right">
                       <Link
                         href={`/admin/requests/${r.id}`}
-                        className="inline-flex h-8 w-8 items-center justify-center rounded-full text-navy/40 transition group-hover:bg-navy group-hover:text-white"
+                        className="inline-flex h-8 w-8 items-center justify-center rounded-full text-navy/65 transition group-hover:bg-navy group-hover:text-white"
                         aria-label="Открыть заявку"
                       >
                         <ArrowRightIcon className="h-3.5 w-3.5" />
@@ -184,13 +177,13 @@ export default async function AdminRequestsPage({
             <ul className="divide-y divide-navy/5 md:hidden">
               {rows.map(({ request: r, itemCount }) => (
                 <li key={r.id}>
-                  <Link href={`/admin/requests/${r.id}`} className="flex items-start justify-between gap-3 p-4">
+                  <Link href={`/admin/requests/${r.id}`} className="flex flex-col items-start gap-2.5 p-4">
                     <span className="min-w-0">
-                      <span className="block truncate font-semibold text-navy">{r.customerName}</span>
-                      <span className="block text-xs text-navy/50">
+                      <span className="block font-semibold leading-snug text-navy">{r.customerName}</span>
+                      <span className="block text-xs text-navy/65">
                         {r.customerPhone} · {r.source} · {itemCount} тов.
                       </span>
-                      <span className="block text-xs text-navy/40">
+                      <span className="block text-xs text-navy/65">
                         {r.orderNumber ?? "без номера"} · {r.createdAt.toLocaleDateString("ru-RU", { timeZone: "Asia/Tashkent" })}
                       </span>
                     </span>

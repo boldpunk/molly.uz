@@ -21,7 +21,7 @@ const STATUS_STYLES: Record<ProposalStatus, string> = {
   sent: "bg-accent/20 text-accent-dark",
   accepted: "bg-emerald-100 text-emerald-800",
   rejected: "bg-red-100 text-red-700",
-  archived: "bg-navy/5 text-navy/50",
+  archived: "bg-navy/5 text-navy/65",
 };
 
 function StatusPill({ status }: { status: ProposalStatus }) {
@@ -67,10 +67,10 @@ export default async function AdminProposalsPage() {
 
       {proposals.length === 0 ? (
         <div className="mt-8 rounded-xl border border-dashed border-navy/15 bg-white p-12 text-center">
-          <p className="text-sm text-navy/60">
+          <p className="text-sm text-navy/65">
             Пока нет ни одного коммерческого предложения.
           </p>
-          <p className="mt-1 text-sm text-navy/40">
+          <p className="mt-1 text-sm text-navy/65">
             Нажмите «Создать КП», чтобы собрать первое.
           </p>
         </div>
@@ -79,7 +79,7 @@ export default async function AdminProposalsPage() {
           <ProposalTable rows={active} />
           {archived.length > 0 && (
             <div>
-              <h2 className="mb-3 text-sm font-semibold text-navy/50">
+              <h2 className="mb-3 text-sm font-semibold text-navy/65">
                 Архив
               </h2>
               <ProposalTable rows={archived} />
@@ -98,18 +98,18 @@ function ProposalTable({
 }) {
   if (rows.length === 0) {
     return (
-      <div className="rounded-xl border border-dashed border-navy/15 bg-white p-8 text-center text-sm text-navy/50">
+      <div className="rounded-xl border border-dashed border-navy/15 bg-white p-8 text-center text-sm text-navy/65">
         Нет активных КП — все в архиве.
       </div>
     );
   }
 
   return (
-    <div className="overflow-hidden rounded-[1.5rem] border border-navy/[0.07] bg-white">
+    <div className="overflow-hidden rounded-panel border border-navy/[0.07] bg-white">
       <div className="overflow-x-auto">
         <table className="w-full min-w-[56rem] text-sm">
           <thead>
-            <tr className="border-b border-navy/10 bg-navy/[0.02] text-left text-xs font-semibold uppercase tracking-wide text-navy/40">
+            <tr className="border-b border-navy/10 bg-navy/[0.02] text-left text-xs font-semibold uppercase tracking-wide text-navy/65">
               <th className="px-4 py-3">№ КП</th>
               <th className="px-4 py-3">Дата</th>
               <th className="px-4 py-3">Клиент</th>
@@ -135,38 +135,38 @@ function ProposalTable({
                     {row.number}
                   </Link>
                 </td>
-                <td className="whitespace-nowrap px-4 py-3 text-navy/60">
+                <td className="whitespace-nowrap px-4 py-3 text-navy/65">
                   {formatProposalDate(row.proposalDate)}
                 </td>
                 <td className="px-4 py-3 text-navy">
-                  {row.clientName || <span className="text-navy/30">—</span>}
+                  {row.clientName || <span className="text-navy/65">—</span>}
                 </td>
-                <td className="px-4 py-3 text-navy/60">
-                  {row.projectName || <span className="text-navy/30">—</span>}
+                <td className="px-4 py-3 text-navy/65">
+                  {row.projectName || <span className="text-navy/65">—</span>}
                 </td>
                 <td className="whitespace-nowrap px-4 py-3 text-right font-semibold text-navy">
                   {formatMoney(row.totalMinor, row.currency)}
                 </td>
-                <td className="px-4 py-3 text-navy/50">
+                <td className="px-4 py-3 text-navy/65">
                   {PROPOSAL_LANGUAGE_LABELS[row.language]}
                 </td>
                 <td className="px-4 py-3">
                   <StatusPill status={row.status} />
                 </td>
-                <td className="px-4 py-3 text-navy/60">
-                  {row.preparedByName || <span className="text-navy/30">—</span>}
+                <td className="px-4 py-3 text-navy/65">
+                  {row.preparedByName || <span className="text-navy/65">—</span>}
                 </td>
                 <td className="whitespace-nowrap px-4 py-3 text-right">
                   <Link
                     href={`/admin/proposals/${row.id}`}
-                    className="text-xs font-medium text-navy/60 hover:text-navy"
+                    className="text-xs font-medium text-navy/65 hover:text-navy"
                   >
                     Открыть
                   </Link>
                   <span className="px-2 text-navy/20">·</span>
                   <Link
                     href={`/admin/proposals/${row.id}/preview`}
-                    className="text-xs font-medium text-navy/60 hover:text-navy"
+                    className="text-xs font-medium text-navy/65 hover:text-navy"
                   >
                     PDF
                   </Link>
