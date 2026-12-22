@@ -7,6 +7,16 @@ DIR=/opt/molly-uz/backup
 chmod 700 "$DIR/backup.sh"
 command -v rsync >/dev/null || { apt-get update -qq && apt-get install -y -qq rsync >/dev/null; }
 
+# R2 keys come from the GitHub secrets. Without them the backup stays local.
+if [ -n "${R2_URL:-}${R2_ACCESS_KEY_ID:-}${R2_SECRET_ACCESS_KEY:-}" ]; then
+  for name in R2_URL R2_ACCESS_KEY_ID R2_SECRET_ACCESS_KEY; do
+    [ -n "${!name:-}" ] || { echo "secret $name is empty"; exit 1; }
+  done
+  (umask 077; printf '%s=%q\n' R2_URL "$R2_URL" R2_ACCESS_KEY_ID "$R2_ACCESS_KEY_ID" R2_SECRET_ACCESS_KEY "$R2_SECRET_ACCESS_KEY" > "$DIR/r2.env")
+else
+  echo "Cloudflare R2: no secrets yet, backups stay on the server"
+fi
+
 cat > /etc/systemd/system/molly-backup.service <<UNIT
 [Unit]
 Description=molly.uz backup (database and uploads)

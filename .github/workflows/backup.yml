@@ -1,8 +1,8 @@
 name: Set up nightly backups
 
 # Installs scripts/backup.sh on the server, where a systemd timer runs it every
-# night, and makes one verified copy right away. The backups themselves never
-# pass through GitHub: this repository, its logs and artifacts are public.
+# night, and makes one verified copy right away. Run it again after adding or
+# changing the R2_* secrets. The backups themselves never pass through GitHub: this repository, its logs and artifacts are public.
 on:
   push:
     branches: [claude/create-fork-ket7sv]
@@ -36,7 +36,12 @@ jobs:
           overwrite: true
       - name: Install the timer and make a verified copy
         uses: appleboy/ssh-action@v1.2.0
+        env:
+          R2_URL: ${{ secrets.R2_URL }}
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
         with:
+          envs: R2_URL,R2_ACCESS_KEY_ID,R2_SECRET_ACCESS_KEY
           host: ${{ secrets.SSH_HOST }}
           username: ${{ secrets.SSH_USER }}
           key: ${{ secrets.SSH_PRIVATE_KEY }}

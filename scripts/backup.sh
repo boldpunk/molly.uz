@@ -8,6 +8,9 @@
 # format) and uploads/ (photos and videos; unchanged files are hard links to
 # the previous day, so they take no extra space).
 #
+# If r2.env sits next to this script, the copy also goes to Cloudflare R2:
+# db/<day>.dump for 180 days, and uploads/, where nothing is ever deleted.
+#
 # The setup workflow's log is public: print results only, never data.
 set -euo pipefail
 umask 077
@@ -15,6 +18,8 @@ umask 077
 APP=${APP:-/opt/molly-uz}
 OUT=${OUT:-/var/backups/molly-uz}
 IMAGE=postgres:18-alpine
+RCLONE_IMAGE=rclone/rclone:1
+R2_ENV=${R2_ENV:-$APP/backup/r2.env}
 KEEP_DAYS=14
 KEEP_MONTHS=6
 MIN_FREE_MB=${MIN_FREE_MB:-2048}
@@ -30,13 +35,14 @@ cleanup() {
   docker rm -fv "$TEST_DB" >/dev/null 2>&1 || true
   if [ $code -ne 0 ]; then
     echo "BACKUP FAILED at: $STEP"
-    local token chat
+    local token chat text="🔴 Резервная копия molly.uz не сделана (этап: $STEP)"
+    [ "$STEP" != "Cloudflare R2" ] || text="🟠 Копия molly.uz сделана на сервере, но не ушла в Cloudflare R2"
     token=$(env_value TELEGRAM_BOT_TOKEN || true); chat=$(env_value TELEGRAM_STAFF_CHAT_ID || true)
     if [ -z "${QUIET:-}" ] && [ -n "$token" ] && [ -n "$chat" ]; then
       # Through stdin, so the token never shows up in the process list.
       printf 'url = "https://api.telegram.org/bot%s/sendMessage"\n' "$token" |
         curl -s -o /dev/null --max-time 20 -K - --data-urlencode "chat_id=$chat" \
-          --data-urlencode "text=🔴 Резервная копия molly.uz не сделана (этап: $STEP)" || true
+          --data-urlencode "text=$text" || true
     fi
   fi
   exit $code
@@ -109,5 +115,30 @@ STEP="old copies"
 all=$(find "$OUT" -mindepth 1 -maxdepth 1 -type d -name '20??-??-??' -printf '%f\n' | sort -r)
 keep=$( { head -n $KEEP_DAYS <<<"$all"; sort <<<"$all" | awk '!m[substr($0,1,7)]++' | sort -r | head -n $KEEP_MONTHS; } | sort -u)
 for d in $all; do grep -qx "$d" <<<"$keep" || rm -rf "${OUT:?}/$d"; done
+
+if [ -f "$R2_ENV" ]; then
+  STEP="Cloudflare R2"
+  # shellcheck disable=SC1090
+  . "$R2_ENV"
+  # The bucket's "S3 API" address; with only the account address, use the
+  # bucket name from the instructions.
+  [[ ${R2_URL%/} =~ ^(https?://[^/]+)(/([^/]+))?$ ]] || { echo "unexpected R2_URL shape"; exit 1; }
+  bucket=${BASH_REMATCH[3]:-molly-backups}
+  export RCLONE_CONFIG_R2_TYPE=s3 RCLONE_CONFIG_R2_PROVIDER=Cloudflare RCLONE_CONFIG_R2_NO_CHECK_BUCKET=true \
+    RCLONE_CONFIG_R2_ENDPOINT="${BASH_REMATCH[1]}" \
+    RCLONE_CONFIG_R2_ACCESS_KEY_ID="$R2_ACCESS_KEY_ID" RCLONE_CONFIG_R2_SECRET_ACCESS_KEY="$R2_SECRET_ACCESS_KEY"
+  r2() {
+    docker run --rm --memory 256m -v "$saved:/b:ro" -e RCLONE_CONFIG_R2_TYPE -e RCLONE_CONFIG_R2_PROVIDER \
+      -e RCLONE_CONFIG_R2_NO_CHECK_BUCKET -e RCLONE_CONFIG_R2_ENDPOINT -e RCLONE_CONFIG_R2_ACCESS_KEY_ID \
+      -e RCLONE_CONFIG_R2_SECRET_ACCESS_KEY "$RCLONE_IMAGE" --log-level ERROR --retries 3 "$@"
+  }
+  r2 copyto /b/db.dump "r2:$bucket/db/$today.dump"
+  r2 copy /b/uploads "r2:$bucket/uploads"
+  # Prove it by reading back: the dump byte for byte, the files by checksum.
+  r2 cat "r2:$bucket/db/$today.dump" | cmp - "$saved/db.dump"
+  r2 check --one-way /b/uploads "r2:$bucket/uploads"
+  r2 delete --min-age 180d "r2:$bucket/db"
+  echo "Cloudflare R2: copied and read back OK"
+fi
 
 echo "backup $today done: $(du -sh "$OUT/$today" | cut -f1), all copies $(du -sh "$OUT" | cut -f1), free $(df -Ph "$OUT" | awk 'NR==2 {print $4}')"
